@@ -55,6 +55,14 @@
             <argument type="service" id="sales_channel.product.repository"/>
             <tag name="kernel.event_subscriber"/>
         </service>
+
+        <service id="ZandersProductGrid\Core\System\Currency\UsdCurrencyFormatter"
+                 decorates="Shopware\Core\System\Currency\CurrencyFormatter"
+                 public="true">
+            <argument type="service" id="ZandersProductGrid\Core\System\Currency\UsdCurrencyFormatter.inner"/>
+            <argument type="service" id="Shopware\Core\System\Locale\LanguageLocaleCodeProvider"/>
+            <tag name="kernel.reset" method="reset"/>
+        </service>
     </services>
 </container>
 

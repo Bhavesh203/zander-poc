@@ -67,6 +67,18 @@
                                         {{ 'account.ordersLink'|trans|sw_sanitize }}
                                     </a>
                                 {% endblock %}
+
+                                {# 5. My Wishlist #}
+                                {% if config('core.cart.wishlistEnabled') %}
+                                    {% block page_account_sidebar_link_wishlist %}
+                                        <a href="{{ path('frontend.wishlist.page') }}"
+                                           title="{{ 'header.wishlist'|trans|striptags }}"
+                                           class="list-group-item list-group-item-action account-aside-item{% if activeRoute starts with('frontend.wishlist') %} is-active{% endif %}"
+                                           {% if activeRoute starts with('frontend.wishlist') %} aria-current="page"{% endif %}>
+                                            {{ 'header.wishlist'|trans|default('My Wishlist')|sw_sanitize }}
+                                        </a>
+                                    {% endblock %}
+                                {% endif %}
                             {% endblock %}
                         </nav>
                     {% endif %}
