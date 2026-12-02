@@ -11,15 +11,133 @@
 {% block page_wishlist %}
     <div class="cms-page wishlist-page zanders-wishlist-page container">
         {% if context.customer and not context.customer.guest %}
-            <div class="zanders-account-section-header">
-                <h1 class="zanders-account-section-title">
-                    {{ 'header.wishlist'|trans|default('My Wishlist')|sw_sanitize }}
-                </h1>
-                <div class="zanders-account-section-rule"></div>
-            </div>
+            <div class="account account-content zanders-account-shell row g-4">
+                {# Mobile & Tablet Horizontal Account Navigation Tabs (<= 991.98px) #}
+                <div class="col-12 d-lg-none">
+                    <nav class="zanders-account-mobile-nav" aria-label="{{ 'account.myAccount'|trans|striptags }}">
+                        <a href="{{ path('frontend.account.home.page') }}" class="zanders-account-mobile-tab">
+                            {{ 'account.overviewLink'|trans|sw_sanitize }}
+                        </a>
+                        <a href="{{ path('frontend.account.profile.page') }}" class="zanders-account-mobile-tab">
+                            {{ 'account.profileLink'|trans|sw_sanitize }}
+                        </a>
+                        <a href="{{ path('frontend.account.address.page') }}" class="zanders-account-mobile-tab">
+                            {{ 'account.addressLink'|trans|sw_sanitize }}
+                        </a>
+                        <a href="{{ path('frontend.account.order.page') }}" class="zanders-account-mobile-tab">
+                            {{ 'account.ordersLink'|trans|sw_sanitize }}
+                        </a>
+                        <a href="{{ path('frontend.wishlist.page') }}" class="zanders-account-mobile-tab is-active">
+                            {{ 'header.wishlist'|trans|default('My Wishlist')|sw_sanitize }}
+                        </a>
+                        <a href="{{ path('frontend.account.logout.page') }}" class="zanders-account-mobile-tab zanders-account-mobile-tab--logout">
+                            {{ 'account.logout'|trans|sw_sanitize }}
+                        </a>
+                    </nav>
+                </div>
 
-            {% set searchResult = page.wishlist.productListing %}
-            {% sw_include '@Storefront/storefront/page/wishlist/wishlist-pagelet.html.twig' with { searchResult: searchResult } %}
+                <div class="account-content-aside col-lg-3 d-none d-lg-block">
+                    {% sw_include '@Storefront/storefront/page/account/sidebar.html.twig' with {
+                        activeRoute: 'frontend.wishlist.page',
+                        headerWidget: false
+                    } %}
+                </div>
+
+                <div class="account-content-main col-12 col-lg-9">
+                    <div class="zanders-account-section-header">
+                        <h1 class="zanders-account-section-title">
+                            {{ 'header.wishlist'|trans|default('MY WISHLIST')|sw_sanitize }}
+                        </h1>
+                        <div class="zanders-account-section-rule"></div>
+                    </div>
+
+                    {% set searchResult = page.wishlist.productListing %}
+                    <div class="zanders-wishlist-listing-panel" data-customer-id="{{ context.customer.id }}">
+                        {% if searchResult.total > 0 %}
+                            <div class="zanders-wishlist-toolbar">
+                                <div class="zanders-wishlist-count">
+                                    {% set currentPage = searchResult.page ?? 1 %}
+                                    {% set limit = searchResult.limit ?? 15 %}
+                                    {% set startItem = ((currentPage - 1) * limit) + 1 %}
+                                    {% set endItem = startItem + searchResult.elements|length - 1 %}
+                                    Items {{ startItem }} To {{ endItem }} Of {{ searchResult.total }} Total
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% sw_include '@Storefront/storefront/page/wishlist/wishlist-pagelet.html.twig' with { searchResult: searchResult } %}
+                    </div>
+
+                    <script>
+                        (function() {
+                            var panel = document.querySelector('.zanders-wishlist-listing-panel');
+                            if (!panel) return;
+                            var customerId = panel.getAttribute('data-customer-id') || 'guest';
+
+                            function storageKey(productId) {
+                                return 'zanders_wl_comment_' + customerId + '_' + productId;
+                            }
+
+                            function showSavedStatus(wrap, msg) {
+                                var status = wrap ? wrap.querySelector('.js-zanders-wl-comment-status') : null;
+                                if (!status) return;
+                                status.textContent = msg;
+                                status.classList.add('is-visible');
+                                clearTimeout(status._timer);
+                                status._timer = setTimeout(function() {
+                                    status.classList.remove('is-visible');
+                                }, 2000);
+                            }
+
+                            function initWishlistComments() {
+                                panel.querySelectorAll('.js-zanders-wl-comment').forEach(function(textarea) {
+                                    var pid = textarea.getAttribute('data-product-id');
+                                    if (!pid) return;
+                                    try {
+                                        var saved = localStorage.getItem(storageKey(pid));
+                                        if (saved !== null) {
+                                            textarea.value = saved;
+                                        }
+                                    } catch (e) {}
+
+                                    if (textarea.dataset.bound === '1') return;
+                                    textarea.dataset.bound = '1';
+
+                                    textarea.addEventListener('blur', function() {
+                                        try {
+                                            localStorage.setItem(storageKey(pid), textarea.value);
+                                            if (textarea.value.trim() !== '') {
+                                                showSavedStatus(textarea.closest('.zanders-wishlist-comments-wrap'), 'Comment saved');
+                                            }
+                                        } catch (e) {}
+                                    });
+                                });
+
+                                panel.querySelectorAll('.js-zanders-wl-save-comment').forEach(function(btn) {
+                                    if (btn.dataset.bound === '1') return;
+                                    btn.dataset.bound = '1';
+                                    btn.addEventListener('click', function() {
+                                        var card = btn.closest('.zanders-wishlist-card-actions');
+                                        var textarea = card ? card.querySelector('.js-zanders-wl-comment') : null;
+                                        if (!textarea) return;
+                                        var pid = textarea.getAttribute('data-product-id');
+                                        try {
+                                            localStorage.setItem(storageKey(pid), textarea.value);
+                                        } catch (e) {}
+                                        textarea.focus();
+                                        showSavedStatus(textarea.closest('.zanders-wishlist-comments-wrap'), 'Comment saved');
+                                    });
+                                });
+                            }
+
+                            if (document.readyState === 'loading') {
+                                document.addEventListener('DOMContentLoaded', initWishlistComments);
+                            } else {
+                                initWishlistComments();
+                            }
+                        })();
+                    </script>
+                </div>
+            </div>
         {% else %}
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 col-lg-6">

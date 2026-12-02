@@ -32,6 +32,21 @@
     {# Reset client customer storage #}
     <div data-checkout-customer-storage-reset="true"></div>
 
+    {# Print / PDF Only Official Zanders Order Confirmation Letterhead #}
+    <div class="zanders-print-letterhead" aria-hidden="true">
+        <div class="zanders-print-brand">
+            <div class="zanders-print-brand-name">ZANDERS SPORTING GOODS</div>
+            <div class="zanders-print-brand-sub">Official Order Confirmation &amp; Dealer Receipt</div>
+            <div class="zanders-print-brand-meta">7525 State Route 154, Sparta, IL 62286 &bull; (800) 851-4373</div>
+        </div>
+        <div class="zanders-print-doc-meta">
+            <div class="zanders-print-doc-label">ORDER NUMBER</div>
+            <div class="zanders-print-doc-num">#{{ order.orderNumber }}</div>
+            <div class="zanders-print-doc-date">Date: {{ order.orderDateTime|date('F j, Y') }}</div>
+            <div class="zanders-print-doc-total">Total: <strong>{{ order.amountTotal|currency }}</strong></div>
+        </div>
+    </div>
+
     {# Analytics Enhanced Conversions Support #}
     {% if storefrontAnalytics and storefrontAnalytics.isActive() and storefrontAnalytics.isTrackOrders() and storefrontAnalytics.isEnhancedConversions() %}
         {% set email = order.orderCustomer.email|lower|trim %}
@@ -422,5 +437,11 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    {# Print / PDF Only Receipt Footer #}
+    <div class="zanders-print-footer" aria-hidden="true">
+        <div>Thank you for your business with <strong>Zanders Sporting Goods</strong>.</div>
+        <div>Questions about Order #{{ order.orderNumber }}? Call <strong>800.851.4373</strong> or email <strong>dealers@gzanders.com</strong>.</div>
     </div>
 {% endblock %}

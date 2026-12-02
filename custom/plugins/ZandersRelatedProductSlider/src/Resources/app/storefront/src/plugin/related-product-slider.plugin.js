@@ -22,6 +22,9 @@ export default class RelatedProductSliderPlugin extends Plugin {
 
         if (this.track && (this.prevBtn || this.nextBtn)) {
             this._registerArrowEvents();
+            this._updateArrowStates();
+            this.track.addEventListener('scroll', () => this._updateArrowStates(), { passive: true });
+            window.addEventListener('resize', () => this._updateArrowStates());
         }
 
         if (this.track && this.stockToggle) {
@@ -30,6 +33,22 @@ export default class RelatedProductSliderPlugin extends Plugin {
 
         if (this.options.autoplay && this.track) {
             this._startAutoplay();
+        }
+    }
+
+    _updateArrowStates() {
+        if (!this.track) return;
+        const maxScroll = Math.max(0, this.track.scrollWidth - this.track.clientWidth);
+        const atStart = this.track.scrollLeft <= 2;
+        const atEnd = maxScroll <= 2 || this.track.scrollLeft >= maxScroll - 2;
+
+        if (this.prevBtn) {
+            this.prevBtn.disabled = atStart;
+            this.prevBtn.classList.toggle('is-disabled', atStart);
+        }
+        if (this.nextBtn) {
+            this.nextBtn.disabled = atEnd;
+            this.nextBtn.classList.toggle('is-disabled', atEnd);
         }
     }
 
@@ -78,6 +97,9 @@ export default class RelatedProductSliderPlugin extends Plugin {
                 const inStock = card.getAttribute('data-in-stock') === '1';
                 card.classList.toggle('is-hidden', hideOutOfStock && !inStock);
             });
+
+            this.track.scrollTo({ left: 0, behavior: 'smooth' });
+            this._updateArrowStates();
         });
     }
 

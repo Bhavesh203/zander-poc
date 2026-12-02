@@ -36,6 +36,12 @@
                        class="zanders-account-mobile-tab{% if activeRoute starts with('frontend.account.order') or activeRoute is same as('frontend.account.edit-order.page') %} is-active{% endif %}">
                         {{ 'account.ordersLink'|trans|sw_sanitize }}
                     </a>
+                    {% if config('core.cart.wishlistEnabled') %}
+                        <a href="{{ path('frontend.wishlist.page') }}"
+                           class="zanders-account-mobile-tab{% if activeRoute starts with('frontend.wishlist') %} is-active{% endif %}">
+                            {{ 'header.wishlist'|trans|default('My Wishlist')|sw_sanitize }}
+                        </a>
+                    {% endif %}
                     <a href="{{ path('frontend.account.logout.page') }}"
                        class="zanders-account-mobile-tab zanders-account-mobile-tab--logout">
                         {{ 'account.logout'|trans|sw_sanitize }}

@@ -1,0 +1,192 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{% block component_product_box_rating %}{% endblock %}
+
+{% block component_product_box_price %}
+<div class="product-card-meta">
+    {% if sku %}
+    <div class="product-card-meta-item">
+        <span class="meta-label">{{ 'zanders.productCard.itemNumber'|trans }}:</span>
+        <span class="meta-value">{{ sku }}</span>
+    </div>
+    {% endif %}
+
+    {% set upcVal = product.translated.customFields.upc ?: (product.customFields.upc ?: product.ean) %}
+    {% if upcVal %}
+    <div class="product-card-meta-item">
+        <span class="meta-label">{{ 'zanders.productCard.upc'|trans }}:</span>
+        <span class="meta-value">{{ upcVal }}</span>
+    </div>
+    {% endif %}
+
+    <div class="product-card-meta-item">
+        <span class="meta-label">{{ 'zanders.productCard.available'|trans }}:</span>
+        {% set availableStock = product.availableStock %}
+        {% set stock = product.stock %}
+        {% if availableStock is not null and availableStock > 0 %}
+        <span class="meta-value">{{ availableStock }}</span>
+        {% elseif stock is not null and stock > 0 %}
+        <span class="meta-value">{{ stock }}</span>
+        {% else %}
+        <span class="meta-value text-danger fw-semibold">0</span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block component_product_box_action %}
+{% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
+{% set displayFrom = product.calculatedPrices.count > 1 %}
+{% set detailUrl = seoUrl('frontend.detail.page', routeArguments) %}
+{% set price = product.calculatedPrice %}
+{% if product.calculatedPrices.count > 0 %}
+    {% set price = product.calculatedPrices.last %}
+{% endif %}
+{% if product.variantListingConfig.displayParent and product.parentId === null %}
+    {% set price = product.calculatedCheapestPrice %}
+{% endif %}
+
+{% set msrpVal = (price.listPrice ? price.listPrice.price : null) %}
+{% if not msrpVal and (product.translated.customFields.msrp or product.customFields.msrp) %}
+    {% set msrpVal = product.translated.customFields.msrp ?: product.customFields.msrp %}
+{% endif %}
+{% if not msrpVal %}
+    {% set msrpVal = price.unitPrice %}
+{% endif %}
+
+<div class="product-action-wrapper zanders-wishlist-card-actions">
+    <form action="{{ path('frontend.checkout.line-item.add') }}" method="post" class="buy-widget product-card-form"
+        data-add-to-cart="true">
+        <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas" class="js-redirect-to">
+        <input type="hidden" name="redirectParameters" data-redirect-parameters="true"
+            value="{{ {productId: id}|json_encode }}">
+        <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+        <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+        <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+        <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+        <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+        <input type="hidden" name="product-name" value="{{ name }}">
+
+        {% set minQty = product.minPurchase ?: 1 %}
+        {% set positiveStock = (product.availableStock is not null and product.availableStock > 0) ? product.availableStock : ((product.stock is not null and product.stock > 0) ? product.stock : 0) %}
+        {% set maxQty = product.maxPurchase ?: (positiveStock > 0 ? positiveStock : 100) %}
+        {% if maxQty < minQty %}{% set maxQty = minQty %}{% endif %}
+
+        <div class="product-card-qty-row">
+            <label for="wl-qty-{{ id }}" class="product-card-qty-label">{{ 'zanders.productCard.qty'|trans }}:</label>
+            <input type="number" id="wl-qty-{{ id }}" name="lineItems[{{ id }}][quantity]"
+                value="{{ minQty }}" min="{{ minQty }}"
+                max="{{ maxQty }}"
+                step="{{ product.purchaseSteps ?: 1 }}"
+                placeholder="00"
+                class="form-control product-card-qty-input" />
+        </div>
+
+        <div class="zanders-wishlist-price-row">
+            <div class="zanders-wishlist-price-left">
+                {% if price.listPrice and price.listPrice.price > price.unitPrice %}
+                    <span class="zanders-wishlist-price-old">{{ price.listPrice.price|currency }}</span>
+                {% endif %}
+                <span class="zanders-wishlist-price-current">{{ price.unitPrice|currency }}</span>
+            </div>
+            <div class="zanders-wishlist-price-right">
+                <span class="zanders-wishlist-msrp-label">{{ 'zanders.productCard.msrp'|trans }} :</span>
+                <span class="zanders-wishlist-msrp-val">{{ msrpVal|currency }}</span>
+            </div>
+        </div>
+
+        <div class="zanders-wishlist-comments-wrap">
+            <textarea class="form-control zanders-wishlist-comments js-zanders-wl-comment"
+                rows="2"
+                data-product-id="{{ id }}"
+                placeholder="Comments..."
+                aria-label="Comments for {{ name }}"></textarea>
+            <div class="zanders-wishlist-comment-status js-zanders-wl-comment-status" aria-live="polite"></div>
+        </div>
+
+        <div class="zanders-wishlist-circle-actions">
+            <button type="button"
+                class="zanders-wl-circle-btn zanders-wl-edit-btn js-zanders-wl-save-comment"
+                title="Save / Edit Comment">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+            </button>
+
+            <button type="submit"
+                form="wl-remove-{{ id }}"
+                class="zanders-wl-circle-btn zanders-wl-remove-btn"
+                aria-label="{{ 'wishlist.remove'|trans({ '%product_name%': name })|striptags }}"
+                title="{{ 'listing.removeFromWishlist'|trans|sw_sanitize }}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        {% set customBackorderEnabled = product.translated.customFields.custom_backorder_enabled ?? product.customFields.custom_backorder_enabled ?? false %}
+        {% set isCardInStock = positiveStock > 0 %}
+        {% set isCardBackOrder = (not isCardInStock) and (customBackorderEnabled or not product.isCloseout) %}
+        {% set canDirectOrder = (not displayFrom) and (product.childCount <= 0) and config('core.listing.allowBuyInListing') %}
+
+        <div class="zanders-wishlist-cta-wrap">
+            {% if isCardBackOrder %}
+                {% if canDirectOrder %}
+                <button type="submit" name="redirectTo" value="frontend.cart.offcanvas"
+                    class="btn btn-primary zanders-wishlist-cta-btn">
+                    {{ 'zanders.productCard.backOrder'|trans|default('BACK ORDER') }}
+                </button>
+                {% else %}
+                <a href="{{ detailUrl }}" class="btn btn-primary zanders-wishlist-cta-btn">
+                    {{ 'zanders.productCard.backOrder'|trans|default('BACK ORDER') }}
+                </a>
+                {% endif %}
+                <div class="zanders-wishlist-notify">You Will Be Notified When This Item Is Back In Stock</div>
+            {% elseif isCardInStock %}
+                {% set showBuyNow = theme_config('zanders-enable-buy-now') is not same as(false) %}
+                <div class="zanders-wishlist-cta-pair{% if not showBuyNow %} is-single{% endif %}">
+                    {% if canDirectOrder %}
+                    <button type="submit" name="redirectTo" value="frontend.cart.offcanvas"
+                        class="btn btn-primary zanders-wishlist-cta-btn">
+                        {{ 'zanders.productCard.addToCart'|trans }}
+                    </button>
+                    {% if showBuyNow %}
+                    <button type="button" class="btn btn-primary zanders-wishlist-cta-btn"
+                        onclick="var f=this.closest('form'); if(f){ var r=f.querySelector('input[name=redirectTo]'); if(r) r.value='frontend.checkout.confirm.page'; HTMLFormElement.prototype.submit.call(f); }">
+                        {{ 'zanders.productCard.buyNow'|trans }}
+                    </button>
+                    {% endif %}
+                    {% else %}
+                    <a href="{{ detailUrl }}" class="btn btn-primary zanders-wishlist-cta-btn">
+                        {{ 'zanders.productCard.addToCart'|trans }}
+                    </a>
+                    {% if showBuyNow %}
+                    <a href="{{ detailUrl }}" class="btn btn-primary zanders-wishlist-cta-btn">
+                        {{ 'zanders.productCard.buyNow'|trans }}
+                    </a>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="zanders-wishlist-oos-label">
+                    {{ 'zanders.productCard.outOfStock'|trans|default('OUT OF STOCK')|upper }}
+                </div>
+                <a href="{{ detailUrl }}" class="zanders-wishlist-notify-link">
+                    Notify Me, When Back In Stock
+                </a>
+            {% endif %}
+        </div>
+    </form>
+
+    {# Separate remove-from-wishlist form linked via form="wl-remove-{{ id }}" #}
+    <form id="wl-remove-{{ id }}"
+          action="{{ path('frontend.wishlist.product.delete', {id: id}) }}"
+          method="post"
+          class="d-none">
+        <input type="hidden" name="redirectTo" value="frontend.wishlist.page">
+    </form>
+</div>
+{% endblock %}
+

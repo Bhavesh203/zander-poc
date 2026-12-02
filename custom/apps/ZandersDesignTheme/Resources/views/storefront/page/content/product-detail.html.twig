@@ -1,52 +1,44 @@
 {#
-    Zanders Product Detail Page (PDP) Override
-    ==========================================================================
-    Extends `@Storefront/storefront/page/content/product-detail.html.twig` to
-    render the complete Zanders Sporting Goods PDP layout:
-    1. Breadcrumb bar
-    2. Top 2-column Product Showcase:
-       - Left: Bordered main product gallery with floating Wishlist (logged-in
-         only) + Compare scale icon buttons, plus interactive thumbnail grid
-       - Right: Uppercase Title, Item Number, Available count, Price + MSRP,
-         optional Variant Configurator, Qty + crimson ADD TO CART / BACK ORDER
-         CTA, gray QUICK OVERVIEW & FEATURES boxes, dark CREATE CUSTOMER QUOTE
-         & EMAIL TO A FRIEND buttons, and California Prop 65 Warning banner
-    3. ALTERNATIVE PRODUCTS 4-column carousel with live HIDE OUT OF STOCK ITEMS
-       toggle and Prev / Next arrows
-    4. ADDITIONAL INFORMATION 2-column specification table
-    5. Supporting Customer Quote & California Prop 65 Bootstrap modals
+Zanders Product Detail Page (PDP) Override
+==========================================================================
+Extends `@Storefront/storefront/page/content/product-detail.html.twig` to
+render the complete Zanders Sporting Goods PDP layout:
+1. Breadcrumb bar
+2. Top 2-column Product Showcase:
+- Left: Bordered main product gallery with floating Wishlist (logged-in
+only) + Compare scale icon buttons, plus interactive thumbnail grid
+- Right: Uppercase Title, Item Number, Available count, Price + MSRP,
+optional Variant Configurator, Qty + crimson ADD TO CART / BACK ORDER
+CTA, gray QUICK OVERVIEW & FEATURES boxes, dark CREATE CUSTOMER QUOTE
+& EMAIL TO A FRIEND buttons, and California Prop 65 Warning banner
+3. ALTERNATIVE PRODUCTS 4-column carousel with live HIDE OUT OF STOCK ITEMS
+toggle and Prev / Next arrows
+4. ADDITIONAL INFORMATION 2-column specification table
+5. Supporting Customer Quote & California Prop 65 Bootstrap modals
 #}
 {% sw_extends '@Storefront/storefront/page/content/product-detail.html.twig' %}
 
 {% block cms_content %}
-    {% set product = page.product %}
-    {% set id = product.id %}
-    {% set name = product.translated.name %}
-    {% set sku = product.productNumber %}
-    {% set upcVal = product.translated.customFields.upc ?: (product.customFields.upc ?: product.ean) %}
-    {% set isCustomerLoggedIn = context.customer is not null and not context.customer.guest %}
+{% set product = page.product %}
+{% set id = product.id %}
+{% set name = product.translated.name %}
+{% set sku = product.productNumber %}
+{% set upcVal = product.translated.customFields.upc ?: (product.customFields.upc ?: product.ean) %}
+{% set isCustomerLoggedIn = context.customer is not null and not context.customer.guest %}
 
-    {# Resolve primary price, list price, MSRP, and MAP safely #}
-    {% set price = product.calculatedPrice %}
-    {% if product.calculatedPrices is defined and product.calculatedPrices.count > 0 %}
-        {% set price = product.calculatedPrices.last %}
-    {% endif %}
-    {% set unitPrice = price ? price.unitPrice : 0 %}
-    {% set listPriceVal = (price and price.listPrice) ? price.listPrice.price : null %}
+{# Resolve primary price, list price, MSRP, and MAP safely #}
+{% set price = product.calculatedPrice %}
+{% if product.calculatedPrices is defined and product.calculatedPrices.count > 0 %}
+{% set price = product.calculatedPrices.last %}
+{% endif %}
+{% set unitPrice = price ? price.unitPrice : 0 %}
+{% set listPriceVal = (price and price.listPrice) ? price.listPrice.price : null %}
 
-    {% set msrpVal = product.translated.customFields.msrp ?: (product.customFields.msrp ?: null) %}
-    {% if (not msrpVal or msrpVal <= 0) and listPriceVal %}
-        {% set msrpVal = listPriceVal %}
-    {% endif %}
-    {% if not msrpVal or msrpVal <= 0 %}
-        {% set msrpVal = unitPrice %}
-    {% endif %}
-
-    {% set mapVal = product.translated.customFields.map ?: (product.customFields.map ?: null) %}
-
-    {# Stock & buyability states #}
-    {% set stockQty = product.availableStock is not null ? product.availableStock : (product.stock ?: 0) %}
-    {% set isInStock = stockQty > 0 %}
+{% set msrpVal = product.translated.customFields.msrp ?: (product.customFields.msrp ?: null) %}
+{% if (not msrpVal or msrpVal <= 0) and listPriceVal %} {% set msrpVal=listPriceVal %} {% endif %} {% if not msrpVal or
+    msrpVal <=0 %} {% set msrpVal=unitPrice %} {% endif %} {% set mapVal=product.translated.customFields.map ?:
+    (product.customFields.map ?: null) %} {# Stock & buyability states #} {% set stockQty=product.availableStock is not
+    null ? product.availableStock : (product.stock ?: 0) %} {% set isInStock=stockQty> 0 %}
     {% set isBackOrder = (not isInStock) and (not product.isCloseout) %}
     {% set canBuy = isInStock or isBackOrder %}
 
@@ -54,34 +46,36 @@
     {% set galleryMedia = [] %}
     {% set seenMediaIds = [] %}
     {% if product.cover and product.cover.media and product.cover.media.url %}
-        {% set galleryMedia = galleryMedia|merge([product.cover.media]) %}
-        {% set seenMediaIds = seenMediaIds|merge([product.cover.media.id]) %}
+    {% set galleryMedia = galleryMedia|merge([product.cover.media]) %}
+    {% set seenMediaIds = seenMediaIds|merge([product.cover.media.id]) %}
     {% endif %}
     {% if product.media %}
-        {% for pm in product.media %}
-            {% if pm.media and pm.media.url and (pm.media.id not in seenMediaIds) %}
-                {% set galleryMedia = galleryMedia|merge([pm.media]) %}
-                {% set seenMediaIds = seenMediaIds|merge([pm.media.id]) %}
-            {% endif %}
-        {% endfor %}
+    {% for pm in product.media %}
+    {% if pm.media and pm.media.url and (pm.media.id not in seenMediaIds) %}
+    {% set galleryMedia = galleryMedia|merge([pm.media]) %}
+    {% set seenMediaIds = seenMediaIds|merge([pm.media.id]) %}
+    {% endif %}
+    {% endfor %}
     {% endif %}
     {% set mainMedia = galleryMedia|first %}
 
-    {% set altProducts = (page.extensions.zandersAlternativeProducts is defined and page.extensions.zandersAlternativeProducts.products is defined)
-        ? page.extensions.zandersAlternativeProducts.products
-        : [] %}
+    {% set altProducts = (page.extensions.zandersAlternativeProducts is defined and
+    page.extensions.zandersAlternativeProducts.products is defined)
+    ? page.extensions.zandersAlternativeProducts.products
+    : [] %}
 
     {% set detailUrl = seoUrl('frontend.detail.page', { productId: id }) %}
     {% set mailSubject = ('Zanders Product: ' ~ name ~ ' (' ~ sku ~ ')')|url_encode %}
-    {% set mailBody = ('Check out this item at Zanders Sporting Goods:\n\n' ~ name ~ '\nItem Number: ' ~ sku ~ '\nPrice: ' ~ (unitPrice|currency) ~ '\n\n' ~ app.request.uri)|url_encode %}
+    {% set mailBody = ('Check out this item at Zanders Sporting Goods:\n\n' ~ name ~ '\nItem Number: ' ~ sku ~ '\nPrice:
+    ' ~ (unitPrice|currency) ~ '\n\n' ~ app.request.uri)|url_encode %}
 
     <div class="zanders-pdp-page container" itemscope itemtype="https://schema.org/Product">
         <meta itemprop="name" content="{{ name|e('html_attr') }}">
         <meta itemprop="sku" content="{{ sku|e('html_attr') }}">
 
         {# =================================================================
-           1. TOP 2-COLUMN PRODUCT SHOWCASE
-           ================================================================= #}
+        1. TOP 2-COLUMN PRODUCT SHOWCASE
+        ================================================================= #}
         <section class="zanders-pdp-showcase">
             <div class="row g-4 align-items-start">
 
@@ -91,10 +85,10 @@
                         {# Top-right floating Wishlist, Compare & Zoom buttons #}
                         <div class="zanders-pdp-gallery-actions">
                             <button type="button"
-                                    class="zanders-pdp-float-icon zanders-pdp-zoom-btn js-zanders-pdp-zoom-btn"
-                                    title="Click to zoom image"
-                                    aria-label="Click to zoom image">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                class="zanders-pdp-float-icon zanders-pdp-zoom-btn js-zanders-pdp-zoom-btn"
+                                title="Click to zoom image" aria-label="Click to zoom image">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="11" cy="11" r="8"></circle>
                                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                     <line x1="11" y1="8" x2="11" y2="14"></line>
@@ -102,109 +96,112 @@
                                 </svg>
                             </button>
                             {% if config('core.cart.wishlistEnabled') and isCustomerLoggedIn %}
-                                {% set addToWishlistOptions = {
-                                    productId: id,
-                                    router: {
-                                        add: {
-                                            afterLoginPath: path('frontend.wishlist.add.after.login', { productId: id }),
-                                            path: path('frontend.wishlist.product.add', { productId: id }),
-                                        },
-                                        remove: {
-                                            path: path('frontend.wishlist.product.remove', { productId: id }),
-                                        }
-                                    },
-                                    texts: {
-                                        add: 'listing.addToWishlist'|trans|sw_sanitize,
-                                        remove: 'listing.removeFromWishlist'|trans|sw_sanitize
-                                    }
-                                } %}
-                                <button type="button"
-                                        class="zanders-pdp-float-icon product-wishlist-btn product-wishlist-{{ id }} product-wishlist-not-added"
-                                        title="{{ 'listing.addToWishlist'|trans|sw_sanitize }}"
-                                        aria-label="{{ 'listing.addToWishlist'|trans|sw_sanitize }}"
-                                        data-add-to-wishlist="true"
-                                        data-product-id="{{ id }}"
-                                        data-add-to-wishlist-options="{{ addToWishlistOptions|json_encode }}">
-                                    <span class="icon-wishlist-not-added">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="icon-wishlist-added">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#991020" stroke="#991020"
-                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                                        </svg>
-                                    </span>
-                                </button>
+                            {% set addToWishlistOptions = {
+                            productId: id,
+                            router: {
+                            add: {
+                            afterLoginPath: path('frontend.wishlist.add.after.login', { productId: id }),
+                            path: path('frontend.wishlist.product.add', { productId: id }),
+                            },
+                            remove: {
+                            path: path('frontend.wishlist.product.remove', { productId: id }),
+                            }
+                            },
+                            texts: {
+                            add: 'listing.addToWishlist'|trans|sw_sanitize,
+                            remove: 'listing.removeFromWishlist'|trans|sw_sanitize
+                            }
+                            } %}
+                            <button type="button"
+                                class="zanders-pdp-float-icon product-wishlist-btn product-wishlist-{{ id }} product-wishlist-not-added"
+                                title="{{ 'listing.addToWishlist'|trans|sw_sanitize }}"
+                                aria-label="{{ 'listing.addToWishlist'|trans|sw_sanitize }}" data-add-to-wishlist="true"
+                                data-product-id="{{ id }}"
+                                data-add-to-wishlist-options="{{ addToWishlistOptions|json_encode }}">
+                                <span class="icon-wishlist-not-added">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="icon-wishlist-added">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#991020" stroke="#991020"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                        </path>
+                                    </svg>
+                                </span>
+                            </button>
                             {% endif %}
 
                             {% if config('FroshProductCompare.config.active') %}
-                                {% set addToCompareOptions = {
-                                    productId: id,
-                                    showIconOnly: true,
-                                    defaultText: 'froshProductCompare.general.addToCompare'|trans|sw_sanitize,
-                                    addedText: 'froshProductCompare.general.removeFromCompare'|trans|sw_sanitize
-                                } %}
-                                <button type="button"
-                                        class="zanders-pdp-float-icon zanders-pdp-compare-btn"
-                                        data-add-to-compare-button="true"
-                                        data-add-to-compare-button-options="{{ addToCompareOptions|json_encode }}"
-                                        title="{{ 'zanders.productCard.compare'|trans|default('Compare') }}"
-                                        aria-label="{{ 'zanders.productCard.compare'|trans|default('Compare') }}">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-                                        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-                                        <path d="M7 21h10" />
-                                        <path d="M12 3v18" />
-                                        <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
-                                    </svg>
-                                </button>
+                            {% set addToCompareOptions = {
+                            productId: id,
+                            showIconOnly: true,
+                            defaultText: 'froshProductCompare.general.addToCompare'|trans|sw_sanitize,
+                            addedText: 'froshProductCompare.general.removeFromCompare'|trans|sw_sanitize
+                            } %}
+                            <button type="button" class="zanders-pdp-float-icon zanders-pdp-compare-btn"
+                                data-add-to-compare-button="true"
+                                data-add-to-compare-button-options="{{ addToCompareOptions|json_encode }}"
+                                title="{{ 'zanders.productCard.compare'|trans|default('Compare') }}"
+                                aria-label="{{ 'zanders.productCard.compare'|trans|default('Compare') }}">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                                    <path d="M7 21h10" />
+                                    <path d="M12 3v18" />
+                                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                                </svg>
+                            </button>
                             {% endif %}
                         </div>
 
                         {% if mainMedia %}
-                            <div class="zanders-pdp-zoom-wrapper js-zanders-pdp-zoom-wrapper" title="Click to zoom / Hover to magnify">
-                                <img src="{{ mainMedia.url }}"
-                                     alt="{{ mainMedia.translated.alt ?: name }}"
-                                     title="{{ mainMedia.translated.title ?: name }}"
-                                     class="zanders-pdp-main-img js-zanders-pdp-main-img"
-                                     itemprop="image">
-                                <div class="zanders-pdp-zoom-hint">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                        <line x1="11" y1="8" x2="11" y2="14"></line>
-                                        <line x1="8" y1="11" x2="14" y2="11"></line>
-                                    </svg>
-                                    <span>Hover to zoom &bull; Click for full view</span>
-                                </div>
+                        <div class="zanders-pdp-zoom-wrapper js-zanders-pdp-zoom-wrapper"
+                            title="Click to zoom / Hover to magnify">
+                            <img src="{{ mainMedia.url }}" alt="{{ mainMedia.translated.alt ?: name }}"
+                                title="{{ mainMedia.translated.title ?: name }}"
+                                class="zanders-pdp-main-img js-zanders-pdp-main-img" itemprop="image">
+                            <div class="zanders-pdp-zoom-hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                                </svg>
+                                <span>Hover to zoom &bull; Click for full view</span>
                             </div>
+                        </div>
                         {% else %}
-                            <div class="zanders-pdp-main-placeholder">
-                                {% sw_icon 'placeholder' style { size: 'fluid' } %}
-                            </div>
+                        <div class="zanders-pdp-main-placeholder">
+                            {% sw_icon 'placeholder' style { size: 'fluid' } %}
+                        </div>
                         {% endif %}
                     </div>
 
                     {# Thumbnail Preview Row below main gallery image #}
                     {% if galleryMedia|length > 0 %}
-                        <div class="zanders-pdp-gallery-thumbs">
-                            {% for mediaItem in galleryMedia %}
-                                <button type="button"
-                                        class="zanders-pdp-thumb-btn js-zanders-pdp-thumb{% if loop.first %} is-active{% endif %}"
-                                        data-img-src="{{ mediaItem.url }}"
-                                        data-img-alt="{{ (mediaItem.translated.alt ?: name)|e('html_attr') }}"
-                                        aria-label="View image {{ loop.index }}">
-                                    <img src="{{ mediaItem.url }}"
-                                         alt="{{ mediaItem.translated.alt ?: name }}"
-                                         loading="lazy"
-                                         class="zanders-pdp-thumb-img">
-                                </button>
-                            {% endfor %}
-                        </div>
+                    <div class="zanders-pdp-gallery-thumbs">
+                        {% for mediaItem in galleryMedia %}
+                        <button type="button"
+                            class="zanders-pdp-thumb-btn js-zanders-pdp-thumb{% if loop.first %} is-active{% endif %}"
+                            data-img-src="{{ mediaItem.url }}"
+                            data-img-alt="{{ (mediaItem.translated.alt ?: name)|e('html_attr') }}"
+                            aria-label="View image {{ loop.index }}">
+                            <img src="{{ mediaItem.url }}" alt="{{ mediaItem.translated.alt ?: name }}" loading="lazy"
+                                class="zanders-pdp-thumb-img">
+                        </button>
+                        {% endfor %}
+                    </div>
                     {% endif %}
                 </div>
 
@@ -213,23 +210,23 @@
                     <h1 class="zanders-pdp-title">{{ name }}</h1>
 
                     {% if config('core.listing.showReview') %}
-                        {% set productReviews = page.extensions.zandersProductReviews ?? null %}
-                        {% set reviewTotal = productReviews ? productReviews.matrix.totalReviewCount : 0 %}
-                        <a href="#zanders-pdp-reviews" class="zanders-pdp-rating-summary">
-                            {% if product.ratingAverage %}
-                                {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
-                                    points: product.ratingAverage,
-                                    style: 'text-primary'
-                                } %}
-                                <span class="zanders-pdp-rating-count">
-                                    ({{ reviewTotal }} {{ reviewTotal == 1 ? 'Review' : 'Reviews' }})
-                                </span>
-                            {% else %}
-                                <span class="zanders-pdp-rating-cta">
-                                    {{ 'zanders.pdp.writeReview'|trans|sw_sanitize }}
-                                </span>
-                            {% endif %}
-                        </a>
+                    {% set productReviews = page.extensions.zandersProductReviews ?? null %}
+                    {% set reviewTotal = productReviews ? productReviews.matrix.totalReviewCount : 0 %}
+                    <a href="#zanders-pdp-reviews" class="zanders-pdp-rating-summary">
+                        {% if product.ratingAverage %}
+                        {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                        points: product.ratingAverage,
+                        style: 'text-primary'
+                        } %}
+                        <span class="zanders-pdp-rating-count">
+                            ({{ reviewTotal }} {{ reviewTotal == 1 ? 'Review' : 'Reviews' }})
+                        </span>
+                        {% else %}
+                        <span class="zanders-pdp-rating-cta">
+                            {{ 'zanders.pdp.writeReview'|trans|sw_sanitize }}
+                        </span>
+                        {% endif %}
+                    </a>
                     {% endif %}
 
                     <div class="zanders-pdp-meta-lines">
@@ -246,7 +243,7 @@
                         <meta itemprop="price" content="{{ unitPrice }}">
                         <div class="zanders-pdp-price-main">
                             {% if listPriceVal and listPriceVal > unitPrice %}
-                                <span class="zanders-pdp-price-old">{{ listPriceVal|currency }}</span>
+                            <span class="zanders-pdp-price-old">{{ listPriceVal|currency }}</span>
                             {% endif %}
                             <span class="zanders-pdp-price-current">{{ unitPrice|currency }}</span>
                         </div>
@@ -257,22 +254,21 @@
 
                     {# Variant Configurator (renders automatically for variant products) #}
                     {% if page.configuratorSettings is defined and page.configuratorSettings|length > 0 %}
-                        <div class="zanders-pdp-configurator">
-                            {% sw_include '@Storefront/storefront/component/buy-widget/configurator.html.twig' with {
-                                product: product,
-                                configuratorSettings: page.configuratorSettings,
-                                pageType: 'product_detail'
-                            } %}
-                        </div>
+                    <div class="zanders-pdp-configurator">
+                        {% sw_include '@Storefront/storefront/component/buy-widget/configurator.html.twig' with {
+                        product: product,
+                        configuratorSettings: page.configuratorSettings,
+                        pageType: 'product_detail'
+                        } %}
+                    </div>
                     {% endif %}
 
                     {# Add to Cart / Back Order Form #}
-                    <form action="{{ path('frontend.checkout.line-item.add') }}"
-                          method="post"
-                          class="buy-widget zanders-pdp-buy-form"
-                          data-add-to-cart="true">
+                    <form action="{{ path('frontend.checkout.line-item.add') }}" method="post"
+                        class="buy-widget zanders-pdp-buy-form" data-add-to-cart="true">
                         <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas">
-                        <input type="hidden" name="redirectParameters" data-redirect-parameters="true" value="{{ {productId: id}|json_encode }}">
+                        <input type="hidden" name="redirectParameters" data-redirect-parameters="true"
+                            value="{{ {productId: id}|json_encode }}">
                         <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
                         <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
                         <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
@@ -282,30 +278,27 @@
 
                         <div class="zanders-pdp-buy-row">
                             <div class="zanders-pdp-qty-group">
-                                <label for="zandersPdpQty" class="zanders-pdp-qty-label">Qty</label>
-                                <input type="number"
-                                       id="zandersPdpQty"
-                                       name="lineItems[{{ id }}][quantity]"
-                                       value="{{ product.minPurchase ?: 1 }}"
-                                       min="{{ product.minPurchase ?: 1 }}"
-                                       max="{{ product.maxPurchase ?: 999 }}"
-                                       step="{{ product.purchaseSteps ?: 1 }}"
-                                       class="form-control zanders-pdp-qty-input js-zanders-pdp-qty">
+                                <label for="zandersPdpQty" class="zanders-pdp-qty-label">Qty:</label>
+                                <input type="number" id="zandersPdpQty" name="lineItems[{{ id }}][quantity]"
+                                    value="{{ product.minPurchase ?: 1 }}" min="{{ product.minPurchase ?: 1 }}"
+                                    max="{{ product.maxPurchase ?: 999 }}" step="{{ product.purchaseSteps ?: 1 }}"
+                                    placeholder="00"
+                                    class="form-control zanders-pdp-qty-input js-zanders-pdp-qty">
                             </div>
 
                             <div class="zanders-pdp-cta-wrap">
                                 {% if canBuy %}
-                                    <button type="submit" class="btn zanders-pdp-btn-buy">
-                                        {% if isBackOrder %}
-                                            BACK ORDER
-                                        {% else %}
-                                            ADD TO CART
-                                        {% endif %}
-                                    </button>
+                                <button type="submit" class="btn zanders-pdp-btn-buy">
+                                    {% if isBackOrder %}
+                                    BACK ORDER
+                                    {% else %}
+                                    ADD TO CART
+                                    {% endif %}
+                                </button>
                                 {% else %}
-                                    <button type="button" class="btn zanders-pdp-btn-buy is-disabled" disabled>
-                                        OUT OF STOCK
-                                    </button>
+                                <button type="button" class="btn zanders-pdp-btn-buy is-disabled" disabled>
+                                    OUT OF STOCK
+                                </button>
                                 {% endif %}
                             </div>
                         </div>
@@ -316,32 +309,33 @@
                         <h2 class="zanders-pdp-box-heading">QUICK OVERVIEW</h2>
                         <div class="zanders-pdp-box-body" itemprop="description">
                             {% if product.translated.description %}
-                                {{ product.translated.description|striptags|u.truncate(240, '...') }}
+                            {{ product.translated.description|striptags|u.truncate(240, '...') }}
                             {% else %}
-                                {{ name }} — Genuine dealer-supplied sporting goods product from Zanders Sporting Goods (Item #{{ sku }}).
+                            {{ name }} — Genuine dealer-supplied sporting goods product from Zanders Sporting Goods
+                            (Item #{{ sku }}).
                             {% endif %}
                         </div>
                     </div>
 
                     {# Features Gray Box #}
-                    <div class="zanders-pdp-info-box">
+                    <div class="zanders-pdp-info-box zanders-pdp-info-box--features">
                         <h2 class="zanders-pdp-box-heading">FEATURES</h2>
                         <ul class="zanders-pdp-features-list">
                             {% if product.manufacturer and product.manufacturer.translated.name %}
-                                <li>Manufacturer: {{ product.manufacturer.translated.name }}</li>
+                            <li>Manufacturer: {{ product.manufacturer.translated.name }}</li>
                             {% endif %}
                             {% if product.sortedProperties|length > 0 %}
-                                {% for propGroup in product.sortedProperties %}
-                                    <li>
-                                        {{ propGroup.translated.name }}:
-                                        {% for opt in propGroup.options %}
-                                            {{ opt.translated.name }}{% if not loop.last %}, {% endif %}
-                                        {% endfor %}
-                                    </li>
+                            {% for propGroup in product.sortedProperties %}
+                            <li>
+                                {{ propGroup.translated.name }}:
+                                {% for opt in propGroup.options %}
+                                {{ opt.translated.name }}{% if not loop.last %}, {% endif %}
                                 {% endfor %}
+                            </li>
+                            {% endfor %}
                             {% endif %}
                             {% if upcVal %}
-                                <li>UPC: {{ upcVal }}</li>
+                            <li>UPC: {{ upcVal }}</li>
                             {% endif %}
                             <li>Item Number: {{ sku }}</li>
                         </ul>
@@ -349,32 +343,31 @@
 
                     {# Secondary Dealer Actions: Create Customer Quote & Email to a Friend #}
                     <div class="zanders-pdp-secondary-btns">
-                        <button type="button"
-                                class="btn zanders-pdp-dark-btn js-zanders-open-quote"
-                                data-bs-toggle="modal"
-                                data-bs-target="#zandersCustomerQuoteModal">
+                        <button type="button" class="btn zanders-pdp-dark-btn js-zanders-open-quote"
+                            data-bs-toggle="modal" data-bs-target="#zandersCustomerQuoteModal">
                             CREATE CUSTOMER QUOTE
                         </button>
                         <a href="mailto:?subject={{ mailSubject }}&body={{ mailBody }}"
-                           class="btn zanders-pdp-dark-btn">
+                            class="btn zanders-pdp-dark-btn">
                             EMAIL TO A FRIEND
                         </a>
                     </div>
 
                     {# California Prop 65 Warning Box #}
                     <div class="zanders-pdp-prop65">
-                        <svg class="zanders-pdp-prop65-icon" width="18" height="18" viewBox="0 0 24 24" fill="#f0b429"
-                             stroke="#9c6b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <svg class="zanders-pdp-prop65-icon" width="40" height="40" viewBox="0 0 24 24" fill="#f0b429"
+                            stroke="#9c6b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path
+                                d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
                             <line x1="12" y1="9" x2="12" y2="13" stroke="#111111" stroke-width="2"></line>
                             <line x1="12" y1="17" x2="12.01" y2="17" stroke="#111111" stroke-width="2.2"></line>
                         </svg>
                         <span class="zanders-pdp-prop65-text">
                             <strong>WARNING:</strong>
-                            <button type="button"
-                                    class="zanders-pdp-prop65-link"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#zandersProp65Modal">
+                            <button type="button" class="zanders-pdp-prop65-link" data-bs-toggle="modal"
+                                data-bs-target="#zandersProp65Modal">
                                 California Prop 65 Warning
                             </button>
                         </span>
@@ -384,30 +377,35 @@
         </section>
 
         {# =================================================================
-           2. RELATED / ALTERNATIVE PRODUCTS SLIDER SECTION
-              (Powered by ZandersRelatedProductSlider Plugin)
-           ================================================================= #}
-        {% set relatedProducts = (page.extensions.zandersRelatedProducts is defined and page.extensions.zandersRelatedProducts.products is defined)
-            ? page.extensions.zandersRelatedProducts.products
-            : altProducts %}
-        {% set relatedTitle = (page.extensions.zandersRelatedProducts is defined and page.extensions.zandersRelatedProducts.title is defined and page.extensions.zandersRelatedProducts.title != 'ALTERNATIVE PRODUCTS')
-            ? page.extensions.zandersRelatedProducts.title
-            : 'RELATED PRODUCTS' %}
-        {% set relatedConfig = (page.extensions.zandersRelatedProducts is defined and page.extensions.zandersRelatedProducts.config is defined)
-            ? page.extensions.zandersRelatedProducts.config
-            : null %}
+        2. RELATED / ALTERNATIVE PRODUCTS SLIDER SECTION
+        (Powered by ZandersRelatedProductSlider Plugin)
+        ================================================================= #}
+        {% set relatedProducts = (page.extensions.zandersRelatedProducts is defined and
+        page.extensions.zandersRelatedProducts.products is defined)
+        ? page.extensions.zandersRelatedProducts.products
+        : altProducts %}
+        {% set relatedTitle = (page.extensions.zandersRelatedProducts is defined and
+        page.extensions.zandersRelatedProducts.title is defined and page.extensions.zandersRelatedProducts.title !=
+        'ALTERNATIVE PRODUCTS')
+        ? page.extensions.zandersRelatedProducts.title
+        : 'RELATED PRODUCTS' %}
+        {% set relatedConfig = (page.extensions.zandersRelatedProducts is defined and
+        page.extensions.zandersRelatedProducts.config is defined)
+        ? page.extensions.zandersRelatedProducts.config
+        : null %}
 
         {% if relatedProducts|length > 0 %}
-            {% sw_include '@ZandersRelatedProductSlider/storefront/component/product/related-product-slider.html.twig' with {
-                products: relatedProducts,
-                title: relatedTitle,
-                config: relatedConfig
-            } %}
+        {% sw_include '@ZandersRelatedProductSlider/storefront/component/product/related-product-slider.html.twig' with
+        {
+        products: relatedProducts,
+        title: relatedTitle,
+        config: relatedConfig
+        } %}
         {% endif %}
 
         {# =================================================================
-           3. ADDITIONAL INFORMATION SPECIFICATION TABLE
-           ================================================================= #}
+        3. ADDITIONAL INFORMATION SPECIFICATION TABLE
+        ================================================================= #}
         <section class="zanders-pdp-section zanders-pdp-additional-info">
             <div class="zanders-pdp-section-header">
                 <h2 class="zanders-pdp-section-title">ADDITIONAL INFORMATION</h2>
@@ -417,20 +415,22 @@
                 <table class="zanders-pdp-specs-table">
                     <tbody>
                         {% if product.manufacturer and product.manufacturer.translated.name %}
-                            <tr>
-                                <th>MANUFACTURER</th>
-                                <td>
-                                    <div class="zanders-pdp-mfg-name">{{ product.manufacturer.translated.name }}</div>
-                                    {% if product.manufacturer.translated.description %}
-                                        <div class="zanders-pdp-mfg-desc">{{ product.manufacturer.translated.description|striptags }}</div>
-                                    {% endif %}
-                                    {% if product.manufacturer.link %}
-                                        <div class="zanders-pdp-mfg-link">
-                                            <a href="{{ product.manufacturer.link }}" target="_blank" rel="noopener">{{ product.manufacturer.link }}</a>
-                                        </div>
-                                    {% endif %}
-                                </td>
-                            </tr>
+                        <tr>
+                            <th>MANUFACTURER</th>
+                            <td>
+                                <div class="zanders-pdp-mfg-name">{{ product.manufacturer.translated.name }}</div>
+                                {% if product.manufacturer.translated.description %}
+                                <div class="zanders-pdp-mfg-desc">{{
+                                    product.manufacturer.translated.description|striptags }}</div>
+                                {% endif %}
+                                {% if product.manufacturer.link %}
+                                <div class="zanders-pdp-mfg-link">
+                                    <a href="{{ product.manufacturer.link }}" target="_blank" rel="noopener">{{
+                                        product.manufacturer.link }}</a>
+                                </div>
+                                {% endif %}
+                            </td>
+                        </tr>
                         {% endif %}
 
                         <tr>
@@ -444,53 +444,53 @@
                         </tr>
 
                         {% if upcVal %}
-                            <tr>
-                                <th>UPC</th>
-                                <td>{{ upcVal }}</td>
-                            </tr>
+                        <tr>
+                            <th>UPC</th>
+                            <td>{{ upcVal }}</td>
+                        </tr>
                         {% endif %}
 
                         {% if product.height and product.width and product.length %}
-                            <tr>
-                                <th>DIMENSION</th>
-                                <td>{{ product.height }} X {{ product.width }} X {{ product.length }}</td>
-                            </tr>
+                        <tr>
+                            <th>DIMENSION</th>
+                            <td>{{ product.height }} X {{ product.width }} X {{ product.length }}</td>
+                        </tr>
                         {% endif %}
 
                         {% for propGroup in product.sortedProperties %}
-                            <tr>
-                                <th>{{ propGroup.translated.name|upper }}</th>
-                                <td>
-                                    {% for opt in propGroup.options %}
-                                        {{ opt.translated.name|upper }}{% if not loop.last %}, {% endif %}
-                                    {% endfor %}
-                                </td>
-                            </tr>
+                        <tr>
+                            <th>{{ propGroup.translated.name|upper }}</th>
+                            <td>
+                                {% for opt in propGroup.options %}
+                                {{ opt.translated.name|upper }}{% if not loop.last %}, {% endif %}
+                                {% endfor %}
+                            </td>
+                        </tr>
                         {% endfor %}
 
                         {% if product.height %}
-                            <tr>
-                                <th>HEIGHT</th>
-                                <td>{{ product.height|number_format(4, '.', '') }}</td>
-                            </tr>
+                        <tr>
+                            <th>HEIGHT</th>
+                            <td>{{ product.height|number_format(4, '.', '') }}</td>
+                        </tr>
                         {% endif %}
                         {% if product.width %}
-                            <tr>
-                                <th>WIDTH</th>
-                                <td>{{ product.width|number_format(4, '.', '') }}</td>
-                            </tr>
+                        <tr>
+                            <th>WIDTH</th>
+                            <td>{{ product.width|number_format(4, '.', '') }}</td>
+                        </tr>
                         {% endif %}
                         {% if product.length %}
-                            <tr>
-                                <th>LENGTH</th>
-                                <td>{{ product.length|number_format(4, '.', '') }}</td>
-                            </tr>
+                        <tr>
+                            <th>LENGTH</th>
+                            <td>{{ product.length|number_format(4, '.', '') }}</td>
+                        </tr>
                         {% endif %}
                         {% if product.weight %}
-                            <tr>
-                                <th>WEIGHT</th>
-                                <td>{{ product.weight|number_format(2, '.', '') }} lbs</td>
-                            </tr>
+                        <tr>
+                            <th>WEIGHT</th>
+                            <td>{{ product.weight|number_format(2, '.', '') }} lbs</td>
+                        </tr>
                         {% endif %}
 
                         <tr>
@@ -499,10 +499,10 @@
                         </tr>
 
                         {% if mapVal and mapVal > 0 %}
-                            <tr>
-                                <th>MAP</th>
-                                <td>{{ mapVal|currency }}</td>
-                            </tr>
+                        <tr>
+                            <th>MAP</th>
+                            <td>{{ mapVal|currency }}</td>
+                        </tr>
                         {% endif %}
 
                         <tr>
@@ -515,31 +515,34 @@
         </section>
 
         {# =====================================================================
-           4B. CUSTOMER REVIEWS & RATINGS
-           ===================================================================== #}
+        4B. CUSTOMER REVIEWS & RATINGS
+        ===================================================================== #}
         {% if config('core.listing.showReview') %}
-            <section id="zanders-pdp-reviews" class="zanders-pdp-reviews-section" aria-label="{{ 'detail.tabsReview'|trans|default('Reviews')|striptags }}">
-                <div class="zanders-pdp-section-header">
-                    <h2 class="zanders-pdp-section-title">{{ 'detail.tabsReview'|trans|default('REVIEWS')|sw_sanitize }}</h2>
-                    <div class="zanders-pdp-section-rule"></div>
-                </div>
+        <section id="zanders-pdp-reviews" class="zanders-pdp-reviews-section"
+            aria-label="{{ 'detail.tabsReview'|trans|default('Reviews')|striptags }}">
+            <div class="zanders-pdp-section-header">
+                <h2 class="zanders-pdp-section-title">{{ 'detail.tabsReview'|trans|default('REVIEWS')|sw_sanitize }}
+                </h2>
+                <div class="zanders-pdp-section-rule"></div>
+            </div>
 
-                <div class="zanders-pdp-reviews-card">
-                    {% sw_include '@Storefront/storefront/component/review/review.html.twig' with {
-                        reviews: page.extensions.zandersProductReviews ?? null,
-                        product: product,
-                        ratingSuccess: app.request.get('success'),
-                        redirectTo: 'frontend.detail.page'
-                    } %}
-                </div>
-            </section>
+            <div class="zanders-pdp-reviews-card">
+                {% sw_include '@Storefront/storefront/component/review/review.html.twig' with {
+                reviews: page.extensions.zandersProductReviews ?? null,
+                product: product,
+                ratingSuccess: app.request.get('success'),
+                redirectTo: 'frontend.detail.page'
+                } %}
+            </div>
+        </section>
         {% endif %}
     </div>
 
     {# =====================================================================
-       4. CUSTOMER QUOTE MODAL
-       ===================================================================== #}
-    <div class="modal fade" id="zandersCustomerQuoteModal" tabindex="-1" aria-labelledby="zandersQuoteModalLabel" aria-hidden="true">
+    4. CUSTOMER QUOTE MODAL
+    ===================================================================== #}
+    <div class="modal fade" id="zandersCustomerQuoteModal" tabindex="-1" aria-labelledby="zandersQuoteModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content zanders-pdp-modal">
                 <div class="modal-header zanders-pdp-modal-header">
@@ -549,12 +552,14 @@
                 <div class="modal-body">
                     <div class="zanders-quote-summary">
                         <div class="zanders-quote-product-name">{{ name }}</div>
-                        <div class="zanders-quote-sku">Item Number: {{ sku }}{% if upcVal %} | UPC: {{ upcVal }}{% endif %}</div>
+                        <div class="zanders-quote-sku">Item Number: {{ sku }}{% if upcVal %} | UPC: {{ upcVal }}{% endif
+                            %}</div>
                     </div>
 
                     <div class="mb-3">
                         <label for="zandersQuoteCustomer" class="form-label zanders-quote-label">Customer Name</label>
-                        <input type="text" id="zandersQuoteCustomer" class="form-control" placeholder="Enter customer name">
+                        <input type="text" id="zandersQuoteCustomer" class="form-control"
+                            placeholder="Enter customer name">
                     </div>
 
                     <div class="row g-3 mb-3">
@@ -563,8 +568,10 @@
                             <input type="number" id="zandersQuoteQty" class="form-control" value="1" min="1">
                         </div>
                         <div class="col-6">
-                            <label for="zandersQuoteUnitPrice" class="form-label zanders-quote-label">Quoted Unit Price</label>
-                            <input type="number" id="zandersQuoteUnitPrice" class="form-control" step="0.01" value="{{ msrpVal|number_format(2, '.', '') }}">
+                            <label for="zandersQuoteUnitPrice" class="form-label zanders-quote-label">Quoted Unit
+                                Price</label>
+                            <input type="number" id="zandersQuoteUnitPrice" class="form-control" step="0.01"
+                                value="{{ msrpVal|number_format(2, '.', '') }}">
                         </div>
                     </div>
 
@@ -582,9 +589,10 @@
     </div>
 
     {# =====================================================================
-       5. CALIFORNIA PROP 65 WARNING MODAL
-       ===================================================================== #}
-    <div class="modal fade" id="zandersProp65Modal" tabindex="-1" aria-labelledby="zandersProp65ModalLabel" aria-hidden="true">
+    5. CALIFORNIA PROP 65 WARNING MODAL
+    ===================================================================== #}
+    <div class="modal fade" id="zandersProp65Modal" tabindex="-1" aria-labelledby="zandersProp65ModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content zanders-pdp-modal">
                 <div class="modal-header zanders-pdp-modal-header">
@@ -593,10 +601,12 @@
                 </div>
                 <div class="modal-body">
                     <p class="mb-2">
-                        <strong>WARNING:</strong> This product can expose you to chemicals including lead, which is known to the State of California to cause cancer and birth defects or other reproductive harm.
+                        <strong>WARNING:</strong> This product can expose you to chemicals including lead, which is
+                        known to the State of California to cause cancer and birth defects or other reproductive harm.
                     </p>
                     <p class="mb-0">
-                        For more information go to <a href="https://www.P65Warnings.ca.gov" target="_blank" rel="noopener">www.P65Warnings.ca.gov</a>.
+                        For more information go to <a href="https://www.P65Warnings.ca.gov" target="_blank"
+                            rel="noopener">www.P65Warnings.ca.gov</a>.
                     </p>
                 </div>
                 <div class="modal-footer">
@@ -607,9 +617,10 @@
     </div>
 
     {# =====================================================================
-       6. PRODUCT GALLERY FULLSCREEN ZOOM MODAL (LIGHTBOX)
-       ===================================================================== #}
-    <div class="zanders-gallery-modal js-zanders-gallery-modal" id="zandersGalleryModal" aria-hidden="true" role="dialog">
+    6. PRODUCT GALLERY FULLSCREEN ZOOM MODAL (LIGHTBOX)
+    ===================================================================== #}
+    <div class="zanders-gallery-modal js-zanders-gallery-modal" id="zandersGalleryModal" aria-hidden="true"
+        role="dialog">
         <div class="zanders-gallery-modal-backdrop js-zanders-gallery-close"></div>
         <div class="zanders-gallery-modal-dialog">
             {# Modal Top Bar #}
@@ -617,23 +628,48 @@
                 <div class="zanders-gallery-modal-title">
                     <span class="zanders-gallery-modal-prod-title">{{ name }}</span>
                     {% if galleryMedia|length > 0 %}
-                        <span class="zanders-gallery-modal-counter js-zanders-gallery-counter">
-                            (<span class="js-current-idx">1</span> of <span class="js-total-idx">{{ galleryMedia|length }}</span>)
-                        </span>
+                    <span class="zanders-gallery-modal-counter js-zanders-gallery-counter">
+                        (<span class="js-current-idx">1</span> of <span class="js-total-idx">{{ galleryMedia|length
+                            }}</span>)
+                    </span>
                     {% endif %}
                 </div>
                 <div class="zanders-gallery-modal-tools">
-                    <button type="button" class="zanders-gallery-tool-btn js-zanders-zoom-in" title="Zoom In (+)" aria-label="Zoom In">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <button type="button" class="zanders-gallery-tool-btn js-zanders-zoom-in" title="Zoom In (+)"
+                        aria-label="Zoom In">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="11" y1="8" x2="11" y2="14"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
                     </button>
-                    <button type="button" class="zanders-gallery-tool-btn js-zanders-zoom-out" title="Zoom Out (-)" aria-label="Zoom Out">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <button type="button" class="zanders-gallery-tool-btn js-zanders-zoom-out" title="Zoom Out (-)"
+                        aria-label="Zoom Out">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
                     </button>
-                    <button type="button" class="zanders-gallery-tool-btn js-zanders-zoom-reset" title="Reset Zoom (1:1)" aria-label="Reset Zoom">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    <button type="button" class="zanders-gallery-tool-btn js-zanders-zoom-reset"
+                        title="Reset Zoom (1:1)" aria-label="Reset Zoom">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
                     </button>
-                    <button type="button" class="zanders-gallery-tool-btn zanders-gallery-tool-close js-zanders-gallery-close" title="Close (Esc)" aria-label="Close">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <button type="button"
+                        class="zanders-gallery-tool-btn zanders-gallery-tool-close js-zanders-gallery-close"
+                        title="Close (Esc)" aria-label="Close">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -641,53 +677,60 @@
             {# Stage with Image & Navigation Arrows #}
             <div class="zanders-gallery-modal-stage js-zanders-gallery-stage">
                 {% if galleryMedia|length > 1 %}
-                    <button type="button" class="zanders-gallery-nav-btn zanders-gallery-nav-prev js-zanders-gallery-prev" aria-label="Previous image">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    </button>
+                <button type="button" class="zanders-gallery-nav-btn zanders-gallery-nav-prev js-zanders-gallery-prev"
+                    aria-label="Previous image">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
                 {% endif %}
 
                 <div class="zanders-gallery-viewport js-zanders-gallery-viewport">
                     <img src="{{ mainMedia ? mainMedia.url : '' }}"
-                         alt="{{ mainMedia ? (mainMedia.translated.alt ?: name) : '' }}"
-                         class="zanders-gallery-modal-img js-zanders-gallery-modal-img">
+                        alt="{{ mainMedia ? (mainMedia.translated.alt ?: name) : '' }}"
+                        class="zanders-gallery-modal-img js-zanders-gallery-modal-img">
                 </div>
 
                 {% if galleryMedia|length > 1 %}
-                    <button type="button" class="zanders-gallery-nav-btn zanders-gallery-nav-next js-zanders-gallery-next" aria-label="Next image">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
+                <button type="button" class="zanders-gallery-nav-btn zanders-gallery-nav-next js-zanders-gallery-next"
+                    aria-label="Next image">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
                 {% endif %}
             </div>
 
             {# Bottom Thumbnails Carousel inside Modal #}
             {% if galleryMedia|length > 1 %}
-                <div class="zanders-gallery-modal-thumbs-wrapper">
-                    <div class="zanders-gallery-modal-thumbs js-zanders-gallery-modal-thumbs">
-                        {% for mediaItem in galleryMedia %}
-                            <button type="button"
-                                    class="zanders-gallery-modal-thumb-btn js-zanders-modal-thumb{% if loop.first %} is-active{% endif %}"
-                                    data-idx="{{ loop.index0 }}"
-                                    data-src="{{ mediaItem.url }}"
-                                    data-alt="{{ (mediaItem.translated.alt ?: name)|e('html_attr') }}"
-                                    aria-label="Image {{ loop.index }}">
-                                <img src="{{ mediaItem.url }}" alt="{{ mediaItem.translated.alt ?: name }}">
-                            </button>
-                        {% endfor %}
-                    </div>
+            <div class="zanders-gallery-modal-thumbs-wrapper">
+                <div class="zanders-gallery-modal-thumbs js-zanders-gallery-modal-thumbs">
+                    {% for mediaItem in galleryMedia %}
+                    <button type="button"
+                        class="zanders-gallery-modal-thumb-btn js-zanders-modal-thumb{% if loop.first %} is-active{% endif %}"
+                        data-idx="{{ loop.index0 }}" data-src="{{ mediaItem.url }}"
+                        data-alt="{{ (mediaItem.translated.alt ?: name)|e('html_attr') }}"
+                        aria-label="Image {{ loop.index }}">
+                        <img src="{{ mediaItem.url }}" alt="{{ mediaItem.translated.alt ?: name }}">
+                    </button>
+                    {% endfor %}
                 </div>
+            </div>
             {% endif %}
         </div>
     </div>
 
     {#
-        Zanders Product Detail Page Interactive Script
-        1. Gallery thumbnail switcher (updates main image src/alt on click)
-        2. Alternative Products horizontal carousel Prev/Next arrows & live HIDE OUT OF STOCK filter
-        3. Customer Quote modal live total calculator & print helper
+    Zanders Product Detail Page Interactive Script
+    1. Gallery thumbnail switcher (updates main image src/alt on click)
+    2. Alternative Products horizontal carousel Prev/Next arrows & live HIDE OUT OF STOCK filter
+    3. Customer Quote modal live total calculator & print helper
     #}
     <script>
-    (function() {
-        var currencySymbol = {{ context.currency.symbol|json_encode|raw }};
+        (function () {
+            var currencySymbol = {{ context.currency.symbol|json_encode|raw }};
 
         /**
          * Initializes thumbnail click switching for the main product gallery.
@@ -698,15 +741,15 @@
             if (!mainImg || !thumbs.length) {
                 return;
             }
-            thumbs.forEach(function(btn) {
-                btn.addEventListener('click', function() {
+            thumbs.forEach(function (btn) {
+                btn.addEventListener('click', function () {
                     var src = btn.getAttribute('data-img-src');
                     var alt = btn.getAttribute('data-img-alt') || '';
                     if (src) {
                         mainImg.src = src;
                         mainImg.alt = alt;
                     }
-                    thumbs.forEach(function(t) {
+                    thumbs.forEach(function (t) {
                         t.classList.remove('is-active');
                     });
                     btn.classList.add('is-active');
@@ -720,24 +763,27 @@
          */
         function initAlternativeProducts() {
             var track = document.querySelector('.js-zanders-alt-track');
+            if (!track || track.closest('[data-related-product-slider="true"]')) {
+                return;
+            }
             var prevBtn = document.querySelector('.js-zanders-alt-prev');
             var nextBtn = document.querySelector('.js-zanders-alt-next');
             var stockToggle = document.querySelector('.js-zanders-alt-stock-toggle');
 
             if (track && prevBtn && nextBtn) {
-                var scrollByCard = function(direction) {
+                var scrollByCard = function (direction) {
                     var firstVisible = track.querySelector('.js-zanders-alt-card:not(.is-hidden)');
                     var step = firstVisible ? (firstVisible.getBoundingClientRect().width + 16) : 280;
                     track.scrollBy({ left: direction * step, behavior: 'smooth' });
                 };
 
-                prevBtn.addEventListener('click', function() { scrollByCard(-1); });
-                nextBtn.addEventListener('click', function() { scrollByCard(1); });
+                prevBtn.addEventListener('click', function () { scrollByCard(-1); });
+                nextBtn.addEventListener('click', function () { scrollByCard(1); });
             }
 
             if (track && stockToggle) {
                 var hideOutOfStock = false;
-                stockToggle.addEventListener('click', function() {
+                stockToggle.addEventListener('click', function () {
                     hideOutOfStock = !hideOutOfStock;
                     stockToggle.setAttribute('aria-pressed', hideOutOfStock ? 'true' : 'false');
                     stockToggle.classList.toggle('is-active', hideOutOfStock);
@@ -745,7 +791,7 @@
                         ? 'SHOW OUT OF STOCK ITEMS'
                         : 'HIDE OUT OF STOCK ITEMS';
 
-                    track.querySelectorAll('.js-zanders-alt-card').forEach(function(card) {
+                    track.querySelectorAll('.js-zanders-alt-card').forEach(function (card) {
                         var inStock = card.getAttribute('data-in-stock') === '1';
                         card.classList.toggle('is-hidden', hideOutOfStock && !inStock);
                     });
@@ -775,7 +821,7 @@
             }
 
             if (openBtn && pdpQty) {
-                openBtn.addEventListener('click', function() {
+                openBtn.addEventListener('click', function () {
                     quoteQty.value = pdpQty.value || '1';
                     recalcTotal();
                 });
@@ -785,7 +831,7 @@
             quoteUnit.addEventListener('input', recalcTotal);
 
             if (printBtn) {
-                printBtn.addEventListener('click', function() {
+                printBtn.addEventListener('click', function () {
                     window.print();
                 });
             }
@@ -802,30 +848,30 @@
                     name: {{ name|json_encode|raw }},
                     url: window.location.pathname + window.location.search
                 };
-                var items = [];
-                var raw = localStorage.getItem(storageKey);
-                if (raw) {
-                    try {
-                        items = JSON.parse(raw);
-                        if (!Array.isArray(items)) {
-                            items = [];
-                        }
-                    } catch(e) {
-                        items = [];
-                    }
+        var items = [];
+        var raw = localStorage.getItem(storageKey);
+        if (raw) {
+            try {
+                items = JSON.parse(raw);
+                if (!Array.isArray(items)) {
+                    items = [];
                 }
-                // Filter out existing occurrence if already present
-                items = items.filter(function(item) {
-                    return item && item.id !== currentProduct.id;
-                });
-                // Prepend newest item to the top
-                items.unshift(currentProduct);
-                // Keep max 8 items
-                if (items.length > 8) {
-                    items = items.slice(0, 8);
-                }
-                localStorage.setItem(storageKey, JSON.stringify(items));
-            } catch(e) {}
+            } catch (e) {
+                items = [];
+            }
+        }
+        // Filter out existing occurrence if already present
+        items = items.filter(function (item) {
+            return item && item.id !== currentProduct.id;
+        });
+        // Prepend newest item to the top
+        items.unshift(currentProduct);
+        // Keep max 8 items
+        if (items.length > 8) {
+            items = items.slice(0, 8);
+        }
+        localStorage.setItem(storageKey, JSON.stringify(items));
+            } catch (e) { }
         }
 
         /**
@@ -842,7 +888,7 @@
             // Collect all gallery items
             var galleryItems = [];
             if (thumbs && thumbs.length) {
-                thumbs.forEach(function(t) {
+                thumbs.forEach(function (t) {
                     galleryItems.push({
                         src: t.getAttribute('data-img-src') || '',
                         alt: t.getAttribute('data-img-alt') || ''
@@ -861,7 +907,7 @@
             if (zoomWrapper && mainImg) {
                 var isHoverZooming = false;
 
-                zoomWrapper.addEventListener('mouseenter', function() {
+                zoomWrapper.addEventListener('mouseenter', function () {
                     if (window.innerWidth < 992) return;
                     isHoverZooming = true;
                     mainImg.style.transition = 'transform 0.15s ease-out';
@@ -869,7 +915,7 @@
                     zoomWrapper.classList.add('is-zooming');
                 });
 
-                zoomWrapper.addEventListener('mousemove', function(e) {
+                zoomWrapper.addEventListener('mousemove', function (e) {
                     if (!isHoverZooming || window.innerWidth < 992) return;
                     var rect = zoomWrapper.getBoundingClientRect();
                     var x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -879,7 +925,7 @@
                     mainImg.style.transformOrigin = x + '% ' + y + '%';
                 });
 
-                zoomWrapper.addEventListener('mouseleave', function() {
+                zoomWrapper.addEventListener('mouseleave', function () {
                     isHoverZooming = false;
                     mainImg.style.transition = 'transform 0.25s ease-out';
                     mainImg.style.transform = 'scale(1)';
@@ -887,14 +933,14 @@
                 });
 
                 // Click opens Fullscreen Lightbox Modal
-                zoomWrapper.addEventListener('click', function(e) {
+                zoomWrapper.addEventListener('click', function (e) {
                     e.preventDefault();
                     openModal(currentIdx);
                 });
             }
 
             if (zoomBtn) {
-                zoomBtn.addEventListener('click', function(e) {
+                zoomBtn.addEventListener('click', function (e) {
                     e.preventDefault();
                     openModal(currentIdx);
                 });
@@ -902,8 +948,8 @@
 
             // Sync current index when clicking PDP thumbnails
             if (thumbs && thumbs.length) {
-                thumbs.forEach(function(btn, idx) {
-                    btn.addEventListener('click', function() {
+                thumbs.forEach(function (btn, idx) {
+                    btn.addEventListener('click', function () {
                         currentIdx = idx;
                         updateModalThumb(idx);
                     });
@@ -978,7 +1024,7 @@
 
                 updateModalThumb(currentIdx);
                 if (thumbs && thumbs[currentIdx]) {
-                    thumbs.forEach(function(t) { t.classList.remove('is-active'); });
+                    thumbs.forEach(function (t) { t.classList.remove('is-active'); });
                     thumbs[currentIdx].classList.add('is-active');
                 }
 
@@ -987,7 +1033,7 @@
 
             function updateModalThumb(idx) {
                 if (modalThumbs && modalThumbs.length) {
-                    modalThumbs.forEach(function(mt, i) {
+                    modalThumbs.forEach(function (mt, i) {
                         mt.classList.toggle('is-active', i === idx);
                     });
                 }
@@ -1008,46 +1054,46 @@
             }
 
             if (prevBtn) {
-                prevBtn.addEventListener('click', function(e) {
+                prevBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     showImage(currentIdx - 1);
                 });
             }
             if (nextBtn) {
-                nextBtn.addEventListener('click', function(e) {
+                nextBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     showImage(currentIdx + 1);
                 });
             }
 
             if (zoomInBtn) {
-                zoomInBtn.addEventListener('click', function(e) {
+                zoomInBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     setZoom(currentZoom + 0.5);
                 });
             }
             if (zoomOutBtn) {
-                zoomOutBtn.addEventListener('click', function(e) {
+                zoomOutBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     setZoom(currentZoom - 0.5);
                 });
             }
             if (zoomResetBtn) {
-                zoomResetBtn.addEventListener('click', function(e) {
+                zoomResetBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     resetZoom();
                 });
             }
 
-            closeBtns.forEach(function(btn) {
-                btn.addEventListener('click', function(e) {
+            closeBtns.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     closeModal();
                 });
             });
 
-            modalThumbs.forEach(function(mt) {
-                mt.addEventListener('click', function(e) {
+            modalThumbs.forEach(function (mt) {
+                mt.addEventListener('click', function (e) {
                     e.stopPropagation();
                     var idx = parseInt(mt.getAttribute('data-idx'), 10) || 0;
                     showImage(idx);
@@ -1055,7 +1101,7 @@
             });
 
             if (modalImg) {
-                modalImg.addEventListener('dblclick', function(e) {
+                modalImg.addEventListener('dblclick', function (e) {
                     e.preventDefault();
                     if (currentZoom > 1) {
                         resetZoom();
@@ -1066,13 +1112,13 @@
             }
 
             if (viewport) {
-                viewport.addEventListener('wheel', function(e) {
+                viewport.addEventListener('wheel', function (e) {
                     e.preventDefault();
                     var delta = e.deltaY > 0 ? -0.25 : 0.25;
                     setZoom(currentZoom + delta);
                 }, { passive: false });
 
-                viewport.addEventListener('mousedown', function(e) {
+                viewport.addEventListener('mousedown', function (e) {
                     if (currentZoom <= 1) return;
                     isDragging = true;
                     startX = e.clientX - panX;
@@ -1082,14 +1128,14 @@
                 });
             }
 
-            window.addEventListener('mousemove', function(e) {
+            window.addEventListener('mousemove', function (e) {
                 if (!isDragging) return;
                 panX = e.clientX - startX;
                 panY = e.clientY - startY;
                 applyZoomTransform();
             });
 
-            window.addEventListener('mouseup', function() {
+            window.addEventListener('mouseup', function () {
                 if (isDragging) {
                     isDragging = false;
                     if (modalImg) {
@@ -1098,7 +1144,7 @@
                 }
             });
 
-            window.addEventListener('keydown', function(e) {
+            window.addEventListener('keydown', function (e) {
                 if (!modal.classList.contains('is-open')) return;
                 if (e.key === 'Escape') {
                     closeModal();
@@ -1132,7 +1178,6 @@
         } else {
             initZandersPdp();
         }
-    })();
+    }) ();
     </script>
-{% endblock %}
-
+    {% endblock %}

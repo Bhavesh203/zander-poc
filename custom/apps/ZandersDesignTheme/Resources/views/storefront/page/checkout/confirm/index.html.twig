@@ -21,23 +21,30 @@
     } %}
 {% endblock %}
 
-{# 2. Branded Checkout Heading #}
+{# 2. Branded Unique Checkout Hero Header #}
 {% block page_checkout_confirm_header %}
-    <div class="zanders-checkout-heading-wrap">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <div>
-                <h1 class="zanders-checkout-page-title">
-                    Review &amp; Place Order
-                </h1>
-                <p class="zanders-checkout-page-subtitle">
-                    Please review your shipping details, payment method, and items before placing your order.
-                </p>
+    <div class="zanders-confirm-hero-banner">
+        <div class="zanders-confirm-hero-content">
+            <div class="zanders-confirm-hero-eyebrow">FINAL REVIEW &amp; AUTHORIZATION</div>
+            <h1 class="zanders-confirm-hero-title">Review &amp; Place Order</h1>
+            <p class="zanders-confirm-hero-subtitle">
+                Verify your shipping destination, payment method, and line items before submitting.
+            </p>
+        </div>
+        <div class="zanders-confirm-hero-stats">
+            <div class="zanders-confirm-stat-pill">
+                <span class="zanders-confirm-stat-label">ITEMS</span>
+                <span class="zanders-confirm-stat-val">{{ page.cart.lineItems|length }}</span>
             </div>
-            <div class="zanders-checkout-items-count-badge">
-                {{ page.cart.lineItems|length }} {{ page.cart.lineItems|length == 1 ? 'Item' : 'Items' }}
+            <div class="zanders-confirm-stat-pill">
+                <span class="zanders-confirm-stat-label">METHOD</span>
+                <span class="zanders-confirm-stat-val">{{ context.shippingMethod ? context.shippingMethod.translated.name : 'Standard' }}</span>
+            </div>
+            <div class="zanders-confirm-stat-pill is-highlight">
+                <span class="zanders-confirm-stat-label">ORDER TOTAL</span>
+                <span class="zanders-confirm-stat-val">{{ page.cart.price.totalPrice|currency }}</span>
             </div>
         </div>
-        <div class="zanders-checkout-title-rule"></div>
     </div>
 {% endblock %}
 
@@ -252,26 +259,37 @@
                 </div>
 
                 <div class="zanders-checkout-summary-body">
-                    {# Free shipping status badge #}
+                    {# Free shipping status badge + progress bar #}
                     {% set freeShippingThreshold = 500.00 %}
                     {% set subtotalPrice = page.cart.price.positionPrice ?? 0 %}
                     {% set freeShippingRemaining = (freeShippingThreshold - subtotalPrice) > 0 ? (freeShippingThreshold - subtotalPrice) : 0 %}
+                    {% set freeShippingProgress = subtotalPrice >= freeShippingThreshold ? 100 : ((subtotalPrice / freeShippingThreshold) * 100)|round(0, 'floor') %}
 
                     {% if freeShippingRemaining > 0 %}
                         <div class="zanders-shipping-threshold-banner">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
-                            <span>Add <strong>{{ freeShippingRemaining|currency }}</strong> for <strong>FREE FREIGHT!</strong></span>
+                            <div class="zanders-threshold-top">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                                <span>Add <strong>{{ freeShippingRemaining|currency }}</strong> for <strong>FREE FREIGHT!</strong></span>
+                            </div>
+                            <div class="zanders-threshold-bar" aria-hidden="true">
+                                <span class="zanders-threshold-bar-fill" style="width: {{ freeShippingProgress }}%;"></span>
+                            </div>
                         </div>
                     {% else %}
                         <div class="zanders-shipping-threshold-banner is-qualified">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12"></polyline>
-                            </svg>
-                            <span><strong>FREE FREIGHT QUALIFIED!</strong></span>
+                            <div class="zanders-threshold-top">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span><strong>FREE FREIGHT QUALIFIED!</strong></span>
+                            </div>
+                            <div class="zanders-threshold-bar" aria-hidden="true">
+                                <span class="zanders-threshold-bar-fill" style="width: 100%;"></span>
+                            </div>
                         </div>
                     {% endif %}
 
