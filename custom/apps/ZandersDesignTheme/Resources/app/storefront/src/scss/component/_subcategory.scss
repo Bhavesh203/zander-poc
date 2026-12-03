@@ -20,7 +20,7 @@
                 border: 0;
                 border-radius: 0;
                 overflow: visible;
-                background-color: #dddddd;
+                background-color: $zanders-gray-240;
                 box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
 
                 .row {
@@ -57,11 +57,11 @@
                             margin: 0;
                             padding: 20px 16px;
                             border: 0;
-                            border-bottom: 1px solid #000000;
-                            background-color: #dddddd;
+                            border-bottom: 1px solid $black;
+                            background-color: $zanders-gray-240;
                             font-size: 14px;
                             line-height: 16px;
-                            color: #000000;
+                            color: $black;
                             font-weight: 400;
                             text-transform: none;
                             text-decoration: none;
@@ -81,7 +81,7 @@
                                 display: inline-flex;
                                 align-items: center;
                                 justify-content: center;
-                                color: #222222;
+                                color: $zanders-color-dark-text;
                                 transition: color 0.14s ease;
                             }
                         }
@@ -124,7 +124,7 @@
                     max-height: 370px;
                     overflow-y: auto;
                     padding: 0;
-                    background-color: #dddddd;
+                    background-color: $zanders-gray-240;
                     border: 0;
                     border-radius: 0;
                     box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.18);
@@ -133,18 +133,18 @@
                     pointer-events: none;
                     transition: opacity 0.12s ease, visibility 0.12s ease;
                     scrollbar-width: thin;
-                    scrollbar-color: #888888 #dddddd;
+                    scrollbar-color: $zanders-gray-475 $zanders-gray-240;
 
                     &::-webkit-scrollbar {
                         width: 6px;
                     }
 
                     &::-webkit-scrollbar-track {
-                        background-color: #dddddd;
+                        background-color: $zanders-gray-240;
                     }
 
                     &::-webkit-scrollbar-thumb {
-                        background-color: #888888;
+                        background-color: $zanders-gray-475;
                         border-radius: 0;
                     }
                 }
@@ -169,14 +169,14 @@
                         padding: 13px 16px;
                         margin: 0;
                         border: 0;
-                        border-bottom: 1px solid #111111;
+                        border-bottom: 1px solid $zanders-gray-950;
                         border-radius: 0;
-                        background-color: #dddddd;
+                        background-color: $zanders-gray-240;
                         font-family: 'Poppins', sans-serif;
                         font-size: 14px;
                         font-weight: 400;
                         line-height: 1.3;
-                        color: #111111;
+                        color: $zanders-gray-950;
                         text-transform: none;
                         text-decoration: none;
                         transition: background-color 0.14s ease, color 0.14s ease;
@@ -187,7 +187,7 @@
 
                         &:hover,
                         &:focus {
-                            background-color: #cfcfcf;
+                            background-color: $zanders-gray-285;
                             color: $sw-color-brand-primary;
                         }
                     }
@@ -205,31 +205,34 @@
 // 2. Category / Subcategory Page Navigation Strip (Above Shop Listing Toolbar)
 .zanders-subcat-strip {
     font-family: 'Poppins', sans-serif;
-    margin-bottom: 20px;
-    padding: 16px 20px 18px;
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    margin-bottom: 22px;
+    padding: 18px 20px 20px;
+    max-width: 100%;
+    overflow: hidden;
+    background: linear-gradient(180deg, $white 0%, $zanders-slate-25 100%);
+    border: 1px solid $zanders-slate-200;
+    border-top: 3px solid $sw-color-brand-primary;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 
     .zanders-subcat-strip-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 14px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid $zanders-slate-200;
     }
 
     .zanders-subcat-strip-label {
         position: relative;
         padding-left: 12px;
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 700;
-        color: #0f172a;
+        color: $zanders-slate-900;
         text-transform: uppercase;
-        letter-spacing: 0.55px;
+        letter-spacing: 0.6px;
 
         &::before {
             content: '';
@@ -238,7 +241,7 @@
             top: 50%;
             transform: translateY(-50%);
             width: 4px;
-            height: 15px;
+            height: 16px;
             border-radius: 2px;
             background-color: $sw-color-brand-primary;
         }
@@ -247,40 +250,44 @@
     .zanders-subcat-strip-total {
         display: inline-flex;
         align-items: center;
-        background-color: #f1f5f9;
-        color: #475569;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-color-red-50;
+        color: $sw-color-brand-primary;
+        border: 1px solid $zanders-color-red-200;
         border-radius: 999px;
-        padding: 3px 11px;
+        padding: 3px 12px;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 700;
+        letter-spacing: 0.2px;
     }
 
     .zanders-subcat-strip-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 10px;
     }
 
     .zanders-subcat-card {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 8px 14px;
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 6px;
-        color: #1e293b;
+        padding: 10px 14px;
+        background-color: $white;
+        border: 1px solid $zanders-slate-200;
+        border-radius: 8px;
+        color: $zanders-slate-800;
         font-size: 12.5px;
         font-weight: 600;
         line-height: 1.3;
         text-decoration: none;
-        transition: all 0.16s ease;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        transition: all 0.18s ease;
 
         .zanders-subcat-card-name {
             min-width: 0;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .zanders-subcat-card-count {
@@ -288,16 +295,16 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 24px;
-            height: 21px;
-            padding: 0 7px;
+            min-width: 26px;
+            height: 22px;
+            padding: 0 8px;
             border-radius: 999px;
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            color: #64748b;
+            background-color: $zanders-slate-100;
+            border: 1px solid $zanders-slate-200;
+            color: $zanders-slate-600;
             font-size: 11px;
             font-weight: 700;
-            transition: all 0.16s ease;
+            transition: all 0.18s ease;
         }
 
         .zanders-subcat-card-arrow {
@@ -309,15 +316,15 @@
         &:hover,
         &:focus {
             border-color: $sw-color-brand-primary;
-            background-color: #ffffff;
+            background-color: $zanders-color-rose-25;
             color: $sw-color-brand-primary;
-            transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(153, 16, 32, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(153, 16, 32, 0.1);
 
             .zanders-subcat-card-count {
-                background-color: #fef2f2;
-                border-color: #fecaca;
-                color: $sw-color-brand-primary;
+                background-color: $sw-color-brand-primary;
+                border-color: $sw-color-brand-primary;
+                color: $white;
             }
         }
 
@@ -325,19 +332,19 @@
             background-color: $sw-color-brand-primary;
             border-color: $sw-color-brand-primary;
             color: $white;
-            box-shadow: 0 2px 6px rgba(153, 16, 32, 0.22);
+            box-shadow: 0 4px 10px rgba(153, 16, 32, 0.25);
 
             .zanders-subcat-card-count {
-                background-color: rgba(255, 255, 255, 0.22);
+                background-color: rgba(255, 255, 255, 0.24);
                 border-color: transparent;
                 color: $white;
             }
         }
 
         &--all {
-            background-color: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #0f172a;
+            background-color: $zanders-slate-50;
+            border-color: $zanders-slate-300;
+            color: $zanders-slate-900;
         }
     }
 }
@@ -345,9 +352,9 @@
 // 3. Sidebar Category Navigation Tree Polish
 .category-navigation-box {
     font-family: 'Poppins', sans-serif;
-    border: 1px solid #e4e4e4;
+    border: 1px solid $zanders-gray-190;
     border-radius: 4px;
-    background-color: #ffffff;
+    background-color: $white;
     overflow: hidden;
     margin-bottom: 20px;
 
@@ -363,7 +370,7 @@
             font-weight: 500;
             color: $zanders-color-dark-text;
             text-decoration: none;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid $zanders-gray-120;
             border-left: 3px solid transparent;
             transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
@@ -390,7 +397,7 @@
         &.level-1 .category-navigation-link {
             padding-left: 24px;
             font-size: 12.5px;
-            background-color: #fafafa;
+            background-color: $zanders-gray-30;
         }
 
         &.level-2 .category-navigation-link {

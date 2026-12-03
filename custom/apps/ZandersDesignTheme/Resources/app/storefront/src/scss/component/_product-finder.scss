@@ -30,7 +30,7 @@ body.zanders-finder-open {
         padding: 14px 8px;
         border: 0;
         border-radius: 0;
-        color: #ffffff;
+        color: $white;
         cursor: pointer;
         box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.22);
         transition: background-color 0.2s ease, padding-left 0.2s ease, width 0.2s ease;
@@ -51,11 +51,11 @@ body.zanders-finder-open {
         }
 
         &--ammo {
-            background-color: #6d6d6d;
+            background-color: $zanders-gray-625;
 
             &:hover,
             &:focus {
-                background-color: #555555;
+                background-color: $zanders-gray-700;
             }
         }
     }
@@ -113,7 +113,7 @@ body.zanders-finder-open {
     bottom: 0;
     width: 340px;
     max-width: calc(100vw - 24px);
-    background-color: #ffffff;
+    background-color: $white;
     z-index: 1055;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
     display: flex;
@@ -140,7 +140,7 @@ body.zanders-finder-open {
         font-size: 22px;
         line-height: 1.25;
         font-weight: 500;
-        color: #111111;
+        color: $zanders-gray-950;
         margin: 0;
     }
 
@@ -154,7 +154,7 @@ body.zanders-finder-open {
         border: 0;
         border-radius: 0;
         background-color: $sw-color-brand-primary;
-        color: #ffffff;
+        color: $white;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -179,7 +179,7 @@ body.zanders-finder-open {
         align-items: center;
         gap: 8px;
         font-size: 13px;
-        color: #666666;
+        color: $zanders-gray-650;
         margin-bottom: 10px;
 
         .spinner-border {
@@ -214,9 +214,9 @@ body.zanders-finder-open {
         padding: 6px 32px 6px 12px;
         font-size: 13.5px;
         line-height: 1.3;
-        color: #111111;
-        background-color: #ffffff;
-        border: 1px solid #8a8a8a;
+        color: $zanders-gray-950;
+        background-color: $white;
+        border: 1px solid $zanders-gray-450;
         border-radius: 0;
         box-shadow: none;
         text-overflow: ellipsis;
@@ -231,9 +231,9 @@ body.zanders-finder-open {
 
         &.is-empty,
         &:disabled {
-            border-color: #b8b8b8;
-            color: #666666;
-            background-color: #ffffff;
+            border-color: $zanders-gray-375;
+            color: $zanders-gray-650;
+            background-color: $white;
             opacity: 1;
             cursor: not-allowed;
         }
@@ -265,7 +265,7 @@ body.zanders-finder-open {
     .zanders-finder-count {
         font-size: 15px;
         font-weight: 700;
-        color: #111111;
+        color: $zanders-gray-950;
         margin: 18px 0 16px;
     }
 
@@ -278,7 +278,7 @@ body.zanders-finder-open {
         .zanders-finder-btn {
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
-            color: #ffffff;
+            color: $white;
             font-size: 13.5px;
             font-weight: 600;
             text-transform: uppercase;
@@ -292,7 +292,7 @@ body.zanders-finder-open {
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -366,4 +366,3 @@ body.zanders-finder-open {
         }
     }
 }
-

@@ -14,7 +14,7 @@
 .zanders-breadcrumb-nav,
 .cms-breadcrumb {
     padding: 10px 0 14px 0;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid $zanders-gray-180;
     background: transparent;
 
     .breadcrumb,
@@ -34,7 +34,7 @@
         .zanders-breadcrumb-item {
             display: inline-flex;
             align-items: center;
-            color: #222222;
+            color: $zanders-color-dark-text;
             margin: 0;
             padding: 0;
 
@@ -43,7 +43,7 @@
             &+.zanders-breadcrumb-item::before {
                 content: "/";
                 padding: 0 10px;
-                color: #888888;
+                color: $zanders-gray-475;
                 font-weight: 400;
                 font-size: 14px;
                 line-height: 1;
@@ -51,7 +51,7 @@
             }
 
             .breadcrumb-link {
-                color: #111111;
+                color: $zanders-gray-950;
                 font-weight: 400;
                 text-decoration: none;
                 transition: color 0.15s ease;
@@ -64,7 +64,7 @@
             }
 
             .breadcrumb-folder {
-                color: #555555;
+                color: $zanders-gray-700;
                 font-weight: 400;
             }
 
@@ -94,7 +94,7 @@
     .zanders-breadcrumb-nav {
         padding-top: 0;
         margin-bottom: 12px;
-        border-bottom: 1px solid #e5e5e5;
+        border-bottom: 1px solid $zanders-gray-180;
         padding-bottom: 12px;
     }
 
@@ -109,7 +109,7 @@
     padding-top: 12px;
     padding-bottom: 12px;
     margin-bottom: 20px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid $zanders-gray-180;
 
     .breadcrumb {
         font-size: 14px;

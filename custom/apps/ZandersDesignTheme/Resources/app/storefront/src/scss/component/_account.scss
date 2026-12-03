@@ -18,7 +18,7 @@
     gap: 8px;
     overflow-x: auto;
     padding-bottom: 10px;
-    border-bottom: 2px solid #ececec;
+    border-bottom: 2px solid $zanders-gray-140;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -31,9 +31,9 @@
         align-items: center;
         padding: 8px 14px;
         border-radius: 3px;
-        border: 1px solid #e0e0e0;
-        background-color: #ffffff;
-        color: #222222;
+        border: 1px solid $zanders-gray-215;
+        background-color: $white;
+        color: $zanders-color-dark-text;
         font-size: 12.5px;
         font-weight: 600;
         text-transform: uppercase;
@@ -51,12 +51,10 @@
         &.is-active {
             background-color: $sw-color-brand-primary;
             border-color: $sw-color-brand-primary;
-            color: #ffffff;
+            color: $white;
         }
     }
 }
-
-
 
 // 2. Desktop Account Sidebar (Exact Match to Reference Image)
 .account-content-aside {
@@ -72,8 +70,8 @@
     .card.account-menu-inner {
         border-radius: 0;
         overflow: hidden;
-        background-color: #ffffff;
-        box-shadow: 4px 4px 36px 0px #0000001F;
+        background-color: $white;
+        box-shadow: 4px 4px 36px 0px $zanders-shadow-lg;
 
     }
 
@@ -87,7 +85,7 @@
         margin: 0;
 
         .account-aside-title {
-            color: #ffffff;
+            color: $white;
             font-size: 18px;
             font-weight: 500;
             text-transform: uppercase;
@@ -109,14 +107,14 @@
             justify-content: flex-start;
             width: 100%;
             padding: 16px;
-            background-color: #ffffff;
+            background-color: $white;
             border: 0;
-            border-bottom: 1px solid #000000;
+            border-bottom: 1px solid $black;
             border-radius: 0;
             font-size: 16px;
             font-weight: 500;
             text-transform: uppercase;
-            color: #111111;
+            color: $zanders-gray-950;
             text-decoration: none;
             text-align: left;
             line-height: 19px;
@@ -124,14 +122,14 @@
 
             &:hover,
             &:focus {
-                background-color: #f7f7f7;
+                background-color: $zanders-gray-60;
                 color: $sw-color-brand-primary;
                 text-decoration: none;
             }
 
             &.is-active {
-                background-color: #f5f5f5;
-                color: #111111;
+                background-color: $zanders-gray-70;
+                color: $zanders-gray-950;
                 font-weight: 500;
             }
 
@@ -142,7 +140,7 @@
 
                 &:hover,
                 &:focus {
-                    background-color: #f7f7f7;
+                    background-color: $zanders-gray-60;
                     color: $zanders-color-primary-dark;
                 }
             }
@@ -155,7 +153,7 @@
 
     // Footer with clean Sign out link
     .card-footer.account-aside-footer {
-        background-color: #2B3136;
+        background-color: $zanders-slate-750;
         padding: 12px 16px;
         border-radius: 0;
         text-align: left;
@@ -167,7 +165,7 @@
             font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
-            color: #FFFFFF;
+            color: $white;
             justify-content: left;
             text-decoration: none;
             // transition: color 0.15s ease;
@@ -175,7 +173,7 @@
             svg {
                 width: 20PX;
                 height: 20PX;
-                color: #FFFFFF;
+                color: $white;
             }
 
             &:hover,
@@ -187,30 +185,141 @@
     }
 }
 
-// 3. Header Account Dropdown (Clean, Minimalist & Modern)
+// 3. Header Account Dropdown & Mobile Offcanvas (Clean, Minimalist & Modern)
 .account-menu-dropdown {
     min-width: 230px;
     max-width: 270px;
     padding: 0;
     margin-top: 8px !important;
-    background-color: #ffffff !important;
-    border: 1px solid #e5e7eb !important;
+    background-color: $white !important;
+    border: 1px solid $zanders-cool-gray-200 !important;
     border-radius: 6px !important;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
     overflow: hidden;
     z-index: 1050;
+}
+
+.account-menu-offcanvas {
+    --bs-offcanvas-width: min(340px, 86vw);
+    --bs-offcanvas-padding-x: 0;
+    --bs-offcanvas-padding-y: 0;
+    width: min(340px, 86vw) !important;
+    max-width: 100vw;
+    background-color: $white !important;
+    font-family: 'Roboto', 'Poppins', sans-serif;
+
+    .offcanvas-header {
+        background-color: $sw-color-brand-secondary;
+        color: $white;
+        padding: 14px 18px;
+        border-bottom: 2px solid $sw-color-brand-primary;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .offcanvas-title,
+        .btn-close {
+            color: $white;
+        }
+
+        .offcanvas-close,
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+            opacity: 0.85;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    .offcanvas-body {
+        padding: 0 !important;
+        background-color: $white;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .account-menu {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
+
+    .account-menu-header {
+        padding: 12px 18px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: $zanders-gray-700;
+        background-color: $zanders-gray-60;
+        border-bottom: 1px solid $zanders-gray-180;
+    }
+
+    .account-menu-login {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+
+        .account-menu-login-button {
+            width: 100%;
+            padding: 10px 16px;
+        }
+
+        .account-menu-register {
+            font-size: 13px;
+            color: $zanders-gray-700;
+
+            a {
+                color: $sw-color-brand-primary;
+                font-weight: 600;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .account-menu-links {
+        flex: 1 1 auto;
+    }
 
     .zanders-clean-account-menu {
+        .clean-account-nav .clean-account-link {
+            padding: 13px 18px;
+            border-bottom: 1px solid $zanders-gray-130;
+            font-size: 14px;
+        }
+
+        .clean-account-footer {
+            margin-top: auto;
+            padding: 0;
+            border-top: 1px solid $zanders-gray-180;
+
+            .clean-account-logout {
+                padding: 13px 18px;
+                font-size: 14px;
+                color: $sw-color-brand-primary;
+            }
+        }
+    }
+}
+
+.account-menu-dropdown,
+.account-menu-offcanvas {
+    .zanders-clean-account-menu {
         font-family: 'Roboto', sans-serif;
-        background-color: #ffffff;
+        background-color: $white;
         padding: 0;
         margin: 0;
 
         // User info header
         .clean-account-header {
             padding: 14px 18px 12px;
-            background-color: #fafafa;
-            border-bottom: 1px solid #f0f0f0;
+            background-color: $zanders-gray-30;
+            border-bottom: 1px solid $zanders-gray-120;
 
             .clean-account-greeting {
                 display: block;
@@ -218,7 +327,7 @@
                 font-weight: 500;
                 text-transform: uppercase;
                 letter-spacing: 0.6px;
-                color: #888888;
+                color: $zanders-gray-475;
                 margin-bottom: 2px;
             }
 
@@ -226,7 +335,7 @@
                 display: block;
                 font-size: 14px;
                 font-weight: 600;
-                color: #111111;
+                color: $zanders-gray-950;
                 line-height: 1.3;
                 white-space: nowrap;
                 overflow: hidden;
@@ -236,7 +345,7 @@
             .clean-account-email {
                 display: block;
                 font-size: 12px;
-                color: #666666;
+                color: $zanders-gray-650;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -260,7 +369,7 @@
                 align-items: center;
                 gap: 12px;
                 padding: 9px 18px;
-                color: #333333;
+                color: $zanders-color-dark-bg;
                 font-size: 13.5px;
                 font-weight: 500;
                 text-decoration: none;
@@ -270,7 +379,7 @@
                     width: 16px;
                     height: 16px;
                     flex-shrink: 0;
-                    color: #777777;
+                    color: $zanders-gray-575;
                     transition: color 0.15s ease, stroke 0.15s ease;
                 }
 
@@ -280,22 +389,22 @@
 
                 &:hover,
                 &:focus {
-                    background-color: #f7f7f7;
-                    color: #991020;
+                    background-color: $zanders-gray-60;
+                    color: $sw-color-brand-primary;
 
                     .clean-account-icon {
-                        color: #991020;
-                        stroke: #991020;
+                        color: $sw-color-brand-primary;
+                        stroke: $sw-color-brand-primary;
                     }
                 }
 
                 &.is-active {
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                     font-weight: 600;
 
                     .clean-account-icon {
-                        color: #991020;
-                        stroke: #991020;
+                        color: $sw-color-brand-primary;
+                        stroke: $sw-color-brand-primary;
                     }
                 }
             }
@@ -304,7 +413,7 @@
         // Clean divider & Sign Out
         .clean-account-footer {
             padding: 6px 0 8px;
-            border-top: 1px solid #f0f0f0;
+            border-top: 1px solid $zanders-gray-120;
             margin-top: 2px;
 
             .clean-account-logout {
@@ -312,7 +421,7 @@
                 align-items: center;
                 gap: 12px;
                 padding: 9px 18px;
-                color: #666666;
+                color: $zanders-gray-650;
                 font-size: 13.5px;
                 font-weight: 500;
                 text-decoration: none;
@@ -322,18 +431,18 @@
                     width: 16px;
                     height: 16px;
                     flex-shrink: 0;
-                    color: #888888;
+                    color: $zanders-gray-475;
                     transition: color 0.15s ease;
                 }
 
                 &:hover,
                 &:focus {
-                    background-color: #fff5f5;
-                    color: #991020;
+                    background-color: $zanders-color-red-soft;
+                    color: $sw-color-brand-primary;
 
                     .clean-account-icon {
-                        color: #991020;
-                        stroke: #991020;
+                        color: $sw-color-brand-primary;
+                        stroke: $sw-color-brand-primary;
                     }
                 }
             }
@@ -347,22 +456,22 @@
             .clean-account-unauth-title {
                 font-size: 15px;
                 font-weight: 600;
-                color: #111111;
+                color: $zanders-gray-950;
                 margin-bottom: 6px;
             }
 
             .clean-account-unauth-desc {
                 font-size: 12px;
                 line-height: 1.5;
-                color: #666666;
+                color: $zanders-gray-650;
                 margin-bottom: 14px;
             }
 
             .clean-account-btn-login {
                 width: 100%;
-                background-color: #991020;
-                border: 1px solid #991020;
-                color: #ffffff;
+                background-color: $sw-color-brand-primary;
+                border: 1px solid $sw-color-brand-primary;
+                color: $white;
                 font-size: 13px;
                 font-weight: 600;
                 text-transform: uppercase;
@@ -375,25 +484,25 @@
 
                 &:hover,
                 &:focus {
-                    background-color: #7c0c19;
-                    border-color: #7c0c19;
-                    color: #ffffff;
+                    background-color: $zanders-color-primary-dark;
+                    border-color: $zanders-color-primary-dark;
+                    color: $white;
                 }
             }
 
             .clean-account-unauth-register {
                 margin-top: 12px;
                 font-size: 12px;
-                color: #777777;
+                color: $zanders-gray-575;
 
                 a {
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                     font-weight: 600;
                     text-decoration: underline;
                     margin-left: 4px;
 
                     &:hover {
-                        color: #7c0c19;
+                        color: $zanders-color-primary-dark;
                     }
                 }
             }
@@ -421,7 +530,7 @@
 
         p {
             font-size: 14px;
-            color: #555555;
+            color: $zanders-gray-700;
             margin: 0;
             line-height: 1.6;
         }
@@ -442,7 +551,7 @@
 
         +p {
             font-size: 14px;
-            color: #555555;
+            color: $zanders-gray-700;
             margin: 0 0 24px;
             line-height: 1.6;
         }
@@ -451,8 +560,8 @@
     // Shared Account Card Styling
     .account-content-main {
         .card {
-            background-color: #ffffff;
-            border: 1px solid #e6e6e6;
+            background-color: $white;
+            border: 1px solid $zanders-gray-170;
             border-top: 3px solid $sw-color-brand-primary;
             border-radius: 4px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
@@ -465,12 +574,12 @@
                 font-family: 'Poppins', sans-serif;
                 font-size: 15px;
                 font-weight: 700;
-                color: #111111;
+                color: $zanders-gray-950;
                 text-transform: uppercase;
                 letter-spacing: 0.4px;
                 padding-bottom: 10px;
                 margin: 0 0 14px;
-                border-bottom: 1px solid #eeeeee;
+                border-bottom: 1px solid $zanders-gray-130;
             }
         }
 
@@ -478,23 +587,23 @@
         .form-label {
             font-size: 12.5px;
             font-weight: 600;
-            color: #222222;
+            color: $zanders-color-dark-text;
             margin-bottom: 5px;
         }
 
         .form-control,
         .form-select {
-            background-color: #f8f8f8;
-            border: 1px solid #dcdcdc;
+            background-color: $zanders-gray-50;
+            border: 1px solid $zanders-gray-250;
             border-radius: 2px;
             padding: 9px 12px;
             font-size: 13.5px;
-            color: #222222;
+            color: $zanders-color-dark-text;
             box-shadow: none;
             transition: background-color 0.15s ease, border-color 0.15s ease;
 
             &:focus {
-                background-color: #ffffff;
+                background-color: $white;
                 border-color: $sw-color-brand-primary;
                 box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.12);
             }
@@ -522,7 +631,7 @@
             padding: 7px 16px;
             border: 1px solid $sw-color-brand-primary;
             border-radius: 2px;
-            background-color: #ffffff;
+            background-color: $white;
             color: $sw-color-brand-primary;
             font-size: 12px;
             font-weight: 700;
@@ -534,7 +643,7 @@
             &:hover,
             &:focus {
                 background-color: $sw-color-brand-primary;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -545,7 +654,7 @@
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
             border-radius: 2px;
-            color: #ffffff;
+            color: $white;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
             font-weight: 700;
@@ -559,7 +668,7 @@
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -577,7 +686,7 @@
             &:focus {
                 background-color: $sw-color-brand-primary;
                 border-color: $sw-color-brand-primary;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -591,7 +700,7 @@
 
         .card {
             height: 100%;
-            border: 1px solid #e2e8f0;
+            border: 1px solid $zanders-slate-200;
             border-top: 3px solid $sw-color-brand-primary;
             border-radius: 6px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
@@ -633,7 +742,7 @@
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
             font-weight: 700;
-            color: #0f172a;
+            color: $zanders-slate-900;
             text-transform: uppercase;
             letter-spacing: 0.4px;
         }
@@ -661,7 +770,7 @@
     font-family: 'Poppins', sans-serif;
 
     .modal-content {
-        border: 1px solid #e2e8f0;
+        border: 1px solid $zanders-slate-200;
         border-top: 4px solid $sw-color-brand-primary;
         border-radius: 8px;
         box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
@@ -669,14 +778,14 @@
     }
 
     .modal-header {
-        background-color: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        background-color: $white;
+        border-bottom: 1px solid $zanders-slate-200;
         padding: 18px 24px;
 
         .modal-title {
             font-size: 18px;
             font-weight: 700;
-            color: #0f172a;
+            color: $zanders-slate-900;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             margin: 0;
@@ -685,27 +794,27 @@
 
     .modal-body {
         padding: 22px 24px;
-        background-color: #ffffff;
+        background-color: $white;
 
         .form-label {
             font-size: 12.5px;
             font-weight: 600;
-            color: #334155;
+            color: $zanders-slate-700;
             margin-bottom: 5px;
         }
 
         .form-control,
         .form-select {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
+            background-color: $zanders-slate-50;
+            border: 1px solid $zanders-slate-300;
             border-radius: 4px;
             padding: 9px 12px;
             font-size: 13.5px;
-            color: #0f172a;
+            color: $zanders-slate-900;
             box-shadow: none;
 
             &:focus {
-                background-color: #ffffff;
+                background-color: $white;
                 border-color: $sw-color-brand-primary;
                 box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.14);
             }
@@ -713,13 +822,13 @@
 
         .address-required-info {
             font-size: 12px;
-            color: #64748b;
+            color: $zanders-slate-500;
         }
     }
 
     .modal-footer {
-        background-color: #f8fafc;
-        border-top: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border-top: 1px solid $zanders-slate-200;
         padding: 14px 24px;
 
         .zanders-address-modal-cancel {
@@ -734,7 +843,7 @@
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
             border-radius: 4px;
-            color: #ffffff;
+            color: $white;
             font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
@@ -745,7 +854,7 @@
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
             }
         }
     }
@@ -764,14 +873,14 @@
     .account-profile-mail-label {
         font-size: 13px;
         font-weight: 600;
-        color: #666666;
+        color: $zanders-gray-650;
         margin-right: 6px;
     }
 
     .account-profile-mail {
         font-size: 14px;
         font-weight: 700;
-        color: #111111;
+        color: $zanders-gray-950;
     }
 
     .account-profile-change {
@@ -782,7 +891,7 @@
         padding: 8px 14px;
         border: 1px solid $sw-color-brand-primary;
         border-radius: 2px;
-        background-color: #ffffff;
+        background-color: $white;
         color: $sw-color-brand-primary;
         font-size: 12px;
         font-weight: 700;
@@ -796,19 +905,19 @@
         &:focus,
         &[aria-expanded="true"] {
             background-color: $sw-color-brand-primary;
-            color: #ffffff;
+            color: $white;
         }
     }
 
     .account-profile-required-info {
         font-size: 12px;
-        color: #777777;
+        color: $zanders-gray-575;
         margin-top: 10px;
     }
 
     .account-deleting {
         font-size: 13px;
-        color: #666666;
+        color: $zanders-gray-650;
 
         a {
             color: $sw-color-brand-primary;
@@ -828,7 +937,7 @@
         background-color: $sw-color-brand-primary;
         border: 1px solid $sw-color-brand-primary;
         border-radius: 4px;
-        color: #ffffff;
+        color: $white;
         font-family: 'Poppins', sans-serif;
         font-size: 12.5px;
         font-weight: 700;
@@ -838,14 +947,14 @@
         transition: background-color 0.15s ease, border-color 0.15s ease;
 
         .icon {
-            color: #ffffff;
+            color: $white;
         }
 
         &:hover,
         &:focus {
             background-color: $zanders-color-primary-dark;
             border-color: $zanders-color-primary-dark;
-            color: #ffffff;
+            color: $white;
         }
     }
 
@@ -854,23 +963,23 @@
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
             font-weight: 700;
-            color: #0f172a;
+            color: $zanders-slate-900;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             padding-bottom: 10px;
             margin-bottom: 18px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid $zanders-slate-200;
         }
 
         .address-manager-list-search {
             flex: 1 1 260px;
             max-width: 340px;
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
+            background-color: $white;
+            border: 1px solid $zanders-slate-300;
             border-radius: 4px;
             padding: 9px 14px;
             font-size: 13.5px;
-            color: #0f172a;
+            color: $zanders-slate-900;
 
             &:focus {
                 border-color: $sw-color-brand-primary;
@@ -880,9 +989,9 @@
     }
 
     .address-manager-select-address {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0 !important;
-        border-top: 3px solid #cbd5e1 !important;
+        background-color: $white;
+        border: 1px solid $zanders-slate-200 !important;
+        border-top: 3px solid $zanders-slate-300 !important;
         border-radius: 6px;
         padding: 20px 22px !important;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
@@ -898,7 +1007,7 @@
 
         .address {
             font-size: 13.5px;
-            color: #1e293b;
+            color: $zanders-slate-800;
             line-height: 1.6;
         }
 
@@ -906,9 +1015,9 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            border: 1px solid #e2e8f0 !important;
-            background-color: #f8fafc !important;
-            color: #475569;
+            border: 1px solid $zanders-slate-200 !important;
+            background-color: $zanders-slate-50 !important;
+            color: $zanders-slate-600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -916,13 +1025,13 @@
 
             &:hover,
             &:focus {
-                background-color: #f1f5f9 !important;
-                color: #0f172a;
+                background-color: $zanders-slate-100 !important;
+                color: $zanders-slate-900;
             }
         }
 
         .dropdown-menu {
-            border: 1px solid #e2e8f0;
+            border: 1px solid $zanders-slate-200;
             border-radius: 6px;
             box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
             padding: 6px;
@@ -934,15 +1043,15 @@
                 padding: 7px 12px;
 
                 &:hover {
-                    background-color: #f8fafc;
+                    background-color: $zanders-slate-50;
                 }
             }
         }
 
         .address-item-default-badge {
-            background-color: #fef2f2 !important;
+            background-color: $zanders-color-red-50 !important;
             color: $sw-color-brand-primary !important;
-            border: 1px solid #fecaca;
+            border: 1px solid $zanders-color-red-200;
             font-family: 'Poppins', sans-serif;
             font-size: 11px !important;
             font-weight: 700 !important;
@@ -962,7 +1071,7 @@
         .address-actions-defaults {
             margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px solid #f0f0f0;
+            border-top: 1px solid $zanders-gray-120;
         }
     }
 }
@@ -1016,8 +1125,8 @@
     }
 
     .zanders-orders-empty {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border: 1px solid $zanders-slate-200;
         border-radius: 6px;
         padding: 32px 20px;
     }
@@ -1030,8 +1139,8 @@
 // Order Wrapper Card
 .order-wrapper.zanders-order-wrapper,
 .order-wrapper {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: $white;
+    border: 1px solid $zanders-slate-200;
     border-left: 4px solid $sw-color-brand-primary; // #991020
     border-radius: 6px;
     padding: 22px 24px;
@@ -1040,7 +1149,7 @@
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
 
     &:hover {
-        border-color: #cbd5e1;
+        border-color: $zanders-slate-300;
         border-left-color: $sw-color-brand-primary;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
@@ -1053,11 +1162,11 @@
         .order-table-header-order-number .order-table-body-value {
             font-size: 13.5px;
             font-weight: 700;
-            color: #0f172a;
-            background-color: #f1f5f9;
+            color: $zanders-slate-900;
+            background-color: $zanders-slate-100;
             padding: 4px 12px;
             border-radius: 4px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid $zanders-slate-200;
             letter-spacing: 0.3px;
             display: inline-block;
         }
@@ -1065,12 +1174,12 @@
         .zanders-order-date,
         .order-table-header-heading {
             font-size: 14px;
-            color: #475569;
+            color: $zanders-slate-600;
             font-weight: 500;
             margin: 0;
 
             strong {
-                color: #0f172a;
+                color: $zanders-slate-900;
                 font-weight: 700;
             }
 
@@ -1092,30 +1201,30 @@
 
             &.zanders-status-open,
             &.order-item-status-badge-open {
-                background-color: #fef2f2;
-                border: 1px solid #fecaca;
+                background-color: $zanders-color-red-50;
+                border: 1px solid $zanders-color-red-200;
                 color: $sw-color-brand-primary;
             }
 
             &.zanders-status-in_progress,
             &.order-item-status-badge-in_progress {
-                background-color: #eff6ff;
-                border: 1px solid #bfdbfe;
-                color: #1d4ed8;
+                background-color: $zanders-blue-50;
+                border: 1px solid $zanders-blue-200;
+                color: $zanders-blue-700;
             }
 
             &.zanders-status-completed,
             &.order-item-status-badge-completed {
-                background-color: #f0fdf4;
-                border: 1px solid #bbf7d0;
-                color: #15803d;
+                background-color: $zanders-green-50;
+                border: 1px solid $zanders-green-200;
+                color: $zanders-green-700;
             }
 
             &.zanders-status-cancelled,
             &.order-item-status-badge-cancelled {
-                background-color: #f8fafc;
-                border: 1px solid #e2e8f0;
-                color: #64748b;
+                background-color: $zanders-slate-50;
+                border: 1px solid $zanders-slate-200;
+                color: $zanders-slate-500;
             }
         }
 
@@ -1124,9 +1233,9 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1px solid #e2e8f0;
-            background-color: #ffffff;
-            color: #64748b;
+            border: 1px solid $zanders-slate-200;
+            background-color: $white;
+            color: $zanders-slate-500;
             padding: 0;
             display: inline-flex;
             align-items: center;
@@ -1135,9 +1244,9 @@
 
             &:hover,
             &:focus {
-                background-color: #f1f5f9;
-                color: #0f172a;
-                border-color: #cbd5e1;
+                background-color: $zanders-slate-100;
+                color: $zanders-slate-900;
+                border-color: $zanders-slate-300;
             }
 
             svg {
@@ -1149,8 +1258,8 @@
             min-width: 215px;
             padding: 6px;
             margin-top: 6px !important;
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
+            background-color: $white;
+            border: 1px solid $zanders-slate-200;
             border-radius: 8px;
             box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12) !important;
 
@@ -1162,29 +1271,29 @@
                 border-radius: 6px;
                 font-size: 13px;
                 font-weight: 500;
-                color: #1e293b;
+                color: $zanders-slate-800;
                 transition: background-color 0.15s ease, color 0.15s ease;
 
                 &:hover,
                 &:focus {
-                    background-color: #f8fafc;
+                    background-color: $zanders-slate-50;
                     color: $sw-color-brand-primary;
                 }
 
                 &.text-danger {
-                    color: #dc2626 !important;
+                    color: $zanders-color-red-600 !important;
 
                     &:hover,
                     &:focus {
-                        background-color: #fef2f2;
-                        color: #b91c1c !important;
+                        background-color: $zanders-color-red-50;
+                        color: $zanders-color-red-700 !important;
                     }
                 }
             }
 
             .dropdown-divider {
                 margin: 6px 0;
-                border-top: 1px solid #e2e8f0;
+                border-top: 1px solid $zanders-slate-200;
                 opacity: 1;
             }
         }
@@ -1195,8 +1304,8 @@
     .order-table-header-order-table-body {
         margin: 16px 0 0 0;
         padding: 16px 20px;
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border: 1px solid $zanders-slate-200;
         border-radius: 6px;
         display: flex;
         flex-wrap: wrap;
@@ -1222,7 +1331,7 @@
                 font-size: 11px !important;
                 font-weight: 700 !important;
                 text-transform: uppercase !important;
-                color: #64748b !important;
+                color: $zanders-slate-500 !important;
                 letter-spacing: 0.4px !important;
                 margin-bottom: 3px !important;
             }
@@ -1231,7 +1340,7 @@
             .order-table-body-value {
                 font-size: 13.5px;
                 font-weight: 600;
-                color: #0f172a;
+                color: $zanders-slate-900;
 
                 &.zanders-meta-total {
                     color: $sw-color-brand-primary;
@@ -1248,7 +1357,7 @@
 
         .zanders-order-toggle-btn,
         .order-hide-btn {
-            background-color: #ffffff;
+            background-color: $white;
             border: 1.5px solid $sw-color-brand-primary;
             border-radius: 4px;
             color: $sw-color-brand-primary;
@@ -1269,14 +1378,14 @@
             &:focus {
                 background-color: $sw-color-brand-primary;
                 border-color: $sw-color-brand-primary;
-                color: #ffffff;
+                color: $white;
                 box-shadow: 0 2px 6px rgba(153, 16, 32, 0.2);
             }
 
             &:not(.collapsed) {
                 background-color: $sw-color-brand-primary;
                 border-color: $sw-color-brand-primary;
-                color: #ffffff;
+                color: $white;
 
                 .zanders-toggle-btn-view,
                 .order-view-btn-text {
@@ -1320,21 +1429,21 @@
     .order-detail-content {
         margin-top: 18px;
         padding-top: 18px !important;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid $zanders-slate-200;
     }
 
     // Header bar (PRODUCT | QUANTITY | UNIT PRICE | SUBTOTAL)
     .zanders-detail-header,
     .order-detail-content-header {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border: 1px solid $zanders-slate-200;
         border-radius: 4px;
         padding: 10px 16px;
         margin-bottom: 12px;
         font-size: 11.5px;
         font-weight: 700;
         text-transform: uppercase;
-        color: #475569;
+        color: $zanders-slate-600;
         letter-spacing: 0.5px;
         display: block;
     }
@@ -1343,7 +1452,7 @@
     .zanders-line-item-row,
     .line-item.is-order {
         padding: 16px 8px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid $zanders-slate-100;
         margin: 0;
 
         &:last-child {
@@ -1356,10 +1465,10 @@
             width: 64px;
             min-width: 64px;
             height: 64px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid $zanders-slate-200;
             border-radius: 4px;
             padding: 3px;
-            background-color: #ffffff;
+            background-color: $white;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1387,13 +1496,13 @@
                 display: block !important;
                 font-size: 14px !important;
                 font-weight: 700 !important;
-                color: #0f172a !important;
+                color: $zanders-slate-900 !important;
                 line-height: 1.4 !important;
                 margin-bottom: 2px !important;
                 text-decoration: none !important;
 
                 a {
-                    color: #0f172a !important;
+                    color: $zanders-slate-900 !important;
                     text-decoration: none !important;
                     transition: color 0.15s ease;
 
@@ -1406,7 +1515,7 @@
             .zanders-item-sku,
             .line-item-product-number {
                 font-size: 12px !important;
-                color: #64748b !important;
+                color: $zanders-slate-500 !important;
                 font-weight: 500 !important;
                 margin-top: 0 !important;
                 margin-bottom: 0 !important;
@@ -1424,21 +1533,21 @@
         .line-item-quantity {
             font-size: 14px;
             font-weight: 600;
-            color: #0f172a;
+            color: $zanders-slate-900;
         }
 
         .line-item-unit-price,
         .line-item-unit-price-value {
             font-size: 14px;
             font-weight: 600;
-            color: #0f172a;
+            color: $zanders-slate-900;
         }
 
         .line-item-total-price,
         .line-item-total-price-value {
             font-size: 14px;
             font-weight: 700;
-            color: #0f172a;
+            color: $zanders-slate-900;
         }
     }
 
@@ -1447,28 +1556,28 @@
     .order-item-detail-footer {
         padding-top: 20px;
         margin-top: 20px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid $zanders-slate-200;
 
         .zanders-summary-card {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: $zanders-slate-50;
+            border: 1px solid $zanders-slate-200;
             border-radius: 6px;
             padding: 20px 22px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 
             h6 {
-                color: #0f172a;
+                color: $zanders-slate-900;
                 letter-spacing: 0.5px;
             }
 
             dt {
-                color: #64748b;
+                color: $zanders-slate-500;
                 font-size: 13px;
                 font-weight: 500;
             }
 
             dd {
-                color: #0f172a;
+                color: $zanders-slate-900;
                 font-size: 13.5px;
                 font-weight: 600;
             }
@@ -1490,8 +1599,8 @@
     padding: 36px 0 56px;
 
     .card {
-        background-color: #ffffff;
-        border: 1px solid #e6e6e6;
+        background-color: $white;
+        border: 1px solid $zanders-gray-170;
         border-top: 3px solid $sw-color-brand-primary;
         border-radius: 4px;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
@@ -1516,19 +1625,19 @@
         .form-label {
             font-size: 13px;
             font-weight: 600;
-            color: #222222;
+            color: $zanders-color-dark-text;
         }
 
         .form-control {
-            background-color: #f8f8f8;
-            border: 1px solid #dcdcdc;
+            background-color: $zanders-gray-50;
+            border: 1px solid $zanders-gray-250;
             border-radius: 2px;
             padding: 10px 14px;
             font-size: 14px;
             box-shadow: none;
 
             &:focus {
-                background-color: #ffffff;
+                background-color: $white;
                 border-color: $sw-color-brand-primary;
                 box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.12);
             }
@@ -1549,7 +1658,7 @@
             background-color: $sw-color-brand-primary;
             border-color: $sw-color-brand-primary;
             border-radius: 2px;
-            color: #ffffff;
+            color: $white;
             font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
@@ -1560,7 +1669,7 @@
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
             }
         }
 
@@ -1602,8 +1711,8 @@
     }
 
     .zanders-wishlist-listing-panel {
-        background-color: #ffffff;
-        border: 1px solid #e5e7eb;
+        background-color: $white;
+        border: 1px solid $zanders-cool-gray-200;
         border-radius: 2px;
         padding: 18px 20px 24px;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
@@ -1616,9 +1725,9 @@
             gap: 10px;
             padding-bottom: 14px;
             margin-bottom: 16px;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid $zanders-gray-120;
             font-size: 12.5px;
-            color: #666666;
+            color: $zanders-gray-650;
         }
 
         .cms-element-product-listing-wrapper,
@@ -1627,7 +1736,7 @@
         }
 
         .product-box {
-            box-shadow: 0px 4px 8px 0px #0000000D;
+            box-shadow: 0px 4px 8px 0px $zanders-shadow-xs;
             border-radius: 0;
             border: 0;
 
@@ -1649,7 +1758,7 @@
                 font-size: 20px;
                 font-weight: 400;
                 line-height: 23px;
-                color: #000000;
+                color: $black;
                 margin-bottom: 8px;
             }
 
@@ -1673,21 +1782,21 @@
                 font-family: 'Roboto', sans-serif;
                 font-size: 14px;
                 font-weight: 400;
-                color: #757575;
+                color: $zanders-gray-600;
             }
 
             .product-card-qty-input {
                 width: 48px;
                 height: 28px;
-                background-color: #f5f5f5;
+                background-color: $zanders-gray-70;
                 border: 0;
-                border-bottom: 1.5px solid #000000;
+                border-bottom: 1.5px solid $black;
                 border-radius: 0;
                 font-size: 14px;
                 padding: 2px 4px;
 
                 &::placeholder {
-                    color: #d4d4d4;
+                    color: $zanders-color-border;
                     opacity: 1;
                 }
             }
@@ -1710,7 +1819,7 @@
             }
 
             .zanders-wishlist-price-old {
-                color: #888888;
+                color: $zanders-gray-475;
                 text-decoration: line-through;
                 font-size: 13px;
             }
@@ -1737,14 +1846,14 @@
                 width: 100%;
                 min-height: 95px;
                 font-size: 12.5px;
-                color: #787878;
-                border: 1px solid #787878;
+                color: $zanders-gray-550;
+                border: 1px solid $zanders-gray-550;
                 border-radius: 0;
                 padding: 12px;
                 resize: vertical;
 
                 &::placeholder {
-                    color: #787878;
+                    color: $zanders-gray-550;
                 }
 
                 &:focus {
@@ -1757,7 +1866,7 @@
                 font-family: 'Roboto', sans-serif;
                 font-size: 11px;
                 font-weight: 500;
-                color: #16a34a;
+                color: $zanders-green-600;
                 text-align: left;
                 min-height: 15px;
                 margin-top: 3px;
@@ -1785,7 +1894,7 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                color: #ffffff;
+                color: $white;
                 cursor: pointer;
                 transition: transform 0.15s ease, opacity 0.15s ease;
 
@@ -1795,7 +1904,7 @@
                 }
 
                 &.zanders-wl-edit-btn {
-                    background-color: #333333;
+                    background-color: $zanders-color-dark-bg;
                 }
 
                 &.zanders-wl-remove-btn {
@@ -1845,7 +1954,7 @@
                 font-family: 'Roboto', sans-serif;
                 font-size: 13.5px;
                 line-height: 1.4;
-                color: #000000;
+                color: $black;
                 text-align: center;
                 text-decoration: underline;
                 text-underline-offset: 3px;
@@ -1860,15 +1969,15 @@
                 font-family: 'Roboto', sans-serif;
                 font-size: 13px;
                 line-height: 1.35;
-                color: #000000;
+                color: $black;
                 text-align: left;
             }
         }
     }
 
     .zanders-wishlist-guest-card {
-        background-color: #ffffff;
-        border: 1px solid #e6e6e6;
+        background-color: $white;
+        border: 1px solid $zanders-gray-170;
         border-top: 3px solid $sw-color-brand-primary;
         border-radius: 4px;
         padding: 44px 28px;
@@ -1897,7 +2006,7 @@
 
         .zanders-wishlist-guest-desc {
             font-size: 14px;
-            color: #555555;
+            color: $zanders-gray-700;
             margin: 0 0 24px;
             line-height: 1.6;
         }
@@ -1910,7 +2019,7 @@
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
             border-radius: 2px;
-            color: #ffffff;
+            color: $white;
             font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
@@ -1922,7 +2031,7 @@
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
             }
         }
     }
@@ -1990,8 +2099,8 @@
     .zanders-account-mobile-nav {
         .zanders-account-mobile-tab--logout {
             color: $sw-color-brand-primary;
-            border-color: #fecaca;
-            background-color: #fef2f2;
+            border-color: $zanders-color-red-200;
+            background-color: $zanders-color-red-50;
         }
     }
 
@@ -2060,7 +2169,7 @@
 
                 .col-4 {
                     padding-top: 8px;
-                    border-top: 1px dashed #e2e8f0;
+                    border-top: 1px dashed $zanders-slate-200;
                     font-size: 13px;
                 }
             }
@@ -2128,9 +2237,9 @@
         letter-spacing: 0.2px;
         padding: 7px 14px;
         border-radius: 6px;
-        border: 1px solid #cbd5e1;
-        color: #1e293b;
-        background: #ffffff;
+        border: 1px solid $zanders-slate-300;
+        color: $zanders-slate-800;
+        background: $white;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         transition: all 0.15s ease;
 
@@ -2138,7 +2247,7 @@
         &:focus {
             border-color: $sw-color-brand-primary;
             color: $sw-color-brand-primary;
-            background: #fff5f6;
+            background: $zanders-color-rose-50;
             box-shadow: 0 2px 6px rgba(153, 16, 32, 0.1);
         }
     }
@@ -2146,7 +2255,7 @@
 
 @media print {
     body.zanders-printing-single-order {
-        background: #ffffff !important;
+        background: $white !important;
         margin: 0 !important;
         padding: 0 !important;
 
@@ -2195,8 +2304,8 @@
 
         .order-wrapper.is-zanders-printing-order {
             display: block !important;
-            border: 1px solid #d1d5db !important;
-            border-left: 3px solid #9e1222 !important;
+            border: 1px solid $zanders-cool-gray-300 !important;
+            border-left: 3px solid $zanders-color-primary-hover !important;
             box-shadow: none !important;
             margin: 0 !important;
             padding: 16px !important;

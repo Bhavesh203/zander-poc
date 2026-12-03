@@ -37,7 +37,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
     /* Left Card: NEW DEALERS */
     .card.zanders-new-dealers-card,
     .zanders-new-dealers-card {
-        background-color: #f5f5f5;
+        background-color: $zanders-gray-70;
         border: none;
         border-radius: 2px;
         box-shadow: none;
@@ -76,7 +76,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
         .zanders-btn-new-dealer {
             background-color: $sw-color-brand-primary;
             border-color: $sw-color-brand-primary;
-            color: #ffffff;
+            color: $white;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
             font-weight: 700;
@@ -93,7 +93,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -102,8 +102,8 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
     /* Right Card: REGISTERED CUSTOMERS */
     .card.zanders-registered-customers-card,
     .zanders-registered-customers-card {
-        background-color: #ffffff;
-        border: 1px solid #e8e8e8;
+        background-color: $white;
+        border: 1px solid $zanders-gray-160;
         border-radius: 2px;
         box-shadow: 2px 4px 28px 0 rgba(0, 0, 0, 0.08);
 
@@ -111,11 +111,11 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
             font-family: 'Poppins', sans-serif;
             font-size: 26px;
             font-weight: 700;
-            color: #222222;
+            color: $zanders-color-dark-text;
             letter-spacing: 0.5px;
             text-transform: uppercase;
             display: inline-block;
-            border-bottom: 3px solid #222222;
+            border-bottom: 3px solid $zanders-color-dark-text;
             padding-bottom: 8px;
             margin: 0 0 16px;
         }
@@ -126,14 +126,14 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
 
         .zanders-registered-subtitle {
             font-size: 14px;
-            color: #555555;
+            color: $zanders-gray-700;
             margin-bottom: 24px;
         }
 
         .zanders-form-label {
             font-size: 13px;
             font-weight: 600;
-            color: #222222;
+            color: $zanders-color-dark-text;
             margin-bottom: 6px;
 
             .text-danger {
@@ -143,8 +143,8 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
 
         input.form-control.zanders-form-input,
         .zanders-form-input {
-            background-color: #ffffff;
-            border: 1px solid #dcdcdc;
+            background-color: $white;
+            border: 1px solid $zanders-gray-250;
             border-radius: 2px;
             padding: 10px 14px;
             font-size: 14px;
@@ -153,14 +153,14 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
             transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
             &:focus {
-                background-color: #ffffff;
+                background-color: $white;
                 border-color: $sw-color-brand-primary;
                 box-shadow: 0 0 0 2px rgba(153, 16, 32, 0.12);
                 outline: none;
             }
 
             &.is-invalid {
-                border-color: #dc3545;
+                border-color: $zanders-color-danger;
             }
         }
 
@@ -178,13 +178,13 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
             }
 
             .zanders-password-toggle-btn {
-                background-color: #f7f7f7;
-                border: 1px solid #dcdcdc;
+                background-color: $zanders-gray-60;
+                border: 1px solid $zanders-gray-250;
                 border-left: 0;
                 border-top-right-radius: 2px;
                 border-bottom-right-radius: 2px;
                 padding: 0 14px;
-                color: #666666;
+                color: $zanders-gray-650;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -193,7 +193,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
 
                 &:hover,
                 &:focus {
-                    background-color: #eeeeee;
+                    background-color: $zanders-gray-130;
                     color: $sw-color-brand-primary;
                     outline: none;
                     box-shadow: none;
@@ -216,7 +216,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
                 width: 16px;
                 height: 16px;
                 margin: 0;
-                border-color: #cccccc;
+                border-color: $zanders-gray-300;
                 border-radius: 2px;
                 cursor: pointer;
 
@@ -228,7 +228,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
 
             .zanders-check-label {
                 font-size: 13.5px;
-                color: #333333;
+                color: $zanders-color-dark-bg;
                 font-weight: 500;
                 cursor: pointer;
                 display: inline-flex;
@@ -243,7 +243,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
             display: inline-block;
 
             .zanders-tooltip-trigger {
-                color: #666666;
+                color: $zanders-gray-650;
                 font-size: 13px;
                 font-weight: 500;
                 text-decoration: underline;
@@ -260,8 +260,8 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
                 bottom: calc(100% + 8px);
                 left: 50%;
                 transform: translateX(-50%);
-                background-color: #222222;
-                color: #ffffff;
+                background-color: $zanders-color-dark-text;
+                color: $white;
                 padding: 8px 12px;
                 font-size: 12px;
                 line-height: 1.4;
@@ -284,7 +284,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
                     margin-left: -5px;
                     border-width: 5px;
                     border-style: solid;
-                    border-color: #222222 transparent transparent transparent;
+                    border-color: $zanders-color-dark-text transparent transparent transparent;
                 }
             }
 
@@ -297,14 +297,14 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
 
         .zanders-required-note {
             font-size: 12.5px;
-            color: #777777;
+            color: $zanders-gray-575;
         }
 
         button.btn.zanders-btn-login,
         .zanders-btn-login {
             background-color: $sw-color-brand-primary;
             border-color: $sw-color-brand-primary;
-            color: #ffffff;
+            color: $white;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
             font-weight: 700;
@@ -321,13 +321,13 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
 
         .zanders-link-recover {
-            color: #222222;
+            color: $zanders-color-dark-text;
             font-size: 14px;
             font-weight: 500;
             text-decoration: none;
@@ -352,7 +352,7 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
     }
 
     .card.register-card {
-        border: 1px solid #e8e8e8;
+        border: 1px solid $zanders-gray-160;
         border-radius: 2px;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
         padding: 24px;
