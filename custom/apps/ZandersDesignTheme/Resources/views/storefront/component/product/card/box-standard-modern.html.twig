@@ -1,0 +1,246 @@
+{% if product %}
+    {% set id = product.id %}
+    {% set name = product.translated.name %}
+    {% set brand = product.manufacturer.translated.name|default('') %}
+    {% set price = product.calculatedPrice %}
+    {% if product.calculatedPrices.count > 0 %}
+        {% set price = product.calculatedPrices.last %}
+    {% endif %}
+    {% if product.variantListingConfig.displayParent and product.parentId === null %}
+        {% set price = product.calculatedCheapestPrice %}
+    {% endif %}
+    {% set unitPrice = price.unitPrice %}
+    {% set sku = product.productNumber %}
+    {% set upcVal = product.translated.customFields.upc ?: (product.customFields.upc ?: product.ean) %}
+    {% set cover = product.cover.media %}
+    {% set searchTerm = page.searchTerm %}
+    {% set childCount = product.childCount %}
+    {% set routeArguments = childCount > 0 and searchTerm ? { productId: id, search: searchTerm } : { productId: id } %}
+    {% if referrerCategoryId %}
+        {% set routeArguments = routeArguments|merge({ referrerCategoryId: referrerCategoryId }) %}
+    {% endif %}
+    {% set detailUrl = seoUrl('frontend.detail.page', routeArguments) %}
+
+    {% set msrpVal = (price.listPrice ? price.listPrice.price : null) %}
+    {% if not msrpVal and (product.translated.customFields.msrp or product.customFields.msrp) %}
+        {% set msrpVal = product.translated.customFields.msrp ?: product.customFields.msrp %}
+    {% endif %}
+    {% if not msrpVal %}
+        {% set msrpVal = unitPrice %}
+    {% endif %}
+    {% set mapVal = product.translated.customFields.map ?: (product.customFields.map ?: null) %}
+    {% if not mapVal %}
+        {% set mapVal = msrpVal %}
+    {% endif %}
+
+    {% set positiveStock = (product.availableStock is not null and product.availableStock > 0) ? product.availableStock : ((product.stock is not null and product.stock > 0) ? product.stock : 0) %}
+    {% set customBackorderEnabled = product.translated.customFields.custom_backorder_enabled ?? product.customFields.custom_backorder_enabled ?? false %}
+    {% set isCardInStock = positiveStock > 0 %}
+    {% set isCardBackOrder = (not isCardInStock) and (customBackorderEnabled or not product.isCloseout) %}
+    {% set displayFrom = product.calculatedPrices.count > 1 %}
+    {% set canDirectOrder = (not displayFrom) and (product.childCount <= 0) and config('core.listing.allowBuyInListing') %}
+    {% set showBuyNow = theme_config('zanders-enable-buy-now') is not same as(false) %}
+    {% set isCustomerLoggedIn = context.customer is not null and not context.customer.guest %}
+
+    <div class="card product-box box-{{ layout }} is-modern-card" data-product-information="{{ {id, name, brand, price: unitPrice, sku}|json_encode }}">
+        <div class="card-body zanders-mc-body">
+            {# Top Media Stage with Floating Stock Badge & Action Pills #}
+            <div class="zanders-mc-media">
+                <div class="zanders-mc-stock-badge{% if isCardInStock %} is-in-stock{% elseif isCardBackOrder %} is-backorder{% else %} is-oos{% endif %}">
+                    {% if isCardInStock %}
+                        In Stock ({{ positiveStock }})
+                    {% elseif isCardBackOrder %}
+                        Back Order
+                    {% else %}
+                        Out of Stock
+                    {% endif %}
+                </div>
+
+                <div class="zanders-mc-floating-actions">
+                    {% if config('core.cart.wishlistEnabled') and isCustomerLoggedIn %}
+                        {% set addToWishlistOptions = {
+                            productId: id,
+                            router: {
+                                add: {
+                                    afterLoginPath: path('frontend.wishlist.add.after.login', { productId: id }),
+                                    path: path('frontend.wishlist.product.add', { productId: id }),
+                                },
+                                remove: {
+                                    path: path('frontend.wishlist.product.remove', { productId: id }),
+                                }
+                            },
+                            texts: {
+                                add: 'listing.addToWishlist'|trans|sw_sanitize,
+                                remove: 'listing.removeFromWishlist'|trans|sw_sanitize
+                            }
+                        } %}
+                        <button type="button"
+                            class="zanders-mc-float-btn product-wishlist-btn product-wishlist-{{ id }} product-wishlist-not-added"
+                            title="{{ 'listing.addToWishlist'|trans|sw_sanitize }}"
+                            data-add-to-wishlist="true"
+                            data-product-id="{{ id }}"
+                            data-add-to-wishlist-options="{{ addToWishlistOptions|json_encode }}">
+                            <span class="icon-wishlist-not-added">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M16.44 3.1C14.63 3.1 13.01 3.98 12 5.33 10.99 3.98 9.37 3.1 7.56 3.1 4.49 3.1 2 5.6 2 8.69c0 1.19.19 2.29.52 3.31C4.1 17 8.97 19.99 11.38 20.81c.34.12.9.12 1.24 0C15.03 19.99 19.9 17 21.48 12c.33-1.02.52-2.12.52-3.31C22 5.6 19.51 3.1 16.44 3.1Z"/>
+                                </svg>
+                            </span>
+                            <span class="icon-wishlist-added">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M16.44 3.1C14.63 3.1 13.01 3.98 12 5.33 10.99 3.98 9.37 3.1 7.56 3.1 4.49 3.1 2 5.6 2 8.69c0 1.19.19 2.29.52 3.31C4.1 17 8.97 19.99 11.38 20.81c.34.12.9.12 1.24 0C15.03 19.99 19.9 17 21.48 12c.33-1.02.52-2.12.52-3.31C22 5.6 19.51 3.1 16.44 3.1Z"/>
+                                </svg>
+                            </span>
+                        </button>
+                    {% endif %}
+
+                    {% if config('FroshProductCompare.config.active') %}
+                        {% set addToCompareOptions = {
+                            productId: id,
+                            showIconOnly: true,
+                            defaultText: 'froshProductCompare.general.addToCompare'|trans|sw_sanitize,
+                            addedText: 'froshProductCompare.general.removeFromCompare'|trans|sw_sanitize
+                        } %}
+                        <button type="button"
+                            class="zanders-mc-float-btn product-compare-btn"
+                            data-add-to-compare-button="true"
+                            data-add-to-compare-button-options="{{ addToCompareOptions|json_encode }}"
+                            title="{{ 'zanders.productCard.compare'|trans }}">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                                <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                                <path d="M7 21h10" />
+                                <path d="M12 3v18" />
+                                <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                            </svg>
+                        </button>
+                    {% endif %}
+
+                    <button type="button"
+                        data-url="{{ path('widgets.quickview.minimal', { productId: id }) }}"
+                        data-product-id="{{ id }}"
+                        data-ajax-modal="true"
+                        data-modal-class="quickview-modal"
+                        class="zanders-mc-float-btn product-quickview-btn"
+                        title="{{ 'zanders.productCard.quickView'|trans }}">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <a href="{{ detailUrl }}" title="{{ name }}" class="zanders-mc-img-link">
+                    {% if cover.url and cover.isSpatialObject() == false %}
+                        <img src="{{ cover.url }}" alt="{{ cover.translated.alt ?: name }}" title="{{ cover.translated.title ?: name }}" loading="lazy" class="zanders-mc-img">
+                    {% else %}
+                        <div class="zanders-mc-placeholder">
+                            {% sw_icon 'placeholder' style { size: 'fluid' } %}
+                        </div>
+                    {% endif %}
+                </a>
+            </div>
+
+            {# Product Details #}
+            <div class="zanders-mc-content">
+                <div class="zanders-mc-meta-row">
+                    {% if sku %}
+                        <span class="zanders-mc-sku">#{{ sku }}</span>
+                    {% endif %}
+                    {% if upcVal %}
+                        <span class="zanders-mc-upc">UPC: {{ upcVal }}</span>
+                    {% endif %}
+                </div>
+
+                <a href="{{ detailUrl }}" title="{{ name }}" class="zanders-mc-title">
+                    {{ name }}
+                </a>
+
+                {% if config('core.listing.showReview') %}
+                    <div class="product-rating zanders-mc-rating">
+                        {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                            points: product.ratingAverage ?: 0,
+                            style: 'text-primary'
+                        } %}
+                    </div>
+                {% endif %}
+
+                <div class="zanders-mc-pricing">
+                    <div class="zanders-mc-price-main">
+                        <span class="zanders-mc-price-now">{{ unitPrice|currency }}</span>
+                        {% if price.listPrice and price.listPrice.price > unitPrice %}
+                            <span class="zanders-mc-price-was">{{ price.listPrice.price|currency }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="zanders-mc-price-chips">
+                        <span class="zanders-mc-chip">MSRP {{ msrpVal|currency }}</span>
+                        <span class="zanders-mc-chip">MAP {{ mapVal|currency }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {# Action Footer: Qty + CTA #}
+            <form action="{{ path('frontend.checkout.line-item.add') }}" method="post" class="buy-widget zanders-mc-form" data-add-to-cart="true">
+                <input type="hidden" name="redirectTo" value="frontend.cart.offcanvas" class="js-redirect-to">
+                <input type="hidden" name="redirectParameters" data-redirect-parameters="true" value="{{ {productId: id}|json_encode }}">
+                <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+                <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+                <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+                <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+                <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+                <input type="hidden" name="product-name" value="{{ name }}">
+
+                {% set minQty = product.minPurchase ?: 1 %}
+                {% set maxQty = product.maxPurchase ?: (positiveStock > 0 ? positiveStock : 100) %}
+                {% if maxQty < minQty %}{% set maxQty = minQty %}{% endif %}
+
+                <div class="zanders-mc-buy-row">
+                    <label for="mc-qty-{{ id }}" class="visually-hidden">{{ 'zanders.productCard.qty'|trans }}</label>
+                    <input type="number" id="mc-qty-{{ id }}" name="lineItems[{{ id }}][quantity]"
+                        value="{{ minQty }}" min="{{ minQty }}" max="{{ maxQty }}"
+                        step="{{ product.purchaseSteps ?: 1 }}"
+                        class="form-control zanders-mc-qty-input" />
+
+                    {% if isCardBackOrder %}
+                        {% if canDirectOrder %}
+                            <button type="submit" name="redirectTo" value="frontend.cart.offcanvas" class="btn zanders-mc-btn-primary">
+                                {{ 'zanders.productCard.backOrder'|trans|default('BACK ORDER') }}
+                            </button>
+                        {% else %}
+                            <a href="{{ detailUrl }}" class="btn zanders-mc-btn-primary">
+                                {{ 'zanders.productCard.backOrder'|trans|default('BACK ORDER') }}
+                            </a>
+                        {% endif %}
+                    {% elseif isCardInStock %}
+                        {% if canDirectOrder %}
+                            <button type="submit" name="redirectTo" value="frontend.cart.offcanvas" class="btn zanders-mc-btn-primary">
+                                {{ 'zanders.productCard.addToCart'|trans }}
+                            </button>
+                        {% else %}
+                            <a href="{{ detailUrl }}" class="btn zanders-mc-btn-primary">
+                                {{ 'zanders.productCard.addToCart'|trans }}
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <button type="button" class="btn zanders-mc-btn-disabled" disabled>
+                            {{ 'zanders.productCard.outOfStock'|trans|default('OUT OF STOCK')|upper }}
+                        </button>
+                    {% endif %}
+                </div>
+
+                {% if isCardInStock and showBuyNow %}
+                    {% if canDirectOrder %}
+                        <button type="button" class="btn zanders-mc-btn-secondary"
+                            onclick="var f=this.closest('form'); if(f){ var r=f.querySelector('input[name=redirectTo]'); if(r) r.value='frontend.checkout.confirm.page'; HTMLFormElement.prototype.submit.call(f); }">
+                            {{ 'zanders.productCard.buyNow'|trans }}
+                        </button>
+                    {% else %}
+                        <a href="{{ detailUrl }}" class="btn zanders-mc-btn-secondary">
+                            {{ 'zanders.productCard.buyNow'|trans }}
+                        </a>
+                    {% endif %}
+                {% endif %}
+            </form>
+        </div>
+    </div>
+{% endif %}
+

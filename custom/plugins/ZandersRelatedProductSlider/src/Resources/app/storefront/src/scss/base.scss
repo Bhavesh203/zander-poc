@@ -29,18 +29,12 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
-        scrollbar-width: thin;
-        scrollbar-color: #d0d0d0 transparent;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
         padding: 4px 2px 12px;
 
         &::-webkit-scrollbar {
-            height: 6px;
-        }
-        &::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        &::-webkit-scrollbar-thumb {
-            background: #cccccc;
+            display: none;
         }
 
         .zanders-related-slide,
@@ -102,4 +96,3 @@
         }
     }
 }
-

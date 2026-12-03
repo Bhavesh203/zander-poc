@@ -13,7 +13,7 @@ body.is-act-finishpage,
 body[class*="is-active-route-frontend-checkout"]:not(.is-act-cartpage):not(:has(.zanders-cart-page)),
 body:has(.checkout):not(.is-act-cartpage):not(:has(.zanders-cart-page)),
 body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-page)) {
-    background-color: #f6f7f9 !important;
+    background-color: $zanders-cool-gray-75 !important;
 
     // Completely hide intrusive left-edge drawers, compare floats, bottom bars & navigations
     .zanders-finder-tabs,
@@ -46,8 +46,8 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
 
 // 2. Minimal Checkout Header (Proper Theme Width & Refined Trust Badge)
 .header-minimal {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: $white;
+    border-bottom: 1px solid $zanders-cool-gray-200;
     padding: 16px 0;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 
@@ -75,26 +75,26 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
         gap: 8px;
         font-family: 'Poppins', sans-serif;
         font-size: 11.5px;
-        color: #4b5563;
+        color: $zanders-cool-gray-600;
         background-color: transparent;
 
         .zanders-checkout-lock-icon {
             flex-shrink: 0;
-            stroke: #16a34a;
+            stroke: $zanders-green-600;
         }
 
         .zanders-checkout-trust-title {
             font-weight: 700;
-            color: #1f2937;
+            color: $zanders-cool-gray-800;
             letter-spacing: 0.5px;
         }
 
         .zanders-checkout-trust-dot {
-            color: #cbd5e1;
+            color: $zanders-slate-300;
         }
 
         .zanders-checkout-trust-sub {
-            color: #6b7280;
+            color: $zanders-cool-gray-500;
         }
     }
 
@@ -109,7 +109,7 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
             align-items: center;
             gap: 6px;
             font-size: 12px;
-            color: #6b7280;
+            color: $zanders-cool-gray-500;
 
             .zanders-checkout-support-label {
                 text-transform: uppercase;
@@ -119,20 +119,20 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
             .zanders-checkout-support-phone {
                 font-family: 'Poppins', sans-serif;
                 font-weight: 700;
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 text-decoration: none;
                 transition: color 0.15s ease;
 
                 &:hover {
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
         }
 
         .zanders-checkout-back-cart-btn {
-            background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            color: #374151;
+            background-color: $white;
+            border: 1px solid $zanders-cool-gray-300;
+            color: $zanders-cool-gray-700;
             font-family: 'Poppins', sans-serif;
             font-size: 11.5px;
             font-weight: 600;
@@ -146,9 +146,9 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
             transition: all 0.2s ease;
 
             &:hover {
-                background-color: #1f2937;
-                border-color: #1f2937;
-                color: #ffffff;
+                background-color: $zanders-cool-gray-800;
+                border-color: $zanders-cool-gray-800;
+                color: $white;
             }
         }
     }
@@ -156,8 +156,8 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
 
 // 3. Multi-Step Checkout Progress Tracker (Classic Horizontal Bar in White Container)
 .zanders-checkout-stepper-wrap {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    background-color: $white;
+    border: 1px solid $zanders-cool-gray-200;
     border-radius: 6px;
     padding: 16px 28px;
     margin: 16px 0 28px 0;
@@ -193,7 +193,7 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
 
             &:hover {
                 .zanders-step-text {
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
         }
@@ -208,9 +208,9 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
             font-family: 'Poppins', sans-serif;
             font-size: 12px;
             font-weight: 700;
-            background-color: #ffffff;
-            border: 2px solid #cbd5e1;
-            color: #94a3b8;
+            background-color: $white;
+            border: 2px solid $zanders-slate-300;
+            color: $zanders-slate-400;
             transition: all 0.2s ease;
         }
 
@@ -220,7 +220,7 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            color: #94a3b8;
+            color: $zanders-slate-400;
             transition: color 0.2s ease;
             white-space: nowrap;
         }
@@ -228,14 +228,14 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
         // Active Step State (Always Crimson #991020)
         &.is-active {
             .zanders-step-badge {
-                background-color: #991020 !important;
-                border-color: #991020 !important;
-                color: #ffffff !important;
+                background-color: $sw-color-brand-primary !important;
+                border-color: $sw-color-brand-primary !important;
+                color: $white !important;
                 box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.15) !important;
             }
 
             .zanders-step-text {
-                color: #991020 !important;
+                color: $sw-color-brand-primary !important;
                 font-weight: 700 !important;
             }
         }
@@ -243,13 +243,13 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
         // Completed Step State (Dark Charcoal #343434)
         &.is-completed:not(.is-active) {
             .zanders-step-badge {
-                background-color: #343434 !important;
-                border-color: #343434 !important;
-                color: #ffffff !important;
+                background-color: $zanders-gray-800 !important;
+                border-color: $zanders-gray-800 !important;
+                color: $white !important;
             }
 
             .zanders-step-text {
-                color: #343434 !important;
+                color: $zanders-gray-800 !important;
             }
         }
     }
@@ -257,13 +257,13 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
     .zanders-step-divider {
         flex: 1 1 36px;
         height: 2px;
-        background-color: #e2e8f0;
+        background-color: $zanders-slate-200;
         margin: 0 12px;
         list-style: none;
         transition: background-color 0.2s ease;
 
         &.is-filled {
-            background-color: #343434 !important;
+            background-color: $zanders-gray-800 !important;
         }
     }
 }
@@ -328,33 +328,6 @@ body:has(.zanders-checkout-wrap) {
                 display: none !important;
             }
 
-            @media (max-width: 1199.98px) {
-                gap: 24px !important;
-
-                .checkout-main {
-                    max-width: calc(100% - 354px) !important;
-                }
-
-                .checkout-aside {
-                    flex: 0 0 330px !important;
-                    width: 330px !important;
-                    max-width: 330px !important;
-                }
-            }
-
-            @media (max-width: 991.98px) {
-                gap: 20px !important;
-
-                .checkout-main,
-                .checkout-aside {
-                    flex: 1 1 100% !important;
-                    width: 100% !important;
-                    max-width: 100% !important;
-                    margin-left: 0 !important;
-                    margin-right: 0 !important;
-                    position: static !important;
-                }
-            }
         }
     }
 }
@@ -372,7 +345,7 @@ body:has(.zanders-checkout-wrap) {
             font-family: 'Poppins', sans-serif;
             font-size: 24px;
             font-weight: 700;
-            color: #111827;
+            color: $zanders-cool-gray-900;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin: 0 0 4px 0;
@@ -382,21 +355,21 @@ body:has(.zanders-checkout-wrap) {
         .zanders-checkout-main-subtitle,
         .zanders-checkout-page-subtitle {
             font-size: 13.5px;
-            color: #6b7280;
+            color: $zanders-cool-gray-500;
             margin: 0;
         }
 
         .zanders-checkout-title-rule {
             height: 2px;
             width: 60px;
-            background-color: #991020 !important;
+            background-color: $sw-color-brand-primary !important;
             margin-top: 10px;
         }
 
         .zanders-checkout-items-count-badge {
-            background-color: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            color: #334155;
+            background-color: $zanders-slate-100;
+            border: 1px solid $zanders-slate-300;
+            color: $zanders-slate-700;
             font-family: 'Poppins', sans-serif;
             font-size: 11.5px;
             font-weight: 700;
@@ -409,9 +382,9 @@ body:has(.zanders-checkout-wrap) {
     // Login Toggle Alert Banner
     .zanders-checkout-login-banner,
     .register-login-collapse-toogle {
-        background-color: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-left: 4px solid #991020 !important;
+        background-color: $white;
+        border: 1px solid $zanders-cool-gray-200;
+        border-left: 4px solid $sw-color-brand-primary !important;
         border-radius: 6px;
         padding: 14px 20px;
         margin-bottom: 24px;
@@ -420,13 +393,13 @@ body:has(.zanders-checkout-wrap) {
         .zanders-login-banner-text {
             font-size: 13.5px;
             font-weight: 600;
-            color: #1f2937;
+            color: $zanders-cool-gray-800;
         }
 
         .zanders-login-toggle-btn {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            color: #1e293b;
+            background-color: $zanders-slate-50;
+            border: 1px solid $zanders-slate-300;
+            color: $zanders-slate-800;
             font-family: 'Poppins', sans-serif;
             font-size: 11.5px;
             font-weight: 700;
@@ -439,9 +412,9 @@ body:has(.zanders-checkout-wrap) {
             transition: all 0.2s ease;
 
             &:hover {
-                background-color: #991020;
-                border-color: #991020;
-                color: #ffffff;
+                background-color: $sw-color-brand-primary;
+                border-color: $sw-color-brand-primary;
+                color: $white;
             }
         }
     }
@@ -452,8 +425,8 @@ body:has(.zanders-checkout-wrap) {
 
         .login-card,
         .card {
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
+            background-color: $white;
+            border: 1px solid $zanders-cool-gray-200;
             border-radius: 8px;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
             padding: 24px 28px;
@@ -464,8 +437,8 @@ body:has(.zanders-checkout-wrap) {
     .register-card,
     .checkout-card,
     .card {
-        background-color: #ffffff !important;
-        border: 1px solid #e5e7eb !important;
+        background-color: $white !important;
+        border: 1px solid $zanders-cool-gray-200 !important;
         border-radius: 8px !important;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
         margin-bottom: 24px;
@@ -473,9 +446,6 @@ body:has(.zanders-checkout-wrap) {
         .card-body {
             padding: 28px 32px;
 
-            @media (max-width: 575.98px) {
-                padding: 18px;
-            }
         }
     }
 
@@ -488,8 +458,8 @@ body:has(.zanders-checkout-wrap) {
         font-weight: 700 !important;
         text-transform: uppercase !important;
         letter-spacing: 0.5px !important;
-        color: #111827 !important;
-        border-bottom: 1px solid #f1f5f9;
+        color: $zanders-cool-gray-900 !important;
+        border-bottom: 1px solid $zanders-slate-100;
         padding-bottom: 8px;
         margin-top: 16px;
         margin-bottom: 16px;
@@ -505,7 +475,7 @@ body:has(.zanders-checkout-wrap) {
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.35px;
-        color: #374151;
+        color: $zanders-cool-gray-700;
         margin-bottom: 6px;
         display: inline-block;
     }
@@ -513,31 +483,31 @@ body:has(.zanders-checkout-wrap) {
     .form-control,
     .form-select {
         height: 44px;
-        border: 1px solid #d1d5db;
+        border: 1px solid $zanders-cool-gray-300;
         border-radius: 4px;
         font-size: 14px;
         padding: 0 14px;
-        background-color: #ffffff;
-        color: #111827;
+        background-color: $white;
+        color: $zanders-cool-gray-900;
         box-shadow: none;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
         &:focus {
-            border-color: #991020 !important;
+            border-color: $sw-color-brand-primary !important;
             box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.1) !important;
             outline: none;
         }
 
         &.is-invalid,
         &:invalid {
-            border-color: #dc2626 !important;
+            border-color: $zanders-color-red-600 !important;
         }
     }
 
     .invalid-feedback {
         font-size: 12px;
         font-weight: 500;
-        color: #dc2626;
+        color: $zanders-color-red-600;
         margin-top: 4px;
     }
 
@@ -547,21 +517,21 @@ body:has(.zanders-checkout-wrap) {
         .form-check-input {
             width: 17px;
             height: 17px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid $zanders-slate-300;
             border-radius: 3px;
             margin-top: 0.15rem;
-            accent-color: #991020;
+            accent-color: $sw-color-brand-primary;
 
             &:checked {
-                background-color: #991020 !important;
-                border-color: #991020 !important;
+                background-color: $sw-color-brand-primary !important;
+                border-color: $sw-color-brand-primary !important;
             }
         }
 
         .form-check-label,
         .custom-control-label {
             font-size: 13px;
-            color: #374151;
+            color: $zanders-cool-gray-700;
             font-weight: 500;
             text-transform: none;
             letter-spacing: normal;
@@ -572,10 +542,10 @@ body:has(.zanders-checkout-wrap) {
     .register-submit .btn-primary,
     .btn-primary.register-submit-btn,
     .address-form-submit .btn-primary {
-        background-color: #991020 !important;
+        background-color: $sw-color-brand-primary !important;
         border: none !important;
         border-radius: 4px !important;
-        color: #ffffff !important;
+        color: $white !important;
         font-family: 'Poppins', sans-serif !important;
         font-size: 13px !important;
         font-weight: 700 !important;
@@ -585,7 +555,7 @@ body:has(.zanders-checkout-wrap) {
         transition: all 0.2s ease !important;
 
         &:hover {
-            background-color: #7c0c19 !important;
+            background-color: $zanders-color-primary-dark !important;
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(153, 16, 32, 0.25);
         }
@@ -595,8 +565,8 @@ body:has(.zanders-checkout-wrap) {
 // 6. Right Column: Classic Order Summary Card
 .checkout-aside {
     .checkout-aside-container {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
+        background-color: $white;
+        border: 1px solid $zanders-slate-200;
         border-radius: 10px;
         box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
         overflow: hidden;
@@ -612,9 +582,9 @@ body:has(.zanders-checkout-wrap) {
 
         // Dark branded header with crimson accent
         .checkout-aside-summary-header {
-            background: linear-gradient(135deg, #171c22 0%, #242b35 100%) !important;
-            border-bottom: 3px solid #991020;
-            color: #ffffff !important;
+            background: linear-gradient(135deg, $zanders-slate-950 0%, $zanders-slate-775 100%) !important;
+            border-bottom: 3px solid $sw-color-brand-primary;
+            color: $white !important;
             padding: 15px 20px;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
@@ -634,14 +604,14 @@ body:has(.zanders-checkout-wrap) {
                 dt.checkout-aside-summary-label {
                     font-size: 13.5px;
                     font-weight: 500;
-                    color: #475569;
+                    color: $zanders-slate-600;
                     padding: 6px 0;
                 }
 
                 dd.checkout-aside-summary-value {
                     font-size: 13.5px;
                     font-weight: 600;
-                    color: #111827;
+                    color: $zanders-cool-gray-900;
                     font-variant-numeric: tabular-nums;
                     padding: 6px 0;
                 }
@@ -649,7 +619,7 @@ body:has(.zanders-checkout-wrap) {
                 // Grand Total Row
                 dt.checkout-aside-summary-total,
                 dd.checkout-aside-summary-total {
-                    border-top: 2px solid #e2e8f0;
+                    border-top: 2px solid $zanders-slate-200;
                     margin-top: 12px;
                     padding-top: 14px;
                     padding-bottom: 4px;
@@ -657,11 +627,11 @@ body:has(.zanders-checkout-wrap) {
                     font-size: 15.5px;
                     font-weight: 700;
                     text-transform: uppercase;
-                    color: #111827;
+                    color: $zanders-cool-gray-900;
                 }
 
                 dd.checkout-aside-summary-total {
-                    color: #991020 !important;
+                    color: $sw-color-brand-primary !important;
                     font-size: 20px;
                     font-weight: 800;
                     font-variant-numeric: tabular-nums;
@@ -671,7 +641,7 @@ body:has(.zanders-checkout-wrap) {
 
         // Cart Items Preview inside Sidebar (in /checkout/address)
         .checkout-aside-products {
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid $zanders-cool-gray-200;
             padding: 16px 20px 20px 20px;
 
             .checkout-aside-product-header {
@@ -680,7 +650,7 @@ body:has(.zanders-checkout-wrap) {
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
-                color: #374151;
+                color: $zanders-cool-gray-700;
                 margin-bottom: 12px !important;
             }
 
@@ -689,7 +659,7 @@ body:has(.zanders-checkout-wrap) {
                 padding: 0;
 
                 .line-item {
-                    border-bottom: 1px solid #f1f5f9;
+                    border-bottom: 1px solid $zanders-slate-100;
                     padding-bottom: 12px;
                     margin-bottom: 12px;
 
@@ -708,10 +678,10 @@ body:has(.zanders-checkout-wrap) {
                             width: 100%;
                             height: 100%;
                             object-fit: contain;
-                            border: 1px solid #e5e7eb;
+                            border: 1px solid $zanders-cool-gray-200;
                             border-radius: 4px;
                             padding: 2px;
-                            background-color: #ffffff;
+                            background-color: $white;
                         }
                     }
 
@@ -721,7 +691,7 @@ body:has(.zanders-checkout-wrap) {
                         .line-item-label {
                             font-size: 13px;
                             font-weight: 600;
-                            color: #111827;
+                            color: $zanders-cool-gray-900;
                             line-height: 1.35;
                             margin-bottom: 3px;
                         }
@@ -729,27 +699,27 @@ body:has(.zanders-checkout-wrap) {
                         .line-item-ordernumber,
                         .line-item-delivery-date {
                             font-size: 11px;
-                            color: #6b7280;
+                            color: $zanders-cool-gray-500;
                         }
 
                         .line-item-quantity {
                             font-size: 11.5px;
-                            color: #4b5563;
+                            color: $zanders-cool-gray-600;
                         }
 
                         .line-item-total-price {
                             font-size: 13.5px;
                             font-weight: 700;
-                            color: #111827;
+                            color: $zanders-cool-gray-900;
                         }
                     }
 
                     .line-item-remove-button {
-                        color: #94a3b8;
+                        color: $zanders-slate-400;
                         transition: color 0.15s ease;
 
                         &:hover {
-                            color: #dc2626;
+                            color: $zanders-color-red-600;
                         }
                     }
                 }
@@ -758,8 +728,8 @@ body:has(.zanders-checkout-wrap) {
 
         // Trust seals at bottom of summary card
         .zanders-summary-trust-footer {
-            background-color: #f8fafc;
-            border-top: 1px solid #e5e7eb;
+            background-color: $zanders-slate-50;
+            border-top: 1px solid $zanders-cool-gray-200;
             padding: 12px 20px;
             display: flex;
             flex-direction: column;
@@ -770,10 +740,10 @@ body:has(.zanders-checkout-wrap) {
                 align-items: center;
                 gap: 7px;
                 font-size: 11.5px;
-                color: #64748b;
+                color: $zanders-slate-500;
 
                 svg {
-                    stroke: #16a34a;
+                    stroke: $zanders-green-600;
                     flex-shrink: 0;
                 }
             }
@@ -783,8 +753,8 @@ body:has(.zanders-checkout-wrap) {
 
 // 7. Review & Confirm Page Specific Cards (/checkout/confirm)
 .zanders-confirm-hero-banner {
-    background: linear-gradient(135deg, #171c22 0%, #242b35 100%);
-    border-left: 5px solid #991020;
+    background: linear-gradient(135deg, $zanders-slate-950 0%, $zanders-slate-775 100%);
+    border-left: 5px solid $sw-color-brand-primary;
     border-radius: 10px;
     padding: 22px 26px;
     margin-bottom: 24px;
@@ -792,14 +762,8 @@ body:has(.zanders-checkout-wrap) {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    color: #ffffff;
+    color: $white;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-
-    @media (max-width: 991.98px) {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 20px;
-    }
 
     .zanders-confirm-hero-eyebrow {
         font-family: 'Poppins', sans-serif;
@@ -807,7 +771,7 @@ body:has(.zanders-checkout-wrap) {
         font-weight: 700;
         letter-spacing: 1.2px;
         text-transform: uppercase;
-        color: #f87171;
+        color: $zanders-color-red-400;
         margin-bottom: 4px;
     }
 
@@ -816,18 +780,15 @@ body:has(.zanders-checkout-wrap) {
         font-size: 24px;
         font-weight: 800;
         letter-spacing: 0.3px;
-        color: #ffffff;
+        color: $white;
         margin: 0 0 4px;
         line-height: 1.2;
 
-        @media (max-width: 575.98px) {
-            font-size: 20px;
-        }
     }
 
     .zanders-confirm-hero-subtitle {
         font-size: 13px;
-        color: #cbd5e1;
+        color: $zanders-slate-300;
         margin: 0;
         line-height: 1.45;
     }
@@ -837,11 +798,6 @@ body:has(.zanders-checkout-wrap) {
         align-items: stretch;
         gap: 10px;
         flex-shrink: 0;
-
-        @media (max-width: 991.98px) {
-            width: 100%;
-            flex-wrap: wrap;
-        }
 
         .zanders-confirm-stat-pill {
             background-color: rgba(255, 255, 255, 0.07);
@@ -853,12 +809,6 @@ body:has(.zanders-checkout-wrap) {
             justify-content: center;
             min-width: 90px;
 
-            @media (max-width: 575.98px) {
-                flex: 1 1 calc(33.333% - 8px);
-                min-width: 0;
-                padding: 8px 10px;
-            }
-
             &.is-highlight {
                 background-color: rgba(153, 16, 32, 0.25);
                 border-color: rgba(248, 113, 113, 0.45);
@@ -869,7 +819,7 @@ body:has(.zanders-checkout-wrap) {
                 font-size: 9.5px;
                 font-weight: 700;
                 letter-spacing: 0.7px;
-                color: #94a3b8;
+                color: $zanders-slate-400;
                 text-transform: uppercase;
                 margin-bottom: 2px;
             }
@@ -878,7 +828,7 @@ body:has(.zanders-checkout-wrap) {
                 font-family: 'Poppins', sans-serif;
                 font-size: 14px;
                 font-weight: 700;
-                color: #ffffff;
+                color: $white;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -888,9 +838,9 @@ body:has(.zanders-checkout-wrap) {
 }
 
 .zanders-confirm-block {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-left: 3px solid #e2e8f0;
+    background-color: $white;
+    border: 1px solid $zanders-slate-200;
+    border-left: 3px solid $zanders-slate-200;
     border-radius: 10px;
     margin-bottom: 24px;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
@@ -899,13 +849,13 @@ body:has(.zanders-checkout-wrap) {
 
     &:hover,
     &:focus-within {
-        border-left-color: #991020;
+        border-left-color: $sw-color-brand-primary;
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
 
     .zanders-confirm-block-header {
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-        border-bottom: 1px solid #e2e8f0;
+        background: linear-gradient(180deg, $white 0%, $zanders-slate-50 100%);
+        border-bottom: 1px solid $zanders-slate-200;
         padding: 15px 22px;
         display: flex;
         align-items: center;
@@ -915,8 +865,8 @@ body:has(.zanders-checkout-wrap) {
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background-color: #991020 !important;
-            color: #ffffff !important;
+            background-color: $sw-color-brand-primary !important;
+            color: $white !important;
             font-family: 'Poppins', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -933,7 +883,7 @@ body:has(.zanders-checkout-wrap) {
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #111827;
+            color: $zanders-cool-gray-900;
             margin: 0;
         }
 
@@ -944,7 +894,7 @@ body:has(.zanders-checkout-wrap) {
             font-size: 11.5px;
             font-weight: 700;
             text-transform: uppercase;
-            color: #991020 !important;
+            color: $sw-color-brand-primary !important;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -953,7 +903,7 @@ body:has(.zanders-checkout-wrap) {
             transition: color 0.15s ease;
 
             &:hover {
-                color: #7c0c19 !important;
+                color: $zanders-color-primary-dark !important;
             }
         }
     }
@@ -980,21 +930,16 @@ body:has(.zanders-checkout-wrap) {
             padding-left: 0 !important;
             padding-right: 0 !important;
 
-            @media (max-width: 575.98px) {
-                flex: 1 1 100% !important;
-                max-width: 100% !important;
-            }
-
             .card.checkout-card {
-                background-color: #ffffff;
-                border: 1px solid #e2e8f0;
+                background-color: $white;
+                border: 1px solid $zanders-slate-200;
                 border-radius: 8px;
                 height: 100%;
                 box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
                 transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
                 &:hover {
-                    border-color: #cbd5e1;
+                    border-color: $zanders-slate-300;
                     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
                 }
 
@@ -1010,9 +955,9 @@ body:has(.zanders-checkout-wrap) {
                         font-weight: 700;
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
-                        color: #1e293b;
+                        color: $zanders-slate-800;
                         margin-bottom: 12px;
-                        border-bottom: 1px solid #e2e8f0;
+                        border-bottom: 1px solid $zanders-slate-200;
                         padding-bottom: 8px;
                     }
 
@@ -1020,15 +965,15 @@ body:has(.zanders-checkout-wrap) {
                     .confirm-address-billing {
                         font-size: 13.5px;
                         line-height: 1.55;
-                        color: #334155;
+                        color: $zanders-slate-700;
                         margin-bottom: 14px;
                     }
 
                     .btn-light,
                     .btn-outline-primary {
-                        background-color: #ffffff;
-                        border: 1px solid #cbd5e1;
-                        color: #334155;
+                        background-color: $white;
+                        border: 1px solid $zanders-slate-300;
+                        color: $zanders-slate-700;
                         font-family: 'Poppins', sans-serif;
                         font-size: 11.5px;
                         font-weight: 600;
@@ -1039,9 +984,9 @@ body:has(.zanders-checkout-wrap) {
                         transition: all 0.2s ease;
 
                         &:hover {
-                            background-color: #991020;
-                            border-color: #991020;
-                            color: #ffffff;
+                            background-color: $sw-color-brand-primary;
+                            border-color: $sw-color-brand-primary;
+                            color: $white;
                         }
                     }
                 }
@@ -1063,21 +1008,16 @@ body:has(.zanders-checkout-wrap) {
             padding-left: 0 !important;
             padding-right: 0 !important;
 
-            @media (max-width: 575.98px) {
-                flex: 1 1 100% !important;
-                max-width: 100% !important;
-            }
-
             .card.checkout-card {
-                background-color: #ffffff;
-                border: 1px solid #e2e8f0;
+                background-color: $white;
+                border: 1px solid $zanders-slate-200;
                 border-radius: 8px;
                 height: 100%;
                 box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
                 transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
                 &:hover {
-                    border-color: #cbd5e1;
+                    border-color: $zanders-slate-300;
                     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
                 }
 
@@ -1090,9 +1030,9 @@ body:has(.zanders-checkout-wrap) {
                         font-weight: 700;
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
-                        color: #1e293b;
+                        color: $zanders-slate-800;
                         margin-bottom: 12px;
-                        border-bottom: 1px solid #e2e8f0;
+                        border-bottom: 1px solid $zanders-slate-200;
                         padding-bottom: 8px;
                     }
 
@@ -1101,15 +1041,15 @@ body:has(.zanders-checkout-wrap) {
                     .confirm-shipping-current {
                         font-size: 13.5px;
                         line-height: 1.5;
-                        color: #334155;
+                        color: $zanders-slate-700;
                         margin-bottom: 14px;
                     }
 
                     .btn-light,
                     .btn-outline-primary {
-                        background-color: #ffffff;
-                        border: 1px solid #cbd5e1;
-                        color: #334155;
+                        background-color: $white;
+                        border: 1px solid $zanders-slate-300;
+                        color: $zanders-slate-700;
                         font-family: 'Poppins', sans-serif;
                         font-size: 11.5px;
                         font-weight: 600;
@@ -1120,9 +1060,9 @@ body:has(.zanders-checkout-wrap) {
                         transition: all 0.2s ease;
 
                         &:hover {
-                            background-color: #991020;
-                            border-color: #991020;
-                            color: #ffffff;
+                            background-color: $sw-color-brand-primary;
+                            border-color: $sw-color-brand-primary;
+                            color: $white;
                         }
                     }
                 }
@@ -1141,14 +1081,14 @@ body:has(.zanders-checkout-wrap) {
         margin-bottom: 0;
 
         thead th {
-            background-color: #f8fafc;
+            background-color: $zanders-slate-50;
             font-family: 'Poppins', sans-serif;
             font-size: 11.5px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #475569;
-            border-bottom: 1px solid #e5e7eb;
+            color: $zanders-slate-600;
+            border-bottom: 1px solid $zanders-cool-gray-200;
             padding: 12px 16px;
             white-space: nowrap;
         }
@@ -1157,14 +1097,14 @@ body:has(.zanders-checkout-wrap) {
             transition: background-color 0.15s ease;
 
             &:hover {
-                background-color: #fafbfc;
+                background-color: $zanders-slate-25;
             }
         }
 
         tbody td {
             padding: 14px 16px;
             vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid $zanders-slate-100;
         }
 
         .zanders-col-thumb {
@@ -1177,10 +1117,10 @@ body:has(.zanders-checkout-wrap) {
                 height: 60px !important;
                 max-width: 60px !important;
                 max-height: 60px !important;
-                border: 1px solid #e5e7eb;
+                border: 1px solid $zanders-cool-gray-200;
                 border-radius: 4px;
                 padding: 2px;
-                background-color: #ffffff;
+                background-color: $white;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -1200,7 +1140,7 @@ body:has(.zanders-checkout-wrap) {
         .zanders-col-info {
             .zanders-confirm-item-sku {
                 font-size: 11px;
-                color: #64748b;
+                color: $zanders-slate-500;
                 margin-bottom: 3px;
             }
 
@@ -1208,12 +1148,12 @@ body:has(.zanders-checkout-wrap) {
                 font-family: 'Poppins', sans-serif;
                 font-size: 13.5px;
                 font-weight: 600;
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 text-decoration: none;
                 line-height: 1.4;
 
                 &:hover {
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
         }
@@ -1223,7 +1163,7 @@ body:has(.zanders-checkout-wrap) {
 
             .zanders-confirm-price {
                 font-size: 13.5px;
-                color: #374151;
+                color: $zanders-cool-gray-700;
                 font-weight: 600;
             }
         }
@@ -1233,9 +1173,9 @@ body:has(.zanders-checkout-wrap) {
             text-align: center;
 
             .zanders-confirm-qty-badge {
-                background-color: #f1f5f9;
-                border: 1px solid #cbd5e1;
-                color: #1e293b;
+                background-color: $zanders-slate-100;
+                border: 1px solid $zanders-slate-300;
+                color: $zanders-slate-800;
                 font-size: 12px;
                 font-weight: 700;
                 padding: 4px 10px;
@@ -1250,7 +1190,7 @@ body:has(.zanders-checkout-wrap) {
             .zanders-confirm-total {
                 font-size: 14.5px;
                 font-weight: 700;
-                color: #111827;
+                color: $zanders-cool-gray-900;
             }
         }
     }
@@ -1261,22 +1201,22 @@ body:has(.zanders-checkout-wrap) {
         font-size: 12px;
         font-weight: 600;
         text-transform: uppercase;
-        color: #374151;
+        color: $zanders-cool-gray-700;
         margin-bottom: 8px;
     }
 
     .zanders-notes-textarea {
         width: 100%;
-        border: 1px solid #d1d5db;
+        border: 1px solid $zanders-cool-gray-300;
         border-radius: 4px;
         font-size: 13.5px;
         padding: 12px 14px;
-        color: #111827;
-        background-color: #ffffff;
+        color: $zanders-cool-gray-900;
+        background-color: $white;
         resize: vertical;
 
         &:focus {
-            border-color: #991020 !important;
+            border-color: $sw-color-brand-primary !important;
             box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.1) !important;
             outline: none;
         }
@@ -1285,16 +1225,16 @@ body:has(.zanders-checkout-wrap) {
 
 // Confirm Page Sticky Summary Card (.zanders-checkout-summary-card)
 .zanders-checkout-summary-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: $white;
+    border: 1px solid $zanders-slate-200;
     border-radius: 10px;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     overflow: hidden;
 
     .zanders-checkout-summary-header {
-        background-color: #1e242b;
-        border-bottom: 3px solid #991020;
-        color: #ffffff;
+        background-color: $zanders-slate-825;
+        border-bottom: 3px solid $sw-color-brand-primary;
+        color: $white;
         padding: 15px 20px;
         font-family: 'Poppins', sans-serif;
         font-size: 13px;
@@ -1308,12 +1248,12 @@ body:has(.zanders-checkout-wrap) {
     }
 
     .zanders-shipping-threshold-banner {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border: 1px solid $zanders-slate-200;
         border-radius: 6px;
         padding: 10px 12px;
         font-size: 12px;
-        color: #334155;
+        color: $zanders-slate-700;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -1328,29 +1268,29 @@ body:has(.zanders-checkout-wrap) {
         .zanders-threshold-bar {
             width: 100%;
             height: 5px;
-            background-color: #e2e8f0;
+            background-color: $zanders-slate-200;
             border-radius: 999px;
             overflow: hidden;
 
             .zanders-threshold-bar-fill {
                 display: block;
                 height: 100%;
-                background-color: #991020;
+                background-color: $sw-color-brand-primary;
                 border-radius: 999px;
                 transition: width 0.3s ease;
             }
         }
 
         &.is-qualified {
-            background-color: #f0fdf4;
-            border-color: #bbf7d0;
-            color: #166534;
+            background-color: $zanders-green-50;
+            border-color: $zanders-green-200;
+            color: $zanders-green-800;
 
             .zanders-threshold-bar {
-                background-color: #dcfce7;
+                background-color: $zanders-green-100;
 
                 .zanders-threshold-bar-fill {
-                    background-color: #16a34a;
+                    background-color: $zanders-green-600;
                 }
             }
         }
@@ -1363,26 +1303,26 @@ body:has(.zanders-checkout-wrap) {
             align-items: center;
             padding: 6px 0;
             font-size: 13.5px;
-            color: #4b5563;
+            color: $zanders-cool-gray-600;
 
             .zanders-summary-row-val {
                 font-weight: 600;
-                color: #111827;
+                color: $zanders-cool-gray-900;
             }
         }
 
         .zanders-summary-total-row {
-            border-top: 2px solid #e5e7eb;
+            border-top: 2px solid $zanders-cool-gray-200;
             margin-top: 10px;
             padding-top: 12px;
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
             font-weight: 700;
             text-transform: uppercase;
-            color: #111827;
+            color: $zanders-cool-gray-900;
 
             .zanders-summary-total-val {
-                color: #991020 !important;
+                color: $sw-color-brand-primary !important;
                 font-size: 20px;
                 font-weight: 800;
             }
@@ -1392,21 +1332,21 @@ body:has(.zanders-checkout-wrap) {
     .zanders-summary-tos {
         margin: 16px 0 18px;
         padding: 12px 14px;
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border: 1px solid $zanders-slate-200;
         border-radius: 6px;
 
         .form-check-label {
             font-size: 11.5px;
-            color: #64748b;
+            color: $zanders-slate-500;
             line-height: 1.45;
 
             a {
-                color: #991020 !important;
+                color: $sw-color-brand-primary !important;
                 text-decoration: underline;
 
                 &:hover {
-                    color: #7c0c19 !important;
+                    color: $zanders-color-primary-dark !important;
                 }
             }
         }
@@ -1414,10 +1354,10 @@ body:has(.zanders-checkout-wrap) {
 
     .zanders-confirm-order-submit-btn {
         width: 100%;
-        background-color: #991020 !important;
+        background-color: $sw-color-brand-primary !important;
         border: none !important;
         border-radius: 4px !important;
-        color: #ffffff !important;
+        color: $white !important;
         font-family: 'Poppins', sans-serif !important;
         font-size: 13.5px !important;
         font-weight: 700 !important;
@@ -1431,15 +1371,15 @@ body:has(.zanders-checkout-wrap) {
         transition: all 0.2s ease !important;
 
         &:hover {
-            background-color: #7c0c19 !important;
+            background-color: $zanders-color-primary-dark !important;
             transform: translateY(-1px);
             box-shadow: 0 4px 14px rgba(153, 16, 32, 0.3);
         }
     }
 
     .zanders-summary-trust-footer {
-        background-color: #f8fafc;
-        border-top: 1px solid #e5e7eb;
+        background-color: $zanders-slate-50;
+        border-top: 1px solid $zanders-cool-gray-200;
         padding: 14px 20px;
         margin: 18px -20px -20px -20px;
         display: flex;
@@ -1451,10 +1391,10 @@ body:has(.zanders-checkout-wrap) {
             align-items: center;
             gap: 7px;
             font-size: 11.5px;
-            color: #64748b;
+            color: $zanders-slate-500;
 
             svg {
-                stroke: #16a34a;
+                stroke: $zanders-green-600;
                 flex-shrink: 0;
             }
         }
@@ -1473,41 +1413,31 @@ body:has(.zanders-checkout-wrap) {
     margin-bottom: 28px;
 
     .zanders-finish-hero-card {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-top: 4px solid #16a34a;
+        background-color: $white;
+        border: 1px solid $zanders-slate-200;
+        border-top: 4px solid $zanders-green-600;
         border-radius: 10px;
         box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
         padding: 32px 36px;
-
-        @media (max-width: 575.98px) {
-            padding: 24px 20px;
-        }
 
         .zanders-finish-hero-top {
             display: flex;
             align-items: center;
             gap: 22px;
 
-            @media (max-width: 767.98px) {
-                flex-direction: column;
-                text-align: center;
-                gap: 16px;
-            }
-
             .zanders-finish-check-circle {
                 width: 64px;
                 height: 64px;
                 flex-shrink: 0;
                 border-radius: 50%;
-                background-color: #f0fdf4;
-                border: 2px solid #bbf7d0;
+                background-color: $zanders-green-50;
+                border: 2px solid $zanders-green-200;
                 display: flex;
                 align-items: center;
                 justify-content: center;
 
                 svg {
-                    stroke: #16a34a;
+                    stroke: $zanders-green-600;
                 }
             }
 
@@ -1521,9 +1451,9 @@ body:has(.zanders-checkout-wrap) {
                     font-weight: 700;
                     text-transform: uppercase;
                     letter-spacing: 0.6px;
-                    color: #16a34a;
-                    background-color: #f0fdf4;
-                    border: 1px solid #bbf7d0;
+                    color: $zanders-green-600;
+                    background-color: $zanders-green-50;
+                    border: 1px solid $zanders-green-200;
                     padding: 3px 10px;
                     border-radius: 4px;
                     margin-bottom: 6px;
@@ -1535,31 +1465,28 @@ body:has(.zanders-checkout-wrap) {
                     font-weight: 800;
                     text-transform: uppercase;
                     letter-spacing: 0.5px;
-                    color: #111827;
+                    color: $zanders-cool-gray-900;
                     margin: 0 0 6px 0;
                     line-height: 1.25;
 
-                    @media (max-width: 575.98px) {
-                        font-size: 20px;
-                    }
                 }
 
                 .zanders-finish-hero-desc {
                     font-size: 14px;
-                    color: #4b5563;
+                    color: $zanders-cool-gray-600;
                     margin: 0;
                     line-height: 1.5;
 
                     strong {
-                        color: #111827;
+                        color: $zanders-cool-gray-900;
                     }
                 }
             }
         }
 
         .zanders-finish-hero-meta {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: $zanders-slate-50;
+            border: 1px solid $zanders-slate-200;
             border-radius: 6px;
             padding: 14px 24px;
             margin: 22px 0;
@@ -1568,12 +1495,6 @@ body:has(.zanders-checkout-wrap) {
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 16px;
-
-            @media (max-width: 767.98px) {
-                justify-content: flex-start;
-                gap: 12px;
-                padding: 14px 16px;
-            }
 
             .zanders-meta-item {
                 display: flex;
@@ -1586,22 +1507,22 @@ body:has(.zanders-checkout-wrap) {
                     font-weight: 600;
                     text-transform: uppercase;
                     letter-spacing: 0.5px;
-                    color: #64748b;
+                    color: $zanders-slate-500;
                 }
 
                 .zanders-meta-val {
                     font-family: 'Poppins', sans-serif;
                     font-size: 14.5px;
                     font-weight: 700;
-                    color: #1e293b;
+                    color: $zanders-slate-800;
 
                     &.zanders-order-num {
-                        color: #991020 !important;
+                        color: $sw-color-brand-primary !important;
                         font-size: 16px;
                     }
 
                     &.zanders-total-val {
-                        color: #111827 !important;
+                        color: $zanders-cool-gray-900 !important;
                         font-size: 16px;
                     }
                 }
@@ -1613,9 +1534,9 @@ body:has(.zanders-checkout-wrap) {
                     font-family: 'Poppins', sans-serif;
                     font-size: 12px;
                     font-weight: 600;
-                    color: #047857;
-                    background-color: #ecfdf5;
-                    border: 1px solid #a7f3d0;
+                    color: $zanders-emerald-700;
+                    background-color: $zanders-emerald-50;
+                    border: 1px solid $zanders-emerald-200;
                     padding: 3px 10px;
                     border-radius: 12px;
                     margin-top: 1px;
@@ -1624,7 +1545,7 @@ body:has(.zanders-checkout-wrap) {
                         width: 7px;
                         height: 7px;
                         border-radius: 50%;
-                        background-color: #10b981;
+                        background-color: $zanders-emerald-500;
                     }
                 }
             }
@@ -1632,11 +1553,8 @@ body:has(.zanders-checkout-wrap) {
             .zanders-meta-divider {
                 width: 1px;
                 height: 28px;
-                background-color: #cbd5e1;
+                background-color: $zanders-slate-300;
 
-                @media (max-width: 767.98px) {
-                    display: none;
-                }
             }
         }
 
@@ -1646,15 +1564,10 @@ body:has(.zanders-checkout-wrap) {
             gap: 12px;
             flex-wrap: wrap;
 
-            @media (max-width: 575.98px) {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
             .zanders-btn-continue {
-                background-color: #991020 !important;
-                border: 1px solid #991020 !important;
-                color: #ffffff !important;
+                background-color: $sw-color-brand-primary !important;
+                border: 1px solid $sw-color-brand-primary !important;
+                color: $white !important;
                 font-family: 'Poppins', sans-serif;
                 font-size: 12px;
                 font-weight: 700;
@@ -1670,17 +1583,17 @@ body:has(.zanders-checkout-wrap) {
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background-color: #7c0c19 !important;
-                    border-color: #7c0c19 !important;
-                    color: #ffffff !important;
+                    background-color: $zanders-color-primary-dark !important;
+                    border-color: $zanders-color-primary-dark !important;
+                    color: $white !important;
                     box-shadow: 0 4px 12px rgba(153, 16, 32, 0.25);
                 }
             }
 
             .zanders-btn-print {
-                background-color: #ffffff !important;
-                border: 1px solid #cbd5e1 !important;
-                color: #334155 !important;
+                background-color: $white !important;
+                border: 1px solid $zanders-slate-300 !important;
+                color: $zanders-slate-700 !important;
                 font-family: 'Poppins', sans-serif;
                 font-size: 12px;
                 font-weight: 600;
@@ -1695,16 +1608,16 @@ body:has(.zanders-checkout-wrap) {
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background-color: #1e293b !important;
-                    border-color: #1e293b !important;
-                    color: #ffffff !important;
+                    background-color: $zanders-slate-800 !important;
+                    border-color: $zanders-slate-800 !important;
+                    color: $white !important;
                 }
             }
 
             .zanders-btn-account {
-                background-color: #f8fafc !important;
-                border: 1px solid #cbd5e1 !important;
-                color: #475569 !important;
+                background-color: $zanders-slate-50 !important;
+                border: 1px solid $zanders-slate-300 !important;
+                color: $zanders-slate-600 !important;
                 font-family: 'Poppins', sans-serif;
                 font-size: 12px;
                 font-weight: 600;
@@ -1720,8 +1633,8 @@ body:has(.zanders-checkout-wrap) {
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background-color: #e2e8f0 !important;
-                    color: #1e293b !important;
+                    background-color: $zanders-slate-200 !important;
+                    color: $zanders-slate-800 !important;
                 }
             }
         }
@@ -1731,8 +1644,8 @@ body:has(.zanders-checkout-wrap) {
 // 4-Card Overview (2x2 Grid)
 .zanders-finish-overview-block {
     .zanders-finish-card {
-        background-color: #ffffff;
-        border: 1px solid #e5e7eb;
+        background-color: $white;
+        border: 1px solid $zanders-cool-gray-200;
         border-radius: 6px;
         padding: 18px 20px;
         height: 100%;
@@ -1742,7 +1655,7 @@ body:has(.zanders-checkout-wrap) {
         transition: border-color 0.2s ease;
 
         &:hover {
-            border-color: #cbd5e1;
+            border-color: $zanders-slate-300;
         }
 
         .zanders-finish-card-head {
@@ -1751,10 +1664,10 @@ body:has(.zanders-checkout-wrap) {
             gap: 9px;
             margin-bottom: 12px;
             padding-bottom: 9px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid $zanders-slate-100;
 
             svg {
-                stroke: #991020;
+                stroke: $sw-color-brand-primary;
                 flex-shrink: 0;
             }
 
@@ -1764,7 +1677,7 @@ body:has(.zanders-checkout-wrap) {
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
-                color: #1e293b;
+                color: $zanders-slate-800;
                 margin: 0;
             }
         }
@@ -1772,13 +1685,13 @@ body:has(.zanders-checkout-wrap) {
         .zanders-finish-card-content {
             font-size: 13.5px;
             line-height: 1.55;
-            color: #475569;
+            color: $zanders-slate-600;
             display: flex;
             flex-direction: column;
             flex: 1 1 auto;
 
             .zanders-card-person {
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 font-size: 14px;
                 font-weight: 700;
                 display: block;
@@ -1787,24 +1700,24 @@ body:has(.zanders-checkout-wrap) {
 
             .zanders-card-company {
                 font-weight: 600;
-                color: #334155;
+                color: $zanders-slate-700;
                 margin-bottom: 2px;
             }
 
             .zanders-card-street,
             .zanders-card-city,
             .zanders-card-country {
-                color: #475569;
+                color: $zanders-slate-600;
             }
 
             .zanders-card-phone {
-                color: #64748b;
+                color: $zanders-slate-500;
                 font-size: 12.5px;
                 margin-top: 5px;
             }
 
             .zanders-card-highlight {
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 font-size: 14px;
                 font-weight: 700;
                 display: block;
@@ -1813,7 +1726,7 @@ body:has(.zanders-checkout-wrap) {
 
             .zanders-card-subtext {
                 font-size: 12.5px;
-                color: #64748b;
+                color: $zanders-slate-500;
                 margin: 0 0 10px 0;
             }
 
@@ -1829,15 +1742,15 @@ body:has(.zanders-checkout-wrap) {
                 width: fit-content;
 
                 &.zanders-status-pill-paid {
-                    background-color: #ecfdf5;
-                    color: #047857;
-                    border: 1px solid #a7f3d0;
+                    background-color: $zanders-emerald-50;
+                    color: $zanders-emerald-700;
+                    border: 1px solid $zanders-emerald-200;
                 }
 
                 &.zanders-status-pill-ship {
-                    background-color: #f0f9ff;
-                    color: #0369a1;
-                    border: 1px solid #bae6fd;
+                    background-color: $zanders-sky-50;
+                    color: $zanders-sky-700;
+                    border: 1px solid $zanders-sky-200;
                 }
             }
         }
@@ -1846,9 +1759,9 @@ body:has(.zanders-checkout-wrap) {
 
 // Order Items Summary Header Badge
 .zanders-finish-items-count-tag {
-    background-color: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    color: #334155;
+    background-color: $zanders-slate-100;
+    border: 1px solid $zanders-slate-300;
+    color: $zanders-slate-700;
     font-family: 'Poppins', sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -1860,12 +1773,12 @@ body:has(.zanders-checkout-wrap) {
 // Order Notes / Comments
 .zanders-finish-notes-block {
     .zanders-finish-comment-box {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border: 1px solid $zanders-slate-200;
         border-radius: 6px;
         padding: 14px 18px;
         font-size: 13.5px;
-        color: #334155;
+        color: $zanders-slate-700;
         line-height: 1.6;
         white-space: pre-line;
     }
@@ -1875,33 +1788,33 @@ body:has(.zanders-checkout-wrap) {
 .zanders-finish-status-banner {
     margin: 12px 20px 16px 20px;
     padding: 8px 12px;
-    background-color: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    background-color: $zanders-emerald-50;
+    border: 1px solid $zanders-emerald-200;
     border-radius: 4px;
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 12px;
     font-weight: 600;
-    color: #047857;
+    color: $zanders-emerald-700;
 
     svg {
-        stroke: #16a34a;
+        stroke: $zanders-green-600;
         flex-shrink: 0;
     }
 }
 
 // Dealer Support & Logistics Card in Aside
 .zanders-finish-support-card {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    background-color: $white;
+    border: 1px solid $zanders-cool-gray-200;
     border-radius: 8px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
     overflow: hidden;
 
     .zanders-finish-support-head {
-        background-color: #f8fafc;
-        border-bottom: 1px solid #e5e7eb;
+        background-color: $zanders-slate-50;
+        border-bottom: 1px solid $zanders-cool-gray-200;
         padding: 12px 18px;
         display: flex;
         align-items: center;
@@ -1911,10 +1824,10 @@ body:has(.zanders-checkout-wrap) {
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: #1e293b;
+        color: $zanders-slate-800;
 
         svg {
-            stroke: #991020;
+            stroke: $sw-color-brand-primary;
             flex-shrink: 0;
         }
     }
@@ -1926,10 +1839,10 @@ body:has(.zanders-checkout-wrap) {
             margin: 0 0 12px 0;
             line-height: 1.45;
             font-size: 12.5px;
-            color: #475569;
+            color: $zanders-slate-600;
 
             strong {
-                color: #991020;
+                color: $sw-color-brand-primary;
             }
         }
 
@@ -1946,12 +1859,12 @@ body:has(.zanders-checkout-wrap) {
             }
 
             .zanders-support-label {
-                color: #64748b;
+                color: $zanders-slate-500;
                 font-weight: 500;
             }
 
             .zanders-support-phone {
-                color: #991020;
+                color: $sw-color-brand-primary;
                 font-family: 'Poppins', sans-serif;
                 font-weight: 700;
                 text-decoration: none;
@@ -1962,7 +1875,7 @@ body:has(.zanders-checkout-wrap) {
             }
 
             .zanders-support-email {
-                color: #1e293b;
+                color: $zanders-slate-800;
                 font-weight: 600;
                 text-decoration: none;
 
@@ -1972,7 +1885,7 @@ body:has(.zanders-checkout-wrap) {
             }
 
             .zanders-support-hours {
-                color: #334155;
+                color: $zanders-slate-700;
                 font-weight: 500;
                 font-size: 11.5px;
             }
@@ -1980,8 +1893,8 @@ body:has(.zanders-checkout-wrap) {
     }
 
     .zanders-finish-support-badges {
-        background-color: #f8fafc;
-        border-top: 1px solid #f1f5f9;
+        background-color: $zanders-slate-50;
+        border-top: 1px solid $zanders-slate-100;
         padding: 12px 18px;
         display: flex;
         flex-direction: column;
@@ -1992,10 +1905,10 @@ body:has(.zanders-checkout-wrap) {
             align-items: center;
             gap: 7px;
             font-size: 11.5px;
-            color: #64748b;
+            color: $zanders-slate-500;
 
             svg {
-                stroke: #16a34a;
+                stroke: $zanders-green-600;
                 flex-shrink: 0;
             }
         }
@@ -2014,8 +1927,8 @@ body:has(.zanders-checkout-wrap) {
     font-family: 'Poppins', sans-serif;
 
     .modal-header {
-        background: linear-gradient(135deg, #171c22 0%, #242b35 100%);
-        border-bottom: 3px solid #991020;
+        background: linear-gradient(135deg, $zanders-slate-950 0%, $zanders-slate-775 100%);
+        border-bottom: 3px solid $sw-color-brand-primary;
         padding: 18px 24px !important;
         align-items: center !important;
 
@@ -2023,7 +1936,7 @@ body:has(.zanders-checkout-wrap) {
             font-family: 'Poppins', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            color: #ffffff;
+            color: $white;
             margin: 0;
             letter-spacing: 0.3px;
         }
@@ -2041,13 +1954,9 @@ body:has(.zanders-checkout-wrap) {
 
     .modal-body {
         padding: 20px 24px;
-        background-color: #ffffff;
+        background-color: $white;
         scrollbar-width: thin;
-        scrollbar-color: #cbd5e1 transparent;
-
-        @media (max-width: 575.98px) {
-            padding: 16px;
-        }
+        scrollbar-color: $zanders-slate-300 transparent;
 
         h5 {
             font-family: 'Poppins', sans-serif;
@@ -2055,24 +1964,24 @@ body:has(.zanders-checkout-wrap) {
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #334155;
+            color: $zanders-slate-700;
             margin-bottom: 12px;
         }
     }
 
     // Segmented Tab Switcher (Shipping / Billing)
     .address-manager-modal-tab-navigation-list {
-        background-color: #f1f5f9 !important;
+        background-color: $zanders-slate-100 !important;
         padding: 4px;
         border-radius: 8px;
         gap: 4px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid $zanders-slate-200;
 
         .btn-outline-secondary {
             border: 0 !important;
             border-radius: 6px !important;
             background-color: transparent;
-            color: #475569;
+            color: $zanders-slate-600;
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
@@ -2081,28 +1990,28 @@ body:has(.zanders-checkout-wrap) {
             transition: all 0.2s ease;
 
             &:hover {
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 background-color: rgba(255, 255, 255, 0.6);
             }
         }
 
         .btn-check:checked+.btn-outline-secondary {
-            background-color: #ffffff !important;
-            color: #991020 !important;
+            background-color: $white !important;
+            color: $sw-color-brand-primary !important;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
         }
     }
 
     // Search Input & Add New Address Button Alignment
     .form-control {
-        border: 1px solid #cbd5e1;
+        border: 1px solid $zanders-slate-300;
         border-radius: 6px;
         font-size: 13.5px;
         padding: 9px 14px;
-        color: #111827;
+        color: $zanders-cool-gray-900;
 
         &:focus {
-            border-color: #991020;
+            border-color: $sw-color-brand-primary;
             box-shadow: 0 0 0 3px rgba(153, 16, 32, 0.1);
         }
     }
@@ -2118,8 +2027,8 @@ body:has(.zanders-checkout-wrap) {
         font-size: 12px;
         font-weight: 700;
         padding: 9px 16px;
-        border-color: #991020;
-        color: #991020;
+        border-color: $sw-color-brand-primary;
+        color: $sw-color-brand-primary;
 
         .icon {
             display: inline-flex;
@@ -2133,28 +2042,28 @@ body:has(.zanders-checkout-wrap) {
         }
 
         &:hover {
-            background-color: #991020;
-            border-color: #991020;
-            color: #ffffff;
+            background-color: $sw-color-brand-primary;
+            border-color: $sw-color-brand-primary;
+            color: $white;
         }
     }
 
     // Address Selection Cards
     .address-manager-select-address {
-        border: 1.5px solid #e2e8f0 !important;
+        border: 1.5px solid $zanders-slate-200 !important;
         border-radius: 8px !important;
-        background-color: #ffffff;
+        background-color: $white;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         cursor: pointer;
 
         &:hover {
-            border-color: #cbd5e1 !important;
+            border-color: $zanders-slate-300 !important;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
 
         &:has(.form-check-input:checked) {
-            border-color: #991020 !important;
-            background-color: #fffafb;
+            border-color: $sw-color-brand-primary !important;
+            background-color: $zanders-color-rose-25;
             box-shadow: 0 4px 14px rgba(153, 16, 32, 0.08);
         }
 
@@ -2162,15 +2071,15 @@ body:has(.zanders-checkout-wrap) {
             cursor: pointer;
 
             &:checked {
-                background-color: #991020;
-                border-color: #991020;
+                background-color: $sw-color-brand-primary;
+                border-color: $sw-color-brand-primary;
             }
         }
 
         .address-item-default-badge {
-            background-color: #fef2f2 !important;
-            color: #991020 !important;
-            border: 1px solid #fecaca;
+            background-color: $zanders-color-red-50 !important;
+            color: $sw-color-brand-primary !important;
+            border: 1px solid $zanders-color-red-200;
             font-size: 11px !important;
             font-weight: 700 !important;
             text-transform: uppercase;
@@ -2181,19 +2090,15 @@ body:has(.zanders-checkout-wrap) {
 
     // Modal Footer
     .modal-footer {
-        background-color: #f8fafc;
-        border-top: 1px solid #e2e8f0;
+        background-color: $zanders-slate-50;
+        border-top: 1px solid $zanders-slate-200;
         padding: 14px 24px;
         gap: 10px;
 
-        @media (max-width: 575.98px) {
-            padding: 12px 16px;
-        }
-
         .btn-secondary {
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #334155;
+            background-color: $white;
+            border: 1px solid $zanders-slate-300;
+            color: $zanders-slate-700;
             border-radius: 6px;
             font-size: 12.5px;
             font-weight: 600;
@@ -2201,15 +2106,15 @@ body:has(.zanders-checkout-wrap) {
             padding: 9px 18px;
 
             &:hover {
-                background-color: #f1f5f9;
-                color: #111827;
+                background-color: $zanders-slate-100;
+                color: $zanders-cool-gray-900;
             }
         }
 
         .btn-primary {
-            background-color: #991020;
-            border-color: #991020;
-            color: #ffffff;
+            background-color: $sw-color-brand-primary;
+            border-color: $sw-color-brand-primary;
+            color: $white;
             border-radius: 6px;
             font-size: 12.5px;
             font-weight: 700;
@@ -2217,13 +2122,107 @@ body:has(.zanders-checkout-wrap) {
             padding: 9px 20px;
 
             &:hover {
-                background-color: #7c0c19;
-                border-color: #7c0c19;
+                background-color: $zanders-color-primary-dark;
+                border-color: $zanders-color-primary-dark;
             }
         }
     }
 }
 
+@include media-breakpoint-down(xl) {
+    body:has(.zanders-checkout-wrap) .checkout .checkout-container {
+        gap: 24px !important;
+
+        .checkout-main {
+            max-width: calc(100% - 354px) !important;
+        }
+
+        .checkout-aside {
+            flex: 0 0 330px !important;
+            width: 330px !important;
+            max-width: 330px !important;
+        }
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    body:has(.zanders-checkout-wrap) .checkout .checkout-container {
+        gap: 20px !important;
+
+        .checkout-main,
+        .checkout-aside {
+            flex: 1 1 100% !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            position: static !important;
+        }
+    }
+    .zanders-confirm-hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+    }
+    .zanders-confirm-hero-banner .zanders-confirm-hero-stats {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .zanders-finish-hero-wrap .zanders-finish-hero-card .zanders-finish-hero-top {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    .zanders-finish-hero-wrap .zanders-finish-hero-card .zanders-finish-hero-meta {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+    .zanders-finish-hero-wrap .zanders-finish-hero-card .zanders-finish-hero-meta .zanders-meta-divider {
+        display: none;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .checkout-main .card .card-body {
+        padding: 18px;
+    }
+    .zanders-confirm-hero-banner .zanders-confirm-hero-title {
+        font-size: 20px;
+    }
+    .zanders-confirm-hero-banner .zanders-confirm-hero-stats .zanders-confirm-stat-pill {
+        flex: 1 1 calc(33.333% - 8px);
+        min-width: 0;
+        padding: 8px 10px;
+    }
+    .zanders-confirm-block .js-confirm-overview-addresses .card-col {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+    .zanders-confirm-block .row.g-3 .col-12.col-md-6 {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+    .zanders-finish-hero-wrap .zanders-finish-hero-card {
+        padding: 24px 20px;
+    }
+    .zanders-finish-hero-wrap .zanders-finish-hero-card .zanders-finish-hero-top .zanders-finish-hero-text .zanders-finish-hero-title {
+        font-size: 20px;
+    }
+    .zanders-finish-hero-wrap .zanders-finish-hero-card .zanders-finish-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .address-manager-modal .modal-body {
+        padding: 16px;
+    }
+    .address-manager-modal .modal-footer {
+        padding: 12px 16px;
+    }
+}
 // Print & PDF Optimization for Order Confirmation Receipt
 @media print {
     @page {
@@ -2232,8 +2231,8 @@ body:has(.zanders-checkout-wrap) {
     }
 
     body {
-        background-color: #ffffff !important;
-        color: #111827 !important;
+        background-color: $white !important;
+        color: $zanders-cool-gray-900 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
@@ -2256,27 +2255,27 @@ body:has(.zanders-checkout-wrap) {
         justify-content: space-between;
         padding-bottom: 14px;
         margin-bottom: 18px;
-        border-bottom: 3px solid #991020;
+        border-bottom: 3px solid $sw-color-brand-primary;
 
         .zanders-print-brand-name {
             font-family: 'Poppins', sans-serif;
             font-size: 20px;
             font-weight: 800;
             letter-spacing: 0.6px;
-            color: #991020;
+            color: $sw-color-brand-primary;
             line-height: 1.15;
         }
 
         .zanders-print-brand-sub {
             font-size: 12px;
             font-weight: 600;
-            color: #334155;
+            color: $zanders-slate-700;
             margin-top: 2px;
         }
 
         .zanders-print-brand-meta {
             font-size: 10.5px;
-            color: #64748b;
+            color: $zanders-slate-500;
             margin-top: 4px;
         }
 
@@ -2287,20 +2286,20 @@ body:has(.zanders-checkout-wrap) {
                 font-size: 9.5px;
                 font-weight: 700;
                 letter-spacing: 0.6px;
-                color: #64748b;
+                color: $zanders-slate-500;
             }
 
             .zanders-print-doc-num {
                 font-family: 'Poppins', sans-serif;
                 font-size: 17px;
                 font-weight: 800;
-                color: #111827;
+                color: $zanders-cool-gray-900;
             }
 
             .zanders-print-doc-date,
             .zanders-print-doc-total {
                 font-size: 11px;
-                color: #334155;
+                color: $zanders-slate-700;
                 margin-top: 2px;
             }
         }
@@ -2331,16 +2330,16 @@ body:has(.zanders-checkout-wrap) {
     .zanders-finish-hero-card {
         padding: 16px 20px !important;
         box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        border-top: 3px solid #16a34a !important;
+        border: 1px solid $zanders-slate-300 !important;
+        border-top: 3px solid $zanders-green-600 !important;
         border-radius: 6px !important;
         break-inside: avoid;
 
         .zanders-finish-hero-meta {
             margin: 12px 0 0 !important;
             padding: 10px 14px !important;
-            background-color: #f8fafc !important;
-            border: 1px solid #e2e8f0 !important;
+            background-color: $zanders-slate-50 !important;
+            border: 1px solid $zanders-slate-200 !important;
         }
     }
 
@@ -2361,14 +2360,14 @@ body:has(.zanders-checkout-wrap) {
     .zanders-checkout-summary-card,
     .checkout-aside-container {
         box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid $zanders-slate-300 !important;
         border-radius: 6px !important;
         margin-bottom: 16px !important;
         break-inside: avoid;
     }
 
     .zanders-finish-card {
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid $zanders-slate-200 !important;
         box-shadow: none !important;
         padding: 12px 14px !important;
         break-inside: avoid;
@@ -2376,9 +2375,9 @@ body:has(.zanders-checkout-wrap) {
 
     .zanders-confirm-table {
         thead th {
-            background-color: #f1f5f9 !important;
-            color: #111827 !important;
-            border-bottom: 2px solid #cbd5e1 !important;
+            background-color: $zanders-slate-100 !important;
+            color: $zanders-cool-gray-900 !important;
+            border-bottom: 2px solid $zanders-slate-300 !important;
         }
 
         tbody tr {
@@ -2390,9 +2389,9 @@ body:has(.zanders-checkout-wrap) {
         display: block !important;
         margin-top: 18px;
         padding-top: 10px;
-        border-top: 1px solid #cbd5e1;
+        border-top: 1px solid $zanders-slate-300;
         font-size: 10.5px;
-        color: #475569;
+        color: $zanders-slate-600;
         text-align: center;
         line-height: 1.5;
     }
@@ -2400,11 +2399,11 @@ body:has(.zanders-checkout-wrap) {
 
 // 9. Minimal Footer on Checkout
 .footer-minimal {
-    background-color: #ffffff;
-    border-top: 1px solid #e5e7eb;
+    background-color: $white;
+    border-top: 1px solid $zanders-cool-gray-200;
     padding: 20px 0;
     margin-top: 30px;
     font-size: 12px;
-    color: #6b7280;
+    color: $zanders-cool-gray-500;
     text-align: center;
 }

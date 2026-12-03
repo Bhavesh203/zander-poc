@@ -45,6 +45,14 @@
         : [] %}
 
     <div class="zanders-cart-page">
+        {# Cart Update Loader Overlay #}
+        <div class="zanders-cart-loader js-zanders-cart-loader" role="status" aria-live="polite" aria-hidden="true">
+            <div class="zanders-cart-loader-card">
+                <div class="spinner-border" role="status" aria-hidden="true"></div>
+                <span class="zanders-cart-loader-text">Updating Shopping Cart...</span>
+            </div>
+        </div>
+
         {# Page Header #}
         <div class="zanders-cart-header">
             <h1 class="zanders-cart-title">SHOPPING CART</h1>
@@ -89,7 +97,7 @@
             <div class="row g-4 align-items-start zanders-cart-layout">
 
                 {# Left Column: Cart Table, Action Buttons & Freight Policy #}
-                <div class="col-12 col-lg-9 zanders-cart-main-col">
+                <div class="col-12 col-lg-9 order-2 order-lg-1 zanders-cart-main-col">
                     <div class="zanders-cart-table-wrap">
                         <table class="zanders-cart-table">
                             <thead>
@@ -329,7 +337,7 @@
                 </div>
 
                 {# Right Column: SUMMARY Sidebar #}
-                <div class="col-12 col-lg-3 zanders-cart-summary-col">
+                <div class="col-12 col-lg-3 order-1 order-lg-2 zanders-cart-summary-col">
                     <aside class="zanders-cart-summary-card" aria-label="Order Summary">
                         <div class="zanders-cart-summary-header">SUMMARY</div>
 
@@ -379,25 +387,47 @@
             <section class="zanders-cart-recs" id="zandersCartRecsSection">
                 <div class="zanders-cart-recs-header">
                     <h2 class="zanders-cart-recs-title">YOU MIGHT ALSO LIKE:</h2>
-                    <button type="button"
-                            class="btn zanders-cart-recs-stock-btn js-zanders-cart-recs-stock"
-                            aria-pressed="false">
-                        HIDE OUT OF STOCK ITEMS
-                    </button>
+                    <div class="zanders-cart-recs-controls">
+                        <button type="button"
+                                class="btn zanders-cart-recs-stock-btn js-zanders-cart-recs-stock"
+                                aria-pressed="false">
+                            HIDE OUT OF STOCK ITEMS
+                        </button>
+                        <div class="zanders-cart-recs-nav">
+                            <button type="button"
+                                    class="zanders-cart-recs-arrow zanders-cart-recs-arrow--prev js-zanders-cart-recs-prev"
+                                    aria-label="Previous products">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button type="button"
+                                    class="zanders-cart-recs-arrow zanders-cart-recs-arrow--next js-zanders-cart-recs-next"
+                                    aria-label="Next products">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="row g-3 zanders-cart-recs-grid">
-                    {% for recProduct in recommendations|slice(0, 4) %}
-                        {% set recStock = recProduct.availableStock is not null ? recProduct.availableStock : (recProduct.stock ?: 0) %}
-                        <div class="col-12 col-sm-6 col-lg-3 zanders-cart-rec-col js-zanders-cart-rec-item"
-                             data-in-stock="{{ recStock > 0 ? '1' : '0' }}">
-                            {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' with {
-                                product: recProduct,
-                                layout: 'standard',
-                                displayMode: 'contain'
-                            } %}
-                        </div>
-                    {% endfor %}
+                <div class="zanders-cart-recs-grid">
+                    <div class="zanders-cart-recs-track js-zanders-cart-recs-track">
+                        {% for recProduct in recommendations %}
+                            {% set recStock = recProduct.availableStock is not null ? recProduct.availableStock : (recProduct.stock ?: 0) %}
+                            <div class="zanders-cart-recs-slide zanders-cart-rec-col js-zanders-cart-rec-item"
+                                 data-in-stock="{{ recStock > 0 ? '1' : '0' }}">
+                                {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' with {
+                                    product: recProduct,
+                                    layout: 'standard',
+                                    displayMode: 'contain'
+                                } %}
+                            </div>
+                        {% endfor %}
+                    </div>
                 </div>
             </section>
         {% endif %}
@@ -456,10 +486,25 @@
         }
 
         /**
-         * Sends all modified line-item quantities to Shopware sequentially, then reloads cart.
+         * Shows the full-screen cart update loader overlay.
+         */
+        function showCartLoader() {
+            var loader = document.querySelector('.js-zanders-cart-loader');
+            if (loader) {
+                loader.classList.add('is-active');
+                loader.setAttribute('aria-hidden', 'false');
+            }
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * Sends all modified line-item quantities to Shopware sequentially,
+         * keeps the loader visible for at least 3.5 seconds, then reloads cart.
          * @param {HTMLButtonElement} triggerBtn
          */
         function handleUpdateCart(triggerBtn) {
+            var minLoaderMs = 3500;
+            var startedAt = Date.now();
             var inputs = document.querySelectorAll('.js-zanders-cart-qty');
             var tasks = [];
             inputs.forEach(function(input) {
@@ -471,14 +516,16 @@
                 }
             });
 
-            if (tasks.length === 0) {
-                window.location.href = cartUrl;
-                return;
-            }
-
             if (triggerBtn) {
                 triggerBtn.disabled = true;
+                triggerBtn.classList.add('is-loading');
             }
+            var clearBtn = document.querySelector('.js-zanders-clear-cart');
+            if (clearBtn) {
+                clearBtn.disabled = true;
+            }
+
+            showCartLoader();
 
             var chain = Promise.resolve();
             tasks.forEach(function(task) {
@@ -491,7 +538,11 @@
             });
 
             chain.finally(function() {
-                window.location.href = cartUrl;
+                var elapsed = Date.now() - startedAt;
+                var remaining = Math.max(0, minLoaderMs - elapsed);
+                window.setTimeout(function() {
+                    window.location.href = cartUrl;
+                }, remaining);
             });
         }
 
@@ -554,6 +605,38 @@
                 });
             }
 
+            var recTrack = document.querySelector('.js-zanders-cart-recs-track');
+            var recPrev = document.querySelector('.js-zanders-cart-recs-prev');
+            var recNext = document.querySelector('.js-zanders-cart-recs-next');
+
+            function updateRecArrows() {
+                if (!recTrack) return;
+                var maxScroll = Math.max(0, recTrack.scrollWidth - recTrack.clientWidth);
+                var atStart = recTrack.scrollLeft <= 2;
+                var atEnd = maxScroll <= 2 || recTrack.scrollLeft >= maxScroll - 2;
+                if (recPrev) {
+                    recPrev.disabled = atStart;
+                    recPrev.classList.toggle('is-disabled', atStart);
+                }
+                if (recNext) {
+                    recNext.disabled = atEnd;
+                    recNext.classList.toggle('is-disabled', atEnd);
+                }
+            }
+
+            if (recTrack && (recPrev || recNext)) {
+                function slideRecs(dir) {
+                    var firstVisible = recTrack.querySelector('.js-zanders-cart-rec-item:not(.is-hidden)');
+                    var step = firstVisible ? (firstVisible.getBoundingClientRect().width + 16) : 280;
+                    recTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+                }
+                if (recPrev) recPrev.addEventListener('click', function() { slideRecs(-1); });
+                if (recNext) recNext.addEventListener('click', function() { slideRecs(1); });
+                recTrack.addEventListener('scroll', updateRecArrows, { passive: true });
+                window.addEventListener('resize', updateRecArrows);
+                updateRecArrows();
+            }
+
             var stockBtn = document.querySelector('.js-zanders-cart-recs-stock');
             if (stockBtn) {
                 var hideOutOfStock = false;
@@ -569,6 +652,10 @@
                         var inStock = col.getAttribute('data-in-stock') === '1';
                         col.classList.toggle('is-hidden', hideOutOfStock && !inStock);
                     });
+                    if (recTrack) {
+                        recTrack.scrollTo({ left: 0, behavior: 'smooth' });
+                    }
+                    updateRecArrows();
                 });
             }
         }

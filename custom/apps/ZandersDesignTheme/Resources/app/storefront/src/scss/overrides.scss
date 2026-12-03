@@ -95,3 +95,179 @@ $btn-padding-y-sm: 5px !default;
 $btn-padding-x-sm: 12px !default;
 $btn-border-radius-sm: 2px !default;
 
+// ==============================================================================
+// Zanders Palette Variables (Centralized Theme & Component Colors)
+// ==============================================================================
+
+// Brand & Reds
+$zanders-color-primary-darker: #7c0d1a !default;
+$zanders-color-primary-alt: #971020 !default;
+$zanders-color-primary-hover: #9e1222 !default;
+$zanders-color-primary-bright: #c20017 !default;
+$zanders-color-red-900: #7f1d1d !default;
+$zanders-color-red-800: #991b1b !default;
+$zanders-color-red-700: #b91c1c !default;
+$zanders-color-red-600: #dc2626 !default;
+$zanders-color-danger: #dc3545 !default;
+$zanders-color-red-400: #f87171 !default;
+$zanders-color-red-200: #fecaca !default;
+$zanders-color-red-100: #fee2e2 !default;
+$zanders-color-red-50: #fef2f2 !default;
+$zanders-color-red-tint: #fdf2f2 !default;
+$zanders-color-red-soft: #fff5f5 !default;
+$zanders-color-rose-50: #fff5f6 !default;
+$zanders-color-rose-25: #fffafb !default;
+$zanders-color-rose-100: #fdf2f4 !default;
+$zanders-color-rose-200: #f6dde1 !default;
+$zanders-color-rose-muted: #f8f5f5 !default;
+
+// Neutrals & Pure Grays
+$zanders-gray-950: #111111 !default;
+$zanders-gray-900: #1a1a1a !default;
+$zanders-gray-875: #1f1f1f !default;
+$zanders-gray-800: #343434 !default;
+$zanders-gray-750: #444444 !default;
+$zanders-gray-700: #555555 !default;
+$zanders-gray-650: #666666 !default;
+$zanders-gray-625: #6d6d6d !default;
+$zanders-gray-600: #757575 !default;
+$zanders-gray-575: #777777 !default;
+$zanders-gray-550: #787878 !default;
+$zanders-gray-525: #7a7a7a !default;
+$zanders-gray-500: #808080 !default;
+$zanders-gray-475: #888888 !default;
+$zanders-gray-450: #8a8a8a !default;
+$zanders-gray-425: #999999 !default;
+$zanders-gray-400: #aeaeae !default;
+$zanders-gray-375: #b8b8b8 !default;
+$zanders-gray-360: #bbbbbb !default;
+$zanders-gray-350: #bdbdbd !default;
+$zanders-gray-325: #c2c2c2 !default;
+$zanders-gray-300: #cccccc !default;
+$zanders-gray-285: #cfcfcf !default;
+$zanders-gray-275: #d5d5d5 !default;
+$zanders-gray-260: #d6d6d6 !default;
+$zanders-gray-250: #dcdcdc !default;
+$zanders-gray-240: #dddddd !default;
+$zanders-gray-225: #dedede !default;
+$zanders-gray-215: #e0e0e0 !default;
+$zanders-gray-205: #e2e2e2 !default;
+$zanders-gray-200: #e3e3e3 !default;
+$zanders-gray-190: #e4e4e4 !default;
+$zanders-gray-180: #e5e5e5 !default;
+$zanders-gray-170: #e6e6e6 !default;
+$zanders-gray-160: #e8e8e8 !default;
+$zanders-gray-150: #ebebeb !default;
+$zanders-gray-140: #ececec !default;
+$zanders-gray-130: #eeeeee !default;
+$zanders-gray-120: #f0f0f0 !default;
+$zanders-gray-110: #f1f1f1 !default;
+$zanders-gray-100: #f2f2f2 !default;
+$zanders-gray-90: #f3f3f3 !default;
+$zanders-gray-80: #f4f4f4 !default;
+$zanders-gray-70: #f5f5f5 !default;
+$zanders-gray-60: #f7f7f7 !default;
+$zanders-gray-50: #f8f8f8 !default;
+$zanders-gray-40: #f9f9f9 !default;
+$zanders-gray-30: #fafafa !default;
+$zanders-gray-20: #fbfbfb !default;
+$zanders-gray-10: #fcfcfc !default;
+
+// Slate, Cool Grays & Zinc
+$zanders-slate-950: #171c22 !default;
+$zanders-slate-900: #0f172a !default;
+$zanders-cool-gray-900: #111827 !default;
+$zanders-slate-850: #1a2530 !default;
+$zanders-slate-825: #1e242b !default;
+$zanders-slate-800: #1e293b !default;
+$zanders-cool-gray-800: #1f2937 !default;
+$zanders-bs-gray-900: #212529 !default;
+$zanders-slate-775: #242b35 !default;
+$zanders-slate-750: #2b3136 !default;
+$zanders-slate-700: #334155 !default;
+$zanders-cool-gray-700: #374151 !default;
+$zanders-slate-600: #475569 !default;
+$zanders-bs-gray-700: #495057 !default;
+$zanders-cool-gray-600: #4b5563 !default;
+$zanders-slate-500: #64748b !default;
+$zanders-cool-gray-500: #6b7280 !default;
+$zanders-slate-400: #94a3b8 !default;
+$zanders-slate-300: #cbd5e1 !default;
+$zanders-cool-gray-300: #d1d5db !default;
+$zanders-cool-gray-250: #d2d6dc !default;
+$zanders-slate-250: #e0e4e8 !default;
+$zanders-slate-200: #e2e8f0 !default;
+$zanders-zinc-200: #e4e4e7 !default;
+$zanders-cool-gray-200: #e5e7eb !default;
+$zanders-slate-175: #e5e8ec !default;
+$zanders-slate-150: #eef2f6 !default;
+$zanders-slate-100: #f1f5f9 !default;
+$zanders-cool-gray-100: #f3f4f6 !default;
+$zanders-zinc-100: #f4f4f5 !default;
+$zanders-slate-75: #f4f6f8 !default;
+$zanders-cool-gray-75: #f6f7f9 !default;
+$zanders-bs-gray-100: #f8f9fa !default;
+$zanders-slate-50: #f8fafc !default;
+$zanders-cool-gray-50: #f9fafb !default;
+$zanders-slate-25: #fafbfc !default;
+
+// Greens & Success
+$zanders-green-950: #0f5132 !default;
+$zanders-emerald-800: #065f46 !default;
+$zanders-green-800: #166534 !default;
+$zanders-emerald-700: #047857 !default;
+$zanders-green-700: #15803d !default;
+$zanders-green-650: #1b7a3d !default;
+$zanders-olive-700: #468323 !default;
+$zanders-olive-600: #559e2b !default;
+$zanders-emerald-600: #059669 !default;
+$zanders-green-600: #16a34a !default;
+$zanders-emerald-500: #10b981 !default;
+$zanders-emerald-200: #a7f3d0 !default;
+$zanders-green-250: #badbcc !default;
+$zanders-green-200: #bbf7d0 !default;
+$zanders-green-150: #d1e7dd !default;
+$zanders-green-100: #dcfce7 !default;
+$zanders-emerald-50: #ecfdf5 !default;
+$zanders-green-75: #edf7f0 !default;
+$zanders-green-50: #f0fdf4 !default;
+
+// Blues & Info
+$zanders-cyan-900: #055160 !default;
+$zanders-sky-700: #0369a1 !default;
+$zanders-blue-900: #1e3a8a !default;
+$zanders-blue-700: #1d4ed8 !default;
+$zanders-blue-600: #2563eb !default;
+$zanders-blue-500: #3b82f6 !default;
+$zanders-sky-200: #bae6fd !default;
+$zanders-cyan-200: #b6effb !default;
+$zanders-blue-200: #bfdbfe !default;
+$zanders-cyan-100: #cff4fc !default;
+$zanders-blue-50: #eff6ff !default;
+$zanders-sky-50: #f0f9ff !default;
+
+// Ambers, Oranges & Warnings
+$zanders-amber-950: #664d03 !default;
+$zanders-amber-900: #78350f !default;
+$zanders-amber-850: #856404 !default;
+$zanders-amber-800: #92400e !default;
+$zanders-orange-700: #b85e12 !default;
+$zanders-orange-600: #d8731c !default;
+$zanders-amber-600: #d97706 !default;
+$zanders-amber-500: #d6b656 !default;
+$zanders-amber-450: #f59e0b !default;
+$zanders-amber-350: #ffca63 !default;
+$zanders-amber-200: #fde68a !default;
+$zanders-amber-150: #ffe69c !default;
+$zanders-amber-125: #ffeeba !default;
+$zanders-amber-100: #fef3c7 !default;
+$zanders-amber-75: #fff3cd !default;
+$zanders-amber-50: #fff9eb !default;
+$zanders-amber-25: #fffbeb !default;
+
+// Alpha Shadows
+$zanders-shadow-xs: #0000000d !default;
+$zanders-shadow-sm: #00000012 !default;
+$zanders-shadow-md: #00000014 !default;
+$zanders-shadow-lg: #0000001f !default;
+$zanders-shadow-xl: #00000024 !default;

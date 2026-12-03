@@ -20,7 +20,7 @@ Zanders-styled Quick View modal for previewing products:
     }
 
     .modal-content {
-        background-color: #ffffff;
+        background-color: $white;
         border: none;
         border-radius: 4px;
         box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
@@ -28,8 +28,8 @@ Zanders-styled Quick View modal for previewing products:
     }
 
     .modal-header {
-        background-color: #ffffff;
-        border-bottom: 1px solid #f0f0f0;
+        background-color: $white;
+        border-bottom: 1px solid $zanders-gray-120;
         padding: 14px 24px;
         display: flex;
         align-items: center;
@@ -77,8 +77,8 @@ Zanders-styled Quick View modal for previewing products:
     /* Left Column: Media */
     .quickview-media-col {
         .quickview-main-image-wrapper {
-            background-color: #fbfbfb;
-            border: 1px solid #ebebeb;
+            background-color: $zanders-gray-20;
+            border: 1px solid $zanders-gray-150;
             border-radius: 4px;
             height: 320px;
             display: flex;
@@ -113,9 +113,9 @@ Zanders-styled Quick View modal for previewing products:
             .qv-thumb-btn {
                 width: 54px;
                 height: 54px;
-                border: 1px solid #e0e0e0;
+                border: 1px solid $zanders-gray-215;
                 border-radius: 3px;
-                background-color: #ffffff;
+                background-color: $white;
                 padding: 3px;
                 cursor: pointer;
                 flex-shrink: 0;
@@ -149,7 +149,7 @@ Zanders-styled Quick View modal for previewing products:
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            color: #777777;
+            color: $zanders-gray-575;
             margin-bottom: 4px;
         }
 
@@ -161,7 +161,7 @@ Zanders-styled Quick View modal for previewing products:
             margin-bottom: 12px;
 
             a {
-                color: #1a2530;
+                color: $zanders-slate-850;
                 text-decoration: none;
                 transition: color 0.2s ease;
 
@@ -178,29 +178,29 @@ Zanders-styled Quick View modal for previewing products:
             gap: 3px;
             margin-bottom: 12px;
             padding-bottom: 12px;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid $zanders-gray-120;
 
             .quickview-meta-row {
                 font-size: 13px;
                 line-height: 1.45;
-                color: #222222;
+                color: $zanders-color-dark-text;
 
                 .meta-label {
-                    color: #777777;
+                    color: $zanders-gray-575;
                     font-weight: 400;
                     margin-right: 4px;
                 }
 
                 .meta-val {
-                    color: #1a2530;
+                    color: $zanders-slate-850;
                     font-weight: 700;
 
                     &.stock-in {
-                        color: #1a2530;
+                        color: $zanders-slate-850;
                     }
 
                     &.stock-out {
-                        color: #c20017;
+                        color: $zanders-color-primary-bright;
                     }
                 }
             }
@@ -244,7 +244,7 @@ Zanders-styled Quick View modal for previewing products:
         .quickview-short-desc {
             font-size: 13px;
             line-height: 1.55;
-            color: #555555;
+            color: $zanders-gray-700;
             margin-bottom: 16px;
         }
 
@@ -264,22 +264,22 @@ Zanders-styled Quick View modal for previewing products:
             .quickview-qty-label {
                 font-size: 14px;
                 font-weight: 500;
-                color: #495057;
+                color: $zanders-bs-gray-700;
                 margin: 0;
             }
 
             .quickview-qty-control {
                 display: inline-flex;
                 align-items: center;
-                border: 1px solid #d2d6dc;
+                border: 1px solid $zanders-cool-gray-250;
                 border-radius: 3px;
                 overflow: hidden;
-                background-color: #ffffff;
+                background-color: $white;
 
                 .qv-qty-btn {
                     width: 32px;
                     height: 34px;
-                    background-color: #f4f6f8;
+                    background-color: $zanders-slate-75;
                     border: none;
                     font-size: 15px;
                     font-weight: 600;
@@ -291,7 +291,7 @@ Zanders-styled Quick View modal for previewing products:
                     transition: background-color 0.15s ease;
 
                     &:hover {
-                        background-color: #e5e8ec;
+                        background-color: $zanders-slate-175;
                     }
                 }
 
@@ -299,13 +299,13 @@ Zanders-styled Quick View modal for previewing products:
                     width: 50px;
                     height: 34px;
                     border: none;
-                    border-left: 1px solid #e0e4e8;
-                    border-right: 1px solid #e0e4e8;
+                    border-left: 1px solid $zanders-slate-250;
+                    border-right: 1px solid $zanders-slate-250;
                     border-radius: 0;
                     text-align: center;
                     font-size: 14px;
                     font-weight: 600;
-                    color: #212529;
+                    color: $zanders-bs-gray-900;
                     padding: 0;
                     box-shadow: none;
                     -moz-appearance: textfield;
@@ -335,7 +335,7 @@ Zanders-styled Quick View modal for previewing products:
                 flex: 1 1 0;
                 background-color: $zanders-color-primary-accent;
                 border: 1px solid $zanders-color-primary-accent;
-                color: #ffffff;
+                color: $white;
                 font-family: 'Roboto', sans-serif !important;
                 font-size: 16px !important;
                 font-weight: 500 !important;
@@ -357,7 +357,7 @@ Zanders-styled Quick View modal for previewing products:
                 &:focus {
                     background-color: $zanders-color-primary-dark;
                     border-color: $zanders-color-primary-dark;
-                    color: #ffffff;
+                    color: $white;
                     text-decoration: none;
                 }
             }
@@ -369,7 +369,7 @@ Zanders-styled Quick View modal for previewing products:
             align-items: center;
             justify-content: space-between;
             padding-top: 10px;
-            border-top: 1px solid #f0f0f0;
+            border-top: 1px solid $zanders-gray-120;
 
             button.qv-wishlist-action-btn,
             .qv-wishlist-action-btn {
@@ -378,7 +378,7 @@ Zanders-styled Quick View modal for previewing products:
                 padding: 4px 0;
                 font-size: 13px;
                 font-weight: 500;
-                color: #666666;
+                color: $zanders-gray-650;
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
@@ -454,14 +454,14 @@ Zanders-styled Quick View modal for previewing products:
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #1a2530;
+            color: $zanders-slate-850;
             margin-bottom: 10px;
         }
 
         .quickview-properties-grid {
             .qv-prop-item {
-                background-color: #fbfbfb;
-                border: 1px solid #f0f0f0;
+                background-color: $zanders-gray-20;
+                border: 1px solid $zanders-gray-120;
                 border-radius: 3px;
                 padding: 6px 12px;
                 font-size: 12px;
@@ -470,13 +470,13 @@ Zanders-styled Quick View modal for previewing products:
                 align-items: center;
 
                 .qv-prop-label {
-                    color: #777777;
+                    color: $zanders-gray-575;
                     font-weight: 400;
                     margin-right: 8px;
                 }
 
                 .qv-prop-val {
-                    color: #1a2530;
+                    color: $zanders-slate-850;
                     font-weight: 600;
                     text-align: right;
                 }
@@ -484,7 +484,6 @@ Zanders-styled Quick View modal for previewing products:
         }
     }
 }
-
 
 /*
 Wishlist Notification Toast
@@ -504,24 +503,24 @@ Default Shopware-style notification for adding/removing items to wishlist
     .zanders-wishlist-alert {
         pointer-events: auto;
         margin-bottom: 10px;
-        background-color: #d1e7dd;
-        border: 1px solid #badbcc;
-        color: #0f5132;
+        background-color: $zanders-green-150;
+        border: 1px solid $zanders-green-250;
+        color: $zanders-green-950;
         border-radius: 4px;
         padding: 12px 16px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
         animation: toastSlideIn 0.3s ease-out;
 
         &.alert-info {
-            background-color: #cff4fc;
-            border-color: #b6effb;
-            color: #055160;
+            background-color: $zanders-cyan-100;
+            border-color: $zanders-cyan-200;
+            color: $zanders-cyan-900;
         }
 
         &.alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffe69c;
-            color: #664d03;
+            background-color: $zanders-amber-75;
+            border-color: $zanders-amber-150;
+            color: $zanders-amber-950;
         }
 
         .alert-icon {

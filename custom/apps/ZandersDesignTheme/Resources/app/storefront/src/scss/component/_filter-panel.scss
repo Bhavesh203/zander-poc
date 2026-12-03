@@ -7,12 +7,8 @@
 // Outer wrapper & CMS Element
 .cms-element-sidebar-filter {
     width: 100%;
+    max-width: 100%;
     margin-bottom: 24px;
-
-    @include media-breakpoint-up(lg) {
-        width: 280px;
-        max-width: 280px;
-    }
 
     // Mobile trigger button (< 992px)
     .filter-panel-wrapper-toggle {
@@ -47,22 +43,23 @@
             border-color: $zanders-color-primary-dark;
             color: $white;
         }
-
-        @include media-breakpoint-down(lg) {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
     }
 }
 
 // Offcanvas overlay on mobile
 .offcanvas-filter {
+    padding: 0;
+
+    .offcanvas-body {
+        padding: 0;
+    }
+
     .filter-panel-offcanvas-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         background-color: $sw-color-brand-primary;
+        border-bottom: 2px solid $sw-color-brand-secondary;
         padding: 12px 18px;
         min-height: 52px;
 
@@ -90,8 +87,27 @@
 
     .filter-panel {
         padding: 0;
+        margin-bottom: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
         height: calc(100% - 52px);
         overflow-y: auto;
+        box-shadow: none;
+
+        .filter-panel-header-banner {
+            display: none;
+        }
+
+        .filter-panel-item {
+            border-bottom: 1px solid $zanders-cool-gray-200;
+
+            .filter-panel-item-toggle {
+                height: 46px;
+                min-height: 46px;
+                padding: 0 18px;
+            }
+        }
     }
 }
 
@@ -100,15 +116,9 @@
     display: block;
     width: 100%;
     background-color: $white;
-    box-shadow: 4px 4px 36px 0px #0000001F;
+    box-shadow: 4px 4px 36px 0px $zanders-shadow-lg;
     border-radius: 0;
     margin-bottom: 24px;
-
-    @include media-breakpoint-up(lg) {
-        width: 280px;
-        min-width: 280px;
-        max-width: 280px;
-    }
 
     // Header Crimson Banner ("SHOPPING OPTIONS")
     .filter-panel-header-banner {
@@ -257,7 +267,7 @@
         width: 100%;
         margin: 0;
         padding: 0;
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid $black;
         background-color: $white;
         border-radius: 0;
 
@@ -529,7 +539,7 @@
         padding: 9px 12px;
         margin: 0;
         border: none;
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid $black;
         border-radius: 0;
         background-color: $white;
         cursor: pointer;
@@ -541,12 +551,12 @@
 
         &:hover {
             background-color: $zanders-color-light-bg;
-            border-color: #000000;
+            border-color: $black;
         }
 
         &.is-active {
-            background-color: #fdf2f2;
-            border-color: #000000;
+            background-color: $zanders-color-red-tint;
+            border-color: $black;
 
             .filter-boolean-label {
                 color: $sw-color-brand-primary;
@@ -611,7 +621,18 @@
 // ==============================================================================
 // Desktop Layout Row & Product Filter Sidebar Column (280px)
 // ==============================================================================
-@include media-breakpoint-up(lg) {
+@include media-breakpoint-up(xl) {
+    .cms-element-sidebar-filter {
+        width: 280px;
+        max-width: 280px;
+    }
+
+    .filter-panel {
+        width: 280px;
+        min-width: 280px;
+        max-width: 280px;
+    }
+
     .zanders-shop-layout-row {
         .zanders-sidebar-col--left {
             flex: 0 0 calc(280px + var(--bs-gutter-x, 28px));
@@ -648,5 +669,65 @@
                 padding: 0;
             }
         }
+    }
+}
+
+@include media-breakpoint-down(xl) {
+    .zanders-sidebar-col {
+        &.zanders-sidebar-col--left {
+            flex: 0 0 220px;
+            width: 220px;
+            max-width: 220px;
+            box-sizing: border-box;
+            padding-right: 0;
+        }
+
+        &.zanders-sidebar-col--right {
+            flex: 0 0 220px;
+            width: 220px;
+            max-width: 220px;
+            box-sizing: border-box;
+            padding-left: 0;
+        }
+    }
+
+    .cms-section-sidebar-main-content {
+        padding-inline: 16px;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .cms-element-sidebar-filter {
+        margin-bottom: 12px;
+
+        .filter-panel-wrapper-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .zanders-sidebar-col {
+        &.zanders-sidebar-col--left,
+        &.zanders-sidebar-col--right {
+            flex: 0 0 100%;
+            width: 100%;
+            max-width: 100%;
+            padding-left: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+            padding-right: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+        }
+
+        &.zanders-sidebar-col--right {
+            margin-top: 24px;
+        }
+    }
+
+    .cms-section-sidebar-main-content {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
     }
 }

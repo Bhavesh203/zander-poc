@@ -105,7 +105,7 @@
                 }
 
                 &.disabled .page-link {
-                    color: #999999;
+                    color: $zanders-gray-425;
                     opacity: 0.45;
                     pointer-events: none;
                 }
@@ -255,12 +255,12 @@
 
         &.is-disabled,
         &:disabled {
-            color: #bbbbbb;
+            color: $zanders-gray-360;
             cursor: default;
 
             &:hover {
                 background-color: transparent;
-                color: #bbbbbb;
+                color: $zanders-gray-360;
             }
         }
     }
@@ -350,7 +350,7 @@
             font-size: 14px;
             line-height: 1.35;
             font-weight: 700;
-            color: #111827;
+            color: $zanders-cool-gray-900;
             text-transform: uppercase;
             letter-spacing: 0.3px;
             text-align: left;
@@ -382,17 +382,17 @@
             .product-card-meta-item {
                 font-size: 12px;
                 line-height: 1.4;
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 font-weight: 700;
 
                 .meta-label {
-                    color: #6b7280;
+                    color: $zanders-cool-gray-500;
                     font-weight: 400;
                     margin-right: 4px;
                 }
 
                 .meta-value {
-                    color: #111827;
+                    color: $zanders-cool-gray-900;
                     font-weight: 700;
                 }
             }
@@ -428,7 +428,7 @@
             .product-card-qty-label {
                 font-family: 'Poppins', sans-serif;
                 font-size: 12px;
-                color: #6b7280;
+                color: $zanders-cool-gray-500;
                 font-weight: 500;
                 margin: 0;
             }
@@ -441,15 +441,15 @@
                 font-family: 'Poppins', sans-serif;
                 font-size: 12.5px;
                 font-weight: 600;
-                color: #111827;
-                background-color: #f9fafb;
-                border: 1px solid #d1d5db;
+                color: $zanders-cool-gray-900;
+                background-color: $zanders-cool-gray-50;
+                border: 1px solid $zanders-cool-gray-300;
                 border-radius: 2px;
                 box-shadow: none;
 
                 &:focus {
-                    background-color: #ffffff;
-                    border-color: #991020;
+                    background-color: $white;
+                    border-color: $sw-color-brand-primary;
                     outline: none;
                 }
             }
@@ -479,7 +479,7 @@
                     font-family: 'Poppins', sans-serif;
                     font-size: 15px;
                     font-weight: 700;
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
 
@@ -489,14 +489,14 @@
                     font-family: 'Poppins', sans-serif;
                     font-size: 12px;
                     font-weight: 500;
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
 
                 .price-val {
                     font-family: 'Poppins', sans-serif;
                     font-size: 12px;
                     font-weight: 600;
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
         }
@@ -525,30 +525,73 @@
                 width: 36px;
                 height: 36px;
                 border-radius: 50%;
-                background-color: #f3f4f6;
-                border: 1px solid #e5e7eb;
+                background-color: $zanders-cool-gray-100;
+                border: 1px solid $zanders-cool-gray-200;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                color: #6b7280;
+                color: $zanders-cool-gray-500;
                 padding: 0;
                 transition: all 0.2s ease;
 
                 svg {
                     width: 17px;
                     height: 17px;
-                    stroke: #6b7280;
+                    color: inherit;
+                }
+
+                .icon-heart,
+                .icon-heart-fill {
+                    fill: currentColor;
+                    stroke: none;
+                }
+
+                .icon-scale,
+                .icon-eye {
+                    fill: none;
+                    stroke: currentColor;
                     stroke-width: 2;
                 }
 
                 &:hover {
-                    background-color: #991020;
-                    border-color: #991020;
-                    color: #ffffff;
+                    background-color: $zanders-color-red-50;
+                    border-color: rgba($sw-color-brand-primary, 0.35);
+                    color: $sw-color-brand-primary;
+                }
 
+                &.product-wishlist-added,
+                &.is-wishlist,
+                &.is-active,
+                &.is-added-to-compare,
+                &[aria-pressed="true"] {
+                    background-color: $sw-color-brand-primary;
+                    border: 1.5px solid $sw-color-brand-primary;
+                    color: $white;
+                    box-shadow: 0 4px 10px rgba(153, 16, 32, 0.25);
+
+                    .icon-wishlist-not-added,
+                    .wishlist-not-added {
+                        display: none;
+                    }
+
+                    .icon-wishlist-added,
+                    .wishlist-added {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: $white;
+                    }
+
+                    .icon,
                     svg {
-                        stroke: #ffffff;
-                        fill: #ffffff;
+                        color: $white !important;
+                    }
+
+                    &:hover {
+                        background-color: $zanders-color-primary-dark;
+                        border-color: $zanders-color-primary-dark;
+                        color: $white;
+                        box-shadow: 0 6px 14px rgba(122, 13, 26, 0.3);
                     }
                 }
             }
@@ -566,9 +609,9 @@
             .product-card-btn-add,
             .product-card-btn-buy {
                 flex: 0 0 auto;
-                background-color: #991020 !important;
-                border: 1px solid #991020 !important;
-                color: #ffffff !important;
+                background-color: $sw-color-brand-primary !important;
+                border: 1px solid $sw-color-brand-primary !important;
+                color: $white !important;
                 font-family: 'Roboto', sans-serif !important;
                 font-size: 16px !important;
                 font-weight: 500 !important;
@@ -582,9 +625,9 @@
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background-color: #7c0c19 !important;
-                    border-color: #7c0c19 !important;
-                    color: #ffffff !important;
+                    background-color: $zanders-color-primary-dark !important;
+                    border-color: $zanders-color-primary-dark !important;
+                    color: $white !important;
                     box-shadow: 0 4px 10px rgba(153, 16, 32, 0.25);
                 }
             }
@@ -652,7 +695,7 @@
             font-size: 14px;
             line-height: 1.35;
             font-weight: 700;
-            color: #111827;
+            color: $zanders-cool-gray-900;
             text-transform: uppercase;
             letter-spacing: 0.3px;
             text-align: left;
@@ -684,17 +727,17 @@
             .product-card-meta-item {
                 font-size: 12px;
                 line-height: 1.4;
-                color: #111827;
+                color: $zanders-cool-gray-900;
                 font-weight: 700;
 
                 .meta-label {
-                    color: #6b7280;
+                    color: $zanders-cool-gray-500;
                     font-weight: 400;
                     margin-right: 4px;
                 }
 
                 .meta-value {
-                    color: #111827;
+                    color: $zanders-cool-gray-900;
                     font-weight: 700;
                 }
             }
@@ -730,7 +773,7 @@
             .product-card-qty-label {
                 font-family: 'Poppins', sans-serif;
                 font-size: 12px;
-                color: #6b7280;
+                color: $zanders-cool-gray-500;
                 font-weight: 500;
                 margin: 0;
             }
@@ -743,15 +786,15 @@
                 font-family: 'Poppins', sans-serif;
                 font-size: 12.5px;
                 font-weight: 600;
-                color: #111827;
-                background-color: #f9fafb;
-                border: 1px solid #d1d5db;
+                color: $zanders-cool-gray-900;
+                background-color: $zanders-cool-gray-50;
+                border: 1px solid $zanders-cool-gray-300;
                 border-radius: 2px;
                 box-shadow: none;
 
                 &:focus {
-                    background-color: #ffffff;
-                    border-color: #991020;
+                    background-color: $white;
+                    border-color: $sw-color-brand-primary;
                     outline: none;
                 }
             }
@@ -781,7 +824,7 @@
                     font-family: 'Poppins', sans-serif;
                     font-size: 15px;
                     font-weight: 700;
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
 
@@ -791,14 +834,14 @@
                     font-family: 'Poppins', sans-serif;
                     font-size: 12px;
                     font-weight: 500;
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
 
                 .price-val {
                     font-family: 'Poppins', sans-serif;
                     font-size: 12px;
                     font-weight: 600;
-                    color: #991020;
+                    color: $sw-color-brand-primary;
                 }
             }
         }
@@ -827,30 +870,73 @@
                 width: 36px;
                 height: 36px;
                 border-radius: 50%;
-                background-color: #f3f4f6;
-                border: 1px solid #e5e7eb;
+                background-color: $zanders-cool-gray-100;
+                border: 1px solid $zanders-cool-gray-200;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                color: #6b7280;
+                color: $zanders-cool-gray-500;
                 padding: 0;
                 transition: all 0.2s ease;
 
                 svg {
                     width: 17px;
                     height: 17px;
-                    stroke: #6b7280;
+                    color: inherit;
+                }
+
+                .icon-heart,
+                .icon-heart-fill {
+                    fill: currentColor;
+                    stroke: none;
+                }
+
+                .icon-scale,
+                .icon-eye {
+                    fill: none;
+                    stroke: currentColor;
                     stroke-width: 2;
                 }
 
                 &:hover {
-                    background-color: #991020;
-                    border-color: #991020;
-                    color: #ffffff;
+                    background-color: $zanders-color-red-50;
+                    border-color: rgba($sw-color-brand-primary, 0.35);
+                    color: $sw-color-brand-primary;
+                }
 
+                &.product-wishlist-added,
+                &.is-wishlist,
+                &.is-active,
+                &.is-added-to-compare,
+                &[aria-pressed="true"] {
+                    background-color: $sw-color-brand-primary;
+                    border: 1.5px solid $sw-color-brand-primary;
+                    color: $white;
+                    box-shadow: 0 4px 10px rgba(153, 16, 32, 0.25);
+
+                    .icon-wishlist-not-added,
+                    .wishlist-not-added {
+                        display: none;
+                    }
+
+                    .icon-wishlist-added,
+                    .wishlist-added {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: $white;
+                    }
+
+                    .icon,
                     svg {
-                        stroke: #ffffff;
-                        fill: #ffffff;
+                        color: $white !important;
+                    }
+
+                    &:hover {
+                        background-color: $zanders-color-primary-dark;
+                        border-color: $zanders-color-primary-dark;
+                        color: $white;
+                        box-shadow: 0 6px 14px rgba(122, 13, 26, 0.3);
                     }
                 }
             }
@@ -868,9 +954,9 @@
             .product-card-btn-add,
             .product-card-btn-buy {
                 flex: 0 0 auto;
-                background-color: #991020 !important;
-                border: 1px solid #991020 !important;
-                color: #ffffff !important;
+                background-color: $sw-color-brand-primary !important;
+                border: 1px solid $sw-color-brand-primary !important;
+                color: $white !important;
                 font-family: 'Roboto', sans-serif !important;
                 font-size: 16px !important;
                 font-weight: 500 !important;
@@ -884,9 +970,9 @@
                 transition: all 0.2s ease;
 
                 &:hover {
-                    background-color: #7c0c19 !important;
-                    border-color: #7c0c19 !important;
-                    color: #ffffff !important;
+                    background-color: $zanders-color-primary-dark !important;
+                    border-color: $zanders-color-primary-dark !important;
+                    color: $white !important;
                     box-shadow: 0 4px 10px rgba(153, 16, 32, 0.25);
                 }
             }
@@ -924,6 +1010,31 @@
                 flex-wrap: wrap;
                 gap: 10px;
             }
+
+            .product-card-secondary-prices {
+                flex-wrap: wrap;
+                gap: 6px 12px;
+            }
+
+            .product-card-action-buttons {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+        }
+    }
+
+    .cms-element-product-listing.is-view-simple,
+    .cms-element-product-listing.is-view-compact {
+        .product-box {
+            .product-card-bottom-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .product-card-action-buttons {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
         }
     }
 }
@@ -955,24 +1066,28 @@
             width: 100%;
             justify-content: center;
             padding-top: 8px;
-            border-top: 1px solid #e6e6e6;
+            border-top: 1px solid $zanders-gray-170;
         }
 
         .zanders-toolbar-left-controls {
             width: 100%;
+            flex-wrap: wrap;
             justify-content: space-between;
-            gap: 8px;
+            gap: 8px 10px;
+            min-width: 0;
         }
 
         .zanders-stock-toggle-btn {
             font-size: 11.5px;
+            white-space: normal;
+            text-align: right;
         }
 
         .zanders-toolbar-sort {
             width: 100%;
             justify-content: space-between;
             padding-top: 8px;
-            border-top: 1px solid #e6e6e6;
+            border-top: 1px solid $zanders-gray-170;
         }
     }
 
@@ -1007,7 +1122,7 @@
 
             .product-card-action-buttons {
                 width: 100%;
-                justify-content: stretch;
+                justify-content: flex-start;
 
                 .product-card-btn-add,
                 .product-card-btn-buy {
@@ -1045,7 +1160,7 @@
 
             .product-card-action-buttons {
                 width: 100%;
-                justify-content: stretch;
+                justify-content: flex-start;
 
                 .product-card-btn-add,
                 .product-card-btn-buy {

@@ -12,10 +12,12 @@
 }
 
 // 1. Page Header
-.zanders-cart-header {
+.zanders-cart-header,
+.zanders-cart-recs-header {
     margin-bottom: 24px;
 
-    .zanders-cart-title {
+    .zanders-cart-title,
+    .zanders-cart-recs-title {
         font-size: 49px;
         font-weight: 500;
         color: $sw-color-brand-primary;
@@ -38,8 +40,8 @@
 
 // 2. Empty Cart State
 .zanders-cart-empty {
-    background-color: #ffffff;
-    border: 1px solid #e6e6e6;
+    background-color: $white;
+    border: 1px solid $zanders-gray-170;
     border-top: 3px solid $sw-color-brand-primary;
     border-radius: 4px;
     padding: 48px 24px;
@@ -63,14 +65,14 @@
     .zanders-cart-empty-title {
         font-size: 20px;
         font-weight: 700;
-        color: #111111;
+        color: $zanders-gray-950;
         text-transform: uppercase;
         margin: 0 0 8px;
     }
 
     .zanders-cart-empty-text {
         font-size: 14px;
-        color: #666666;
+        color: $zanders-gray-650;
         margin: 0 0 22px;
     }
 
@@ -82,7 +84,7 @@
         background-color: $sw-color-brand-primary;
         border: 1px solid $sw-color-brand-primary;
         border-radius: 2px;
-        color: #ffffff;
+        color: $white;
         font-size: 13px;
         font-weight: 700;
         text-transform: uppercase;
@@ -93,7 +95,7 @@
         &:focus {
             background-color: $zanders-color-primary-dark;
             border-color: $zanders-color-primary-dark;
-            color: #ffffff;
+            color: $white;
         }
     }
 }
@@ -101,10 +103,10 @@
 // 3. Cart Line Items Table
 .zanders-cart-table-wrap {
     width: 100%;
-    border: 1px solid #ececec;
+    border: 1px solid $zanders-gray-140;
     border-radius: 2px;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: $white;
     margin-bottom: 18px;
 }
 
@@ -113,8 +115,8 @@
     border-collapse: collapse;
 
     thead {
-        background-color: #f2f2f2;
-        border-bottom: 1px solid #971020;
+        background-color: $zanders-gray-100;
+        border-bottom: 1px solid $zanders-color-primary-alt;
 
         th {
             padding: 16px 12px;
@@ -129,11 +131,11 @@
 
     tbody {
         tr.zanders-cart-row {
-            background-color: #ffffff;
-            border-bottom: 1px solid #ececec;
+            background-color: $white;
+            border-bottom: 1px solid $zanders-gray-140;
 
             &:nth-child(even) {
-                background-color: #f5f5f5;
+                background-color: $zanders-gray-70;
             }
 
             &:last-child {
@@ -146,7 +148,7 @@
                 font-size: 16px;
                 line-height: 19px;
                 font-weight: 400;
-                color: #000000;
+                color: $black;
             }
         }
     }
@@ -179,7 +181,7 @@
         width: 100px;
         height: 100px;
         padding: 0;
-        background-color: #ffffff;
+        background-color: $white;
         // border: 1px solid #e8e8e8;
         display: flex;
         align-items: center;
@@ -206,7 +208,7 @@
         line-height: 19px;
         font-weight: 400;
         text-transform: uppercase;
-        color: #000000;
+        color: $black;
         word-break: break-word;
     }
 
@@ -222,7 +224,7 @@
         font-size: 16px;
         line-height: 19px;
         font-weight: 400;
-        color: #000000;
+        color: $black;
         text-transform: uppercase;
         text-decoration: none;
 
@@ -236,16 +238,16 @@
         align-items: center;
         gap: 8px;
         padding: 8px;
-        background-color: #FFF9EB;
-        border: 2px solid #FFCA63;
+        background-color: $zanders-amber-50;
+        border: 2px solid $zanders-amber-350;
         border-radius: 2px;
         font-size: 12px;
         line-height: 14px;
-        color: #000000;
+        color: $black;
         cursor: pointer;
 
         &:hover {
-            border-color: #d6b656;
+            border-color: $zanders-amber-500;
         }
 
         svg {
@@ -258,9 +260,9 @@
         display: inline-flex;
         align-items: center;
         padding: 2px 7px;
-        background-color: #fff3cd;
-        border: 1px solid #ffeeba;
-        color: #856404;
+        background-color: $zanders-amber-75;
+        border: 1px solid $zanders-amber-125;
+        color: $zanders-amber-850;
         font-family: 'Poppins', sans-serif;
         font-size: 10px;
         font-weight: 700;
@@ -273,7 +275,7 @@
         font-size: 16px;
         line-height: 19px;
         font-weight: 400;
-        color: #000000;
+        color: $black;
     }
 
     .zanders-cart-qty-input {
@@ -284,9 +286,9 @@
         text-align: center;
         font-size: 13px;
         font-weight: 600;
-        color: #111111;
-        background-color: #ffffff;
-        border: 1px solid #cccccc;
+        color: $zanders-gray-950;
+        background-color: $white;
+        border: 1px solid $zanders-gray-300;
         border-radius: 2px;
         box-shadow: none;
 
@@ -300,7 +302,7 @@
         font-size: 16px;
         line-height: 19px;
         font-weight: 400;
-        color: #000000;
+        color: $black;
     }
 
     .zanders-cart-row-actions {
@@ -315,7 +317,7 @@
         height: 32px;
         padding: 8px;
         border: 0;
-        background: #FAFAFA;
+        background: $zanders-gray-30;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -354,7 +356,7 @@
         border: 0;
         border-radius: 50%;
         background-color: $sw-color-brand-primary;
-        color: #ffffff;
+        color: $white;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -407,7 +409,7 @@
         padding: 14px 32px;
         border-radius: 0px;
         border: 1px solid transparent;
-        color: #ffffff;
+        color: $white;
         font-size: 18px;
         line-height: 21px;
         font-weight: 500;
@@ -417,14 +419,14 @@
         transition: background-color 0.15s ease, border-color 0.15s ease;
 
         &--continue {
-            background-color: #559e2b;
-            border-color: #559e2b;
+            background-color: $zanders-olive-600;
+            border-color: $zanders-olive-600;
 
             &:hover,
             &:focus {
-                background-color: #468323;
-                border-color: #468323;
-                color: #ffffff;
+                background-color: $zanders-olive-700;
+                border-color: $zanders-olive-700;
+                color: $white;
             }
         }
 
@@ -436,19 +438,19 @@
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
             }
         }
 
         &--update {
-            background-color: #d8731c;
-            border-color: #d8731c;
+            background-color: $zanders-orange-600;
+            border-color: $zanders-orange-600;
 
             &:hover,
             &:focus {
-                background-color: #b85e12;
-                border-color: #b85e12;
-                color: #ffffff;
+                background-color: $zanders-orange-700;
+                border-color: $zanders-orange-700;
+                color: $white;
             }
         }
 
@@ -461,11 +463,10 @@
 
 // 5. Zanders Freight Policy Card
 .zanders-cart-freight-card {
-    background-color: #ffffff;
+    background-color: $white;
     border-radius: 0px;
     padding: 24px;
-    box-shadow: 2px 4px 28px 0px #00000014;
-
+    box-shadow: 2px 4px 28px 0px $zanders-shadow-md;
 
     .zanders-cart-freight-title {
         font-size: 32px;
@@ -479,13 +480,13 @@
     p {
         font-size: 20px;
         line-height: 23px;
-        color: #000000;
+        color: $black;
         margin: 0 0 19px;
     }
 
     .zanders-cart-freight-subhead {
         font-weight: 400;
-        color: #000000;
+        color: $black;
     }
 
     .zanders-cart-freight-list {
@@ -497,17 +498,17 @@
         font-size: 20px;
         line-height: 23px;
         font-weight: 400;
-        color: #000000;
+        color: $black;
     }
 }
 
 // 6. Right Sidebar SUMMARY Card
 .zanders-cart-summary-card {
-    background-color: #ffffff;
+    background-color: $white;
 
     .zanders-cart-summary-header {
-        background-color: #343434;
-        color: #ffffff;
+        background-color: $zanders-gray-800;
+        color: $white;
         font-size: 16px;
         line-height: 19px;
         font-weight: 500;
@@ -520,7 +521,7 @@
         display: flex;
         flex-direction: column;
         gap: 4px;
-        background-color: #F8F8F8;
+        background-color: $zanders-gray-50;
         padding: 20px 8px;
     }
 
@@ -530,10 +531,10 @@
         justify-content: space-between;
         gap: 12px;
         padding: 12px 8px;
-        background-color: #E3E3E3;
+        background-color: $zanders-gray-200;
         font-size: 16px;
         line-height: 19px;
-        color: #7A7A7A;
+        color: $zanders-gray-525;
 
         .zanders-cart-summary-label {
             font-weight: 500;
@@ -542,7 +543,7 @@
 
         .zanders-cart-summary-val {
             font-weight: 600;
-            color: #7A7A7A;
+            color: $zanders-gray-525;
             white-space: nowrap;
         }
 
@@ -566,7 +567,7 @@
         background-color: $sw-color-brand-primary;
         border: 1px solid $sw-color-brand-primary;
         border-radius: 0px;
-        color: #ffffff;
+        color: $white;
         font-size: 16px;
         line-height: 19px;
         font-weight: 500;
@@ -580,7 +581,7 @@
         &:focus {
             background-color: $zanders-color-primary-dark;
             border-color: $zanders-color-primary-dark;
-            color: #ffffff;
+            color: $white;
             box-shadow: none;
         }
     }
@@ -588,7 +589,7 @@
 
 .zanders-cart-summary-cta-wrap {
     padding: 0 8px 20px;
-    background: #F8F8F8;
+    background: $zanders-gray-50;
 }
 
 // 7. Bottom "YOU MIGHT ALSO LIKE:" Recommendations Section
@@ -598,49 +599,129 @@
     .zanders-cart-recs-header {
         display: flex;
         align-items: center;
+        gap: 20px;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding-bottom: 10px;
-        margin-bottom: 22px;
-        border-bottom: 2px solid $sw-color-brand-primary;
+        padding-bottom: 16px;
+        border-bottom: 4px solid $sw-color-brand-primary;
     }
 
     .zanders-cart-recs-title {
-        font-family: 'Poppins', sans-serif;
-        font-size: 24px;
-        font-weight: 700;
-        color: $sw-color-brand-primary;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        margin: 0;
-        line-height: 1.2;
+        flex: 1;
     }
 
     .zanders-cart-recs-stock-btn {
-        padding: 7px 16px;
+        padding: 12px 24px;
         background-color: $sw-color-brand-primary;
         border: 1px solid $sw-color-brand-primary;
-        border-radius: 2px;
-        color: #ffffff;
-        font-family: 'Poppins', sans-serif;
-        font-size: 11.5px;
-        font-weight: 700;
+        color: $white;
+        font-size: 16px;
+        line-height: 19px;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
         box-shadow: none;
 
         &:hover,
         &:focus {
             background-color: $zanders-color-primary-dark;
             border-color: $zanders-color-primary-dark;
-            color: #ffffff;
+            color: $white;
             box-shadow: none;
         }
 
         &.is-active {
-            background-color: #222222;
-            border-color: #222222;
+            background-color: $zanders-color-dark-text;
+            border-color: $zanders-color-dark-text;
+        }
+    }
+
+    .zanders-cart-recs-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .zanders-cart-recs-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .zanders-cart-recs-arrow {
+        width: 45px;
+        height: 45px;
+        padding: 0;
+        border-radius: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+        svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        &--prev {
+            background-color: $white;
+            border: 1px solid $black;
+            color: $zanders-color-dark-bg;
+
+            &:hover:not(:disabled) {
+                border-color: $sw-color-brand-primary;
+                color: $sw-color-brand-primary;
+            }
+        }
+
+        &--next {
+            background-color: $sw-color-brand-primary;
+            border: 1px solid $sw-color-brand-primary;
+            color: $white;
+
+            &:hover:not(:disabled) {
+                background-color: $zanders-color-primary-dark;
+                border-color: $zanders-color-primary-dark;
+            }
+        }
+
+        &.is-disabled,
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    .zanders-cart-recs-grid {
+        position: relative;
+    }
+
+    .zanders-cart-recs-track {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 4px 2px 12px;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .zanders-cart-recs-slide {
+        flex: 0 0 calc(25% - 12px);
+        max-width: calc(25% - 12px);
+        min-width: 240px;
+        scroll-snap-align: start;
+        display: flex;
+        align-items: stretch;
+
+        .product-box {
+            width: 100%;
+            height: 100%;
         }
     }
 
@@ -649,9 +730,61 @@
     }
 }
 
+.zanders-cart-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba($zanders-slate-900, 0.45);
+    backdrop-filter: blur(2px);
+
+    &.is-active {
+        display: flex;
+    }
+
+    .zanders-cart-loader-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        min-width: 240px;
+        padding: 26px 32px;
+        background-color: $white;
+        border: 1px solid $zanders-slate-200;
+        border-radius: 6px;
+        box-shadow: 0 12px 32px rgba($zanders-slate-900, 0.18);
+        text-align: center;
+    }
+
+    .spinner-border {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-width: 0.24em;
+        color: $sw-color-brand-primary;
+    }
+
+    .zanders-cart-loader-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: $zanders-slate-800;
+        letter-spacing: 0.2px;
+    }
+}
+
 // =============================================================================
 // Responsive Adjustments (Standard Shopware Breakpoints — Single Block Each)
 // =============================================================================
+
+@include media-breakpoint-down(xl) {
+    .zanders-cart-recs-slide {
+        flex: 0 0 calc(33.333% - 11px);
+        max-width: calc(33.333% - 11px);
+        min-width: 230px;
+    }
+}
 
 @include media-breakpoint-down(lg) {
     .zanders-cart-header .zanders-cart-title {
@@ -670,6 +803,12 @@
 
     .zanders-cart-recs .zanders-cart-recs-title {
         font-size: 20px;
+    }
+
+    .zanders-cart-recs-slide {
+        flex: 0 0 calc(50% - 8px);
+        max-width: calc(50% - 8px);
+        min-width: 220px;
     }
 }
 
@@ -697,8 +836,8 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
+            background-color: $white;
+            border: 1px solid $zanders-cool-gray-200;
             border-radius: 6px;
             padding: 14px;
             gap: 10px 14px;
@@ -712,12 +851,32 @@
         }
 
         .zanders-cart-col-thumb {
+            order: 1;
             flex: 0 0 72px;
+            align-self: flex-start;
         }
 
         .zanders-cart-col-name {
+            order: 2;
             flex: 1 1 calc(100% - 88px);
             min-width: 0;
+            align-self: flex-start;
+        }
+
+        .zanders-cart-col-sku {
+            order: 3;
+        }
+
+        .zanders-cart-col-price {
+            order: 4;
+        }
+
+        .zanders-cart-col-qty {
+            order: 5;
+        }
+
+        .zanders-cart-col-total {
+            order: 6;
         }
 
         .zanders-cart-col-sku,
@@ -729,12 +888,12 @@
             justify-content: space-between;
             gap: 8px;
             font-size: 13px;
-            padding-top: 8px;
-            border-top: 1px solid #f1f5f9;
+            padding: 3px 0;
+            border-top: 0;
 
             &::before {
-                content: attr(data-label) ':';
-                font-weight: 600;
+                content: attr(data-label);
+                font-weight: 500;
                 color: $sw-color-brand-primary;
             }
         }
@@ -754,18 +913,23 @@
 
         .zanders-cart-qty-input {
             margin: 0;
-            width: 60px;
-            height: 32px;
+            width: 56px;
+            height: 30px;
+            background-color: $zanders-gray-70;
+            border: 0;
+            border-bottom: 1.5px solid $black;
+            border-radius: 0;
         }
 
         .zanders-cart-col-actions {
+            order: 7;
             flex: 1 1 100%;
             display: flex;
             align-items: center;
             justify-content: flex-end;
             gap: 10px;
-            padding-top: 8px;
-            border-top: 1px solid #f1f5f9;
+            padding-top: 4px;
+            border-top: 0;
             margin-left: 0;
         }
     }
@@ -809,7 +973,8 @@
         .zanders-cart-col-total {
             flex: 1 1 100%;
             min-width: 0;
-            padding: 6px 0;
+            padding: 3px 0;
+            border-top: 0;
         }
     }
 
@@ -830,6 +995,7 @@
     }
 
     .zanders-cart-summary-card {
+
         .zanders-cart-summary-header,
         .zanders-cart-summary-body {
             padding: 14px 16px;
@@ -850,6 +1016,7 @@
 
     .zanders-cart-recs {
         margin-top: 32px;
+        position: relative;
 
         .zanders-cart-recs-header {
             flex-direction: column;
@@ -860,9 +1027,39 @@
             font-size: 18px;
         }
 
+        .zanders-cart-recs-controls {
+            width: 100%;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+        }
+
         .zanders-cart-recs-stock-btn {
+            flex: 1 1 auto;
             width: 100%;
             text-align: center;
+            font-size: 11px;
+            padding: 7px 10px;
         }
+
+        .zanders-cart-recs-arrow {
+            position: absolute;
+            top: 56%;
+            transform: translateY(-50%);
+            z-index: 4;
+
+            &--prev {
+                left: 6px;
+            }
+
+            &--next {
+                right: 6px;
+            }
+        }
+    }
+
+    .zanders-cart-recs-slide {
+        flex: 0 0 100%;
+        max-width: 100%;
+        min-width: 0;
     }
 }

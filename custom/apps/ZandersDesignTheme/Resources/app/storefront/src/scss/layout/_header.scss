@@ -46,7 +46,7 @@ The header contains the shop logo, the search form and various actions like the 
     align-items: center;
     justify-content: center;
     padding: 6px;
-    border: 2px solid #000000;
+    border: 2px solid $black;
     border-radius: 50px;
     position: relative;
     transition: border-color 0.2s ease, transform 0.2s ease;
@@ -102,14 +102,13 @@ The header contains the shop logo, the search form and various actions like the 
     }
 }
 
-
 .header-search-input {
     display: flex;
     align-items: center;
     border: 0;
     background-color: transparent;
     padding: 0;
-    color: #000000;
+    color: $black;
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
@@ -121,7 +120,7 @@ The header contains the shop logo, the search form and various actions like the 
     }
 
     &::placeholder {
-        color: #000000;
+        color: $black;
     }
 }
 
@@ -144,7 +143,7 @@ header .header-search-btn,
 
     .input-group {
         position: relative;
-        background-color: #E3E3E3;
+        background-color: $zanders-gray-200;
         padding: 9px 16px;
         align-items: center;
 
@@ -162,7 +161,7 @@ header .header-search-btn,
 }
 
 .nav-item .nav-link {
-    color: #ffffff;
+    color: $white;
 }
 
 .header-cart-mobile-wrap {
@@ -177,7 +176,7 @@ header .header-search-btn,
     font-size: 10px;
     line-height: 12px;
     font-weight: 500;
-    color: #777777;
+    color: $zanders-gray-575;
     margin-top: 3px;
 }
 
@@ -224,8 +223,13 @@ header .header-search-btn,
     }
 
     .header-logo-picture {
-        max-width: 170px;
+        max-width: 135px;
         min-width: 0;
+
+        img {
+            max-height: 44px;
+            width: auto;
+        }
     }
 
     .header-actions-col {
@@ -239,7 +243,7 @@ header .header-search-btn,
         width: 34px;
         height: 34px;
         margin-right: 0;
-        border: 1.5px solid #888888;
+        border: 1.5px solid $zanders-gray-475;
         padding: 6px;
 
         svg {
@@ -247,7 +251,7 @@ header .header-search-btn,
             height: 17px;
 
             path {
-                fill: #777777;
+                fill: $zanders-gray-575;
             }
         }
     }
@@ -275,7 +279,7 @@ header .header-search-btn,
 
     .header-search-col {
         padding-top: 6px;
-        border-top: 1px solid #f0f0f0;
+        border-top: 1px solid $zanders-gray-120;
     }
 
     .header-search {
@@ -284,30 +288,47 @@ header .header-search-btn,
         margin: 0;
 
         .input-group {
-            background-color: #f5f5f5;
-            padding: 9px 14px;
+            background-color: $zanders-gray-70;
+            padding: 7px 12px;
+            height: auto;
+            min-height: 0;
             border-radius: 3px;
+            display: flex;
+            align-items: center;
 
             .header-search-icon {
-                width: 24px;
-                height: 24px;
-                margin-right: 12px;
+                width: 18px;
+                height: 18px;
+                margin-right: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
 
                 svg {
-                    width: 20px;
-                    height: 20px;
+                    width: 16px;
+                    height: 16px;
+                    display: block;
                 }
             }
         }
     }
 
-    .header-search-input {
-        font-size: 14px;
-        line-height: 18px;
-        color: #333333;
+    .header-search-input,
+    .header-search .header-search-input.form-control {
+        display: block;
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        height: 24px;
+        min-height: 24px;
+        font-size: 13.5px;
+        line-height: 24px;
+        color: $zanders-color-dark-bg;
 
         &::placeholder {
-            color: #888888;
+            color: $zanders-gray-475;
         }
     }
 }
@@ -319,7 +340,12 @@ header .header-search-btn,
     }
 
     .header-logo-picture {
-        max-width: clamp(125px, 38vw, 155px);
+        max-width: clamp(95px, 30vw, 120px);
+
+        img {
+            max-height: 60px;
+            width: auto;
+        }
     }
 
     .header-cart-icon {
@@ -347,23 +373,28 @@ header .header-search-btn,
 
     .header-search {
         .input-group {
-            padding: 8px 12px;
+            padding: 6px 10px;
+            height: auto;
+            min-height: 0;
 
             .header-search-icon {
-                width: 22px;
-                height: 22px;
-                margin-right: 10px;
+                width: 16px;
+                height: 16px;
+                margin-right: 8px;
 
                 svg {
-                    width: 18px;
-                    height: 18px;
+                    width: 15px;
+                    height: 15px;
                 }
             }
         }
     }
 
-    .header-search-input {
-        font-size: clamp(12.5px, 3.4vw, 13.5px);
-        line-height: 17px;
+    .header-search-input,
+    .header-search .header-search-input.form-control {
+        height: 22px;
+        min-height: 22px;
+        font-size: 13px;
+        line-height: 22px;
     }
 }

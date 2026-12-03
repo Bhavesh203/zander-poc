@@ -49,8 +49,8 @@
         gap: 14px;
         padding: 14px 18px;
         margin: 0 0 24px;
-        background-color: #f7f7f7;
-        border: 1px solid #e4e4e4;
+        background-color: $zanders-gray-60;
+        border: 1px solid $zanders-gray-190;
         border-radius: 4px;
     }
 
@@ -83,21 +83,21 @@
         }
 
         &--print {
-            background-color: #ffffff;
-            border: 1px solid #cccccc;
-            color: #222222;
+            background-color: $white;
+            border: 1px solid $zanders-gray-300;
+            color: $zanders-color-dark-text;
 
             &:hover,
             &:focus {
-                background-color: #222222;
-                border-color: #222222;
-                color: #ffffff;
+                background-color: $zanders-color-dark-text;
+                border-color: $zanders-color-dark-text;
+                color: $white;
                 box-shadow: none;
             }
         }
 
         &--clear {
-            background-color: #ffffff;
+            background-color: $white;
             border: 1px solid $sw-color-brand-primary;
             color: $sw-color-brand-primary;
 
@@ -105,7 +105,7 @@
             &:focus {
                 background-color: $sw-color-brand-primary;
                 border-color: $sw-color-brand-primary;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -123,8 +123,8 @@
             margin: 0;
             width: 42px;
             height: 22px;
-            background-color: #d4d4d4;
-            border-color: #c2c2c2;
+            background-color: $zanders-color-border;
+            border-color: $zanders-gray-325;
             cursor: pointer;
             box-shadow: none;
             transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -143,7 +143,7 @@
         .form-check-label {
             font-size: 13.5px;
             font-weight: 500;
-            color: #222222;
+            color: $zanders-color-dark-text;
             cursor: pointer;
             user-select: none;
             margin: 0;
@@ -153,8 +153,8 @@
 
 // 3. Branded Empty Compare State
 .zanders-comparison-table .zanders-compare-empty {
-    background-color: #ffffff;
-    border: 1px solid #e6e6e6;
+    background-color: $white;
+    border: 1px solid $zanders-gray-170;
     border-radius: 4px;
     padding: 56px 24px;
     text-align: center;
@@ -177,7 +177,7 @@
     .zanders-compare-empty-title {
         font-size: 20px;
         font-weight: 700;
-        color: #111111;
+        color: $zanders-gray-950;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         margin: 0 0 8px;
@@ -185,7 +185,7 @@
 
     .zanders-compare-empty-text {
         font-size: 14px;
-        color: #666666;
+        color: $zanders-gray-650;
         margin: 0 0 24px;
         line-height: 1.6;
     }
@@ -196,7 +196,7 @@
         justify-content: center;
         background-color: $sw-color-brand-primary;
         border: 1px solid $sw-color-brand-primary;
-        color: #ffffff;
+        color: $white;
         font-size: 13px;
         font-weight: 700;
         text-transform: uppercase;
@@ -210,7 +210,7 @@
         &:focus {
             background-color: $zanders-color-primary-dark;
             border-color: $zanders-color-primary-dark;
-            color: #ffffff;
+            color: $white;
             box-shadow: none;
         }
     }
@@ -222,22 +222,22 @@
     max-width: 100%;
     overflow-x: auto;
     border-radius: 4px;
-    background-color: #ffffff;
+    background-color: $white;
 
     .table.table-bordered.zanders-compare-table {
         margin-bottom: 0;
-        border: 1px solid #e2e2e2;
+        border: 1px solid $zanders-gray-205;
         border-collapse: separate;
         border-spacing: 0;
         min-width: 680px;
         table-layout: fixed;
-        background-color: #ffffff;
+        background-color: $white;
 
         th,
         td {
             border: 0;
-            border-bottom: 1px solid #e6e6e6;
-            border-right: 1px solid #e6e6e6;
+            border-bottom: 1px solid $zanders-gray-170;
+            border-right: 1px solid $zanders-gray-170;
             padding: 13px 16px;
             vertical-align: middle;
             font-size: 13.5px;
@@ -254,7 +254,7 @@
                 left: 0;
                 z-index: 10;
                 width: 200px;
-                border-right: 1px solid #dcdcdc;
+                border-right: 1px solid $zanders-gray-250;
                 box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04);
 
                 &::before {
@@ -265,16 +265,16 @@
 
         // Table Header Row (Clean Product Summary Cards)
         thead {
-            background-color: #ffffff;
+            background-color: $white;
 
             td {
-                background-color: #ffffff;
+                background-color: $white;
                 vertical-align: top;
                 padding: 16px 14px 14px;
                 border-bottom: 2px solid $sw-color-brand-primary;
 
                 &.zanders-compare-corner-cell {
-                    background-color: #fafafa;
+                    background-color: $zanders-gray-30;
                     vertical-align: middle;
                     text-align: center;
                 }
@@ -287,9 +287,9 @@
             &#specification {
                 > tr:first-child {
                     th {
-                        background-color: #f3f3f3;
-                        border-top: 1px solid #e2e2e2;
-                        border-bottom: 1px solid #dcdcdc;
+                        background-color: $zanders-gray-90;
+                        border-top: 1px solid $zanders-gray-205;
+                        border-bottom: 1px solid $zanders-gray-250;
                         padding: 12px 16px;
 
                         &:first-child {
@@ -320,25 +320,25 @@
                 // Attribute Data Rows
                 > tr.property {
                     th {
-                        background-color: #fafafa;
-                        color: #222222;
+                        background-color: $zanders-gray-30;
+                        color: $zanders-color-dark-text;
                         font-weight: 600;
                         font-size: 13px;
                         text-align: left;
                     }
 
                     td {
-                        background-color: #ffffff;
+                        background-color: $white;
                         text-align: center;
-                        color: #444444;
+                        color: $zanders-gray-750;
                     }
 
                     &:nth-child(even) td {
-                        background-color: #fcfcfc;
+                        background-color: $zanders-gray-10;
                     }
 
                     &:hover td {
-                        background-color: #f8f5f5;
+                        background-color: $zanders-color-rose-muted;
                     }
                 }
             }
@@ -358,12 +358,12 @@
             // Bottom Action Row (Single Add to Cart / Details Location)
             &.zanders-compare-footer-actions {
                 th {
-                    background-color: #fafafa;
+                    background-color: $zanders-gray-30;
                     border-bottom: 0;
                 }
 
                 td {
-                    background-color: #fafafa;
+                    background-color: $zanders-gray-30;
                     border-bottom: 0;
                     padding: 16px 14px;
                     text-align: center;
@@ -387,7 +387,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: #555555;
+        color: $zanders-gray-700;
     }
 
     .zanders-compare-corner-count {
@@ -399,7 +399,7 @@
         padding: 0 10px;
         border-radius: 999px;
         background-color: $sw-color-brand-primary;
-        color: #ffffff;
+        color: $white;
         font-size: 13.5px;
         font-weight: 700;
     }
@@ -423,9 +423,9 @@
             height: 26px;
             padding: 0;
             border-radius: 50%;
-            background-color: #f0f0f0;
-            border: 1px solid #dedede;
-            color: #555555;
+            background-color: $zanders-gray-120;
+            border: 1px solid $zanders-gray-225;
+            color: $zanders-gray-700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -436,7 +436,7 @@
             &:focus {
                 background-color: $sw-color-brand-primary;
                 border-color: $sw-color-brand-primary;
-                color: #ffffff;
+                color: $white;
                 transform: scale(1.08);
                 box-shadow: 0 2px 6px rgba(153, 16, 32, 0.25);
             }
@@ -450,7 +450,7 @@
             justify-content: center;
             margin-bottom: 10px;
             padding: 4px;
-            background-color: #ffffff;
+            background-color: $white;
 
             .product-image-link {
                 width: 100%;
@@ -489,7 +489,7 @@
             font-size: 13.5px;
             font-weight: 700;
             line-height: 1.35;
-            color: #111111;
+            color: $zanders-gray-950;
             text-transform: uppercase;
             text-decoration: none;
             margin: 0 0 8px;
@@ -513,17 +513,17 @@
         }
 
         .zanders-compare-sku {
-            color: #666666;
+            color: $zanders-gray-650;
             word-break: break-word;
 
             .zanders-compare-meta-label {
                 font-weight: 500;
-                color: #777777;
+                color: $zanders-gray-575;
             }
 
             .zanders-compare-meta-value {
                 font-weight: 600;
-                color: #222222;
+                color: $zanders-color-dark-text;
             }
         }
 
@@ -540,13 +540,13 @@
             line-height: 1.4;
 
             &--in {
-                background-color: #edf7f0;
-                color: #1b7a3d;
+                background-color: $zanders-green-75;
+                color: $zanders-green-650;
             }
 
             &--out {
-                background-color: #f3f3f3;
-                color: #777777;
+                background-color: $zanders-gray-90;
+                color: $zanders-gray-575;
             }
         }
 
@@ -566,20 +566,20 @@
             align-items: center;
             gap: 4px;
             padding: 2px 8px;
-            background-color: #f5f5f5;
-            border: 1px solid #e5e5e5;
+            background-color: $zanders-gray-70;
+            border: 1px solid $zanders-gray-180;
             border-radius: 3px;
             font-size: 11.5px;
             line-height: 1.35;
             color: $zanders-color-dark-bg;
 
             .zanders-compare-variant-group {
-                color: #666666;
+                color: $zanders-gray-650;
                 font-weight: 500;
             }
 
             .zanders-compare-variant-option {
-                color: #111111;
+                color: $zanders-gray-950;
                 font-weight: 600;
             }
         }
@@ -589,7 +589,7 @@
             width: 100%;
             margin-top: auto;
             padding-top: 10px;
-            border-top: 1px solid #efefef;
+            border-top: 1px solid $zanders-color-light-bg;
             font-size: 19px;
             font-weight: 700;
             color: $sw-color-brand-primary;
@@ -609,7 +609,7 @@
             width: 100%;
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
-            color: #ffffff;
+            color: $white;
             font-family: 'Poppins', sans-serif;
             font-size: 12.5px;
             font-weight: 700;
@@ -624,7 +624,7 @@
             &:focus {
                 background-color: $zanders-color-primary-dark;
                 border-color: $zanders-color-primary-dark;
-                color: #ffffff;
+                color: $white;
                 box-shadow: none;
             }
         }
@@ -634,14 +634,14 @@
 // 5. Compare Offcanvas Drawer Styling (Classic Zanders B2B Design)
 .offcanvas:has(.zanders-compare-offcanvas) {
     font-family: 'Poppins', sans-serif;
-    background-color: #ffffff;
-    border-left: 1px solid #e0e0e0;
+    background-color: $white;
+    border-left: 1px solid $zanders-gray-215;
 
     .offcanvas-body {
         padding: 16px;
         display: flex;
         flex-direction: column;
-        background-color: #ffffff;
+        background-color: $white;
     }
 }
 
@@ -650,7 +650,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 18px 20px;
-    background-color: #ffffff;
+    background-color: $white;
     border-bottom: 2px solid $sw-color-brand-primary;
 
     .zanders-compare-drawer-title-group {
@@ -664,7 +664,7 @@
         font-family: 'Poppins', sans-serif;
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
+        color: $zanders-slate-900;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         margin: 0;
@@ -722,8 +722,8 @@
     }
 
     .zanders-compare-offcanvas-card {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
+        background-color: $white;
+        border: 1px solid $zanders-slate-200;
         border-radius: 6px !important;
         padding: 14px;
         margin: 0;
@@ -731,7 +731,7 @@
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
         &:hover {
-            border-color: #cbd5e1;
+            border-color: $zanders-slate-300;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07) !important;
         }
 
@@ -747,8 +747,8 @@
             height: 68px;
             padding: 4px;
             border-radius: 4px !important;
-            border: 1px solid #f1f5f9;
-            background-color: #ffffff;
+            border: 1px solid $zanders-slate-100;
+            background-color: $white;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -794,7 +794,7 @@
             font-size: 12.5px;
             font-weight: 700;
             line-height: 1.38;
-            color: #0f172a;
+            color: $zanders-slate-900;
             text-transform: uppercase;
             text-decoration: none;
             transition: color 0.15s ease;
@@ -813,7 +813,7 @@
             border-radius: 4px !important;
             background-color: transparent !important;
             border: none !important;
-            color: #94a3b8 !important;
+            color: $zanders-slate-400 !important;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -831,7 +831,7 @@
 
             &:hover,
             &:focus {
-                background-color: #fef2f2 !important;
+                background-color: $zanders-color-red-50 !important;
                 border: none !important;
                 color: $sw-color-brand-primary !important;
                 box-shadow: none !important;
@@ -850,18 +850,18 @@
             gap: 3px;
             padding: 2px 7px;
             border-radius: 3px !important;
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: $zanders-slate-50;
+            border: 1px solid $zanders-slate-200;
             font-size: 10.5px;
             line-height: 1.35;
 
             .zanders-compare-offcanvas-pill-group {
-                color: #64748b;
+                color: $zanders-slate-500;
                 font-weight: 500;
             }
 
             .zanders-compare-offcanvas-pill-val {
-                color: #0f172a;
+                color: $zanders-slate-900;
                 font-weight: 600;
             }
         }
@@ -877,7 +877,7 @@
 
         .zanders-compare-offcanvas-sku {
             font-size: 11.5px;
-            color: #64748b;
+            color: $zanders-slate-500;
             font-weight: 500;
         }
 
@@ -889,7 +889,7 @@
 
         .zanders-compare-offcanvas-wishlist-row {
             padding-top: 6px;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid $zanders-slate-100;
             margin-top: 4px;
         }
 
@@ -905,7 +905,7 @@
             border: 0 !important;
             border-radius: 0 !important;
             background: transparent !important;
-            color: #475569;
+            color: $zanders-slate-600;
             font-size: 11.5px;
             font-weight: 600;
             white-space: nowrap !important;
@@ -947,7 +947,7 @@
     .zanders-compare-offcanvas-empty {
         text-align: center;
         padding: 48px 16px;
-        color: #64748b;
+        color: $zanders-slate-500;
         font-size: 13px;
 
         .zanders-compare-offcanvas-empty-icon {
@@ -970,12 +970,12 @@
     .zanders-compare-offcanvas-actions {
         margin-top: auto;
         padding-top: 16px;
-        border-top: 1px solid #e2e8f0;
-        background-color: #ffffff;
+        border-top: 1px solid $zanders-slate-200;
+        background-color: $white;
 
         .zanders-compare-offcanvas-hint {
             font-size: 12px;
-            color: #64748b;
+            color: $zanders-slate-500;
             text-align: center;
             margin: 0 0 12px;
         }
@@ -993,7 +993,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            color: #64748b !important;
+            color: $zanders-slate-500 !important;
             background: transparent !important;
             border: none !important;
             padding: 8px 4px !important;
@@ -1036,22 +1036,22 @@
             &.btn-primary {
                 background-color: $sw-color-brand-primary !important;
                 border: 1px solid $sw-color-brand-primary !important;
-                color: #ffffff !important;
+                color: $white !important;
 
                 &:hover,
                 &:focus {
-                    background-color: #7c0d1a !important;
-                    border-color: #7c0d1a !important;
-                    color: #ffffff !important;
+                    background-color: $zanders-color-primary-darker !important;
+                    border-color: $zanders-color-primary-darker !important;
+                    color: $white !important;
                     box-shadow: 0 4px 12px rgba(153, 16, 32, 0.25) !important;
                 }
             }
 
             &.btn-light,
             &.disabled {
-                background-color: #e2e8f0 !important;
-                border: 1px solid #e2e8f0 !important;
-                color: #94a3b8 !important;
+                background-color: $zanders-slate-200 !important;
+                border: 1px solid $zanders-slate-200 !important;
+                color: $zanders-slate-400 !important;
                 cursor: not-allowed;
                 pointer-events: none;
             }
@@ -1072,8 +1072,8 @@
         padding: 0;
         border-radius: 50%;
         background-color: $sw-color-brand-primary;
-        border: 2px solid #ffffff;
-        color: #ffffff;
+        border: 2px solid $white;
+        color: $white;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1083,7 +1083,7 @@
         &:hover,
         &:focus {
             background-color: $zanders-color-primary-dark;
-            color: #ffffff;
+            color: $white;
             transform: translateY(-2px);
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
         }
@@ -1097,12 +1097,12 @@
         height: 22px;
         padding: 0 5px;
         border-radius: 999px;
-        background-color: #111111;
-        color: #ffffff;
+        background-color: $zanders-gray-950;
+        color: $white;
         font-size: 11px;
         font-weight: 700;
         line-height: 20px;
-        border: 1.5px solid #ffffff;
+        border: 1.5px solid $white;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1175,7 +1175,7 @@
 
         .zanders-compare-toolbar-toggle {
             padding-top: 10px;
-            border-top: 1px solid #e4e4e4;
+            border-top: 1px solid $zanders-gray-190;
         }
 
         .zanders-compare-switch .form-check-label {
@@ -1309,7 +1309,7 @@
     body.is-ctl-compareproduct {
         padding: 0;
         margin: 0;
-        background-color: #ffffff;
+        background-color: $white;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
 
@@ -1369,7 +1369,7 @@
             .zanders-compare-print-subtitle {
                 font-family: 'Poppins', sans-serif;
                 font-size: 10px;
-                color: #666666;
+                color: $zanders-gray-650;
                 margin-top: 2px;
             }
         }
@@ -1384,7 +1384,7 @@
                 min-width: 0;
                 table-layout: fixed;
                 border-collapse: collapse;
-                border: 1px solid #cccccc;
+                border: 1px solid $zanders-gray-300;
 
                 tr {
                     break-inside: avoid;
@@ -1393,18 +1393,18 @@
 
                 th,
                 td {
-                    border: 1px solid #d4d4d4;
+                    border: 1px solid $zanders-color-border;
                     padding: 6px 8px;
                     font-size: 10px;
                     line-height: 1.35;
-                    color: #222222;
+                    color: $zanders-color-dark-text;
                     word-break: break-word;
 
                     &:first-child {
                         position: static;
                         width: 17%;
                         box-shadow: none;
-                        border-right: 1px solid #cccccc;
+                        border-right: 1px solid $zanders-gray-300;
                     }
                 }
 
@@ -1416,7 +1416,7 @@
                         border-bottom: 2px solid $sw-color-brand-primary;
 
                         &.zanders-compare-corner-cell {
-                            background-color: #f7f7f7;
+                            background-color: $zanders-gray-60;
                         }
                     }
                 }
@@ -1426,7 +1426,7 @@
                     &#specification {
                         > tr:first-child {
                             th {
-                                background-color: #f2f2f2;
+                                background-color: $zanders-gray-100;
                                 padding: 6px 8px;
                             }
 
@@ -1442,12 +1442,12 @@
 
                         > tr.property {
                             th {
-                                background-color: #fafafa;
+                                background-color: $zanders-gray-30;
                                 font-size: 10px;
                             }
 
                             td {
-                                background-color: #ffffff;
+                                background-color: $white;
                             }
                         }
                     }

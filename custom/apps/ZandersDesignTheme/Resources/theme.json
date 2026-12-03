@@ -222,6 +222,23 @@
           "en-GB": "Show or hide the Buy Now button on product cards and quick view modals.",
           "de-DE": "Sofort-Kaufen-Button auf Produktkarten und im Schnellansicht-Modal anzeigen oder ausblenden."
         }
+      },
+      "zanders-modern-product-card": {
+        "scss": false,
+        "type": "switch",
+        "tab": "zandersSettings",
+        "block": "zandersLayout",
+        "order": 500,
+        "value": false,
+        "editable": true,
+        "label": {
+          "en-GB": "Use Modern Product Card Design (v2)",
+          "de-DE": "Modernes Produktkarten-Design (v2) verwenden"
+        },
+        "helpText": {
+          "en-GB": "Switch between the Classic Zanders product card and the Modern rounded card with floating action pills and stock badges.",
+          "de-DE": "Wechselt zwischen der klassischen Zanders-Produktkarte und dem modernen Karten-Design mit schwebenden Aktions-Buttons und Lagerstatus-Badge."
+        }
       }
     }
   }

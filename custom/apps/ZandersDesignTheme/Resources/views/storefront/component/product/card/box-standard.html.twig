@@ -1,5 +1,13 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
 
+{% block component_product_box %}
+    {% if theme_config('zanders-modern-product-card') and layout != 'wishlist' %}
+        {% sw_include '@Storefront/storefront/component/product/card/box-standard-modern.html.twig' %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
 {% block component_product_box_badges %}
 {# Badges hidden for clean card design matching reference #}
 {% endblock %}
@@ -31,23 +39,20 @@
 </div>
 {% endblock %}
 
-{% block component_product_box_rating %}
-    {% if config('core.listing.showReview') %}
-        <div class="product-rating">
-            {% if product.ratingAverage %}
-                {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
-                    points: product.ratingAverage,
-                    style: 'text-primary'
-                } %}
-            {% endif %}
-        </div>
-    {% endif %}
-{% endblock %}
+{% block component_product_box_rating %}{% endblock %}
 
 {% block component_product_box_name %}
 <a href="{{ seoUrl('frontend.detail.page', routeArguments) }}" title="{{ name }}" class="product-name">
     {{ name }}
 </a>
+{% if config('core.listing.showReview') %}
+    <div class="product-rating">
+        {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+            points: product.ratingAverage ?: 0,
+            style: 'text-primary'
+        } %}
+    </div>
+{% endif %}
 {% endblock %}
 
 {% block component_product_box_variant_characteristics %}

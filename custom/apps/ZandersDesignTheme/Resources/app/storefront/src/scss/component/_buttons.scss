@@ -53,27 +53,27 @@
 .btn-primary {
     background-color: $sw-color-brand-primary;
     border: 1px solid $sw-color-brand-primary;
-    color: #ffffff;
+    color: $white;
 
     &:hover,
     &:focus {
         background-color: $zanders-color-primary-dark;
         border-color: $zanders-color-primary-dark;
-        color: #ffffff;
+        color: $white;
         box-shadow: none;
     }
 }
 
 .btn-secondary {
-    background-color: #333333;
-    border: 1px solid #333333;
-    color: #ffffff;
+    background-color: $zanders-color-dark-bg;
+    border: 1px solid $zanders-color-dark-bg;
+    color: $white;
 
     &:hover,
     &:focus {
-        background-color: #1a1a1a;
-        border-color: #1a1a1a;
-        color: #ffffff;
+        background-color: $zanders-gray-900;
+        border-color: $zanders-gray-900;
+        color: $white;
         box-shadow: none;
     }
 }
@@ -87,21 +87,21 @@
     &:focus {
         background-color: $sw-color-brand-primary;
         border-color: $sw-color-brand-primary;
-        color: #ffffff;
+        color: $white;
         box-shadow: none;
     }
 }
 
 .btn-outline-secondary {
     background-color: transparent;
-    border: 1px solid #cccccc;
-    color: #333333;
+    border: 1px solid $zanders-gray-300;
+    color: $zanders-color-dark-bg;
 
     &:hover,
     &:focus {
-        background-color: #333333;
-        border-color: #333333;
-        color: #ffffff;
+        background-color: $zanders-color-dark-bg;
+        border-color: $zanders-color-dark-bg;
+        color: $white;
         box-shadow: none;
     }
 }
