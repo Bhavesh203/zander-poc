@@ -151,29 +151,19 @@
                 margin-left: 0;
                 margin-right: 0;
                 gap: 12px;
-                scrollbar-width: thin;
-                scrollbar-color: #8c1d2f #f1f1f1;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
 
                 &::-webkit-scrollbar {
-                    height: 4px;
-                }
-
-                &::-webkit-scrollbar-track {
-                    background: #f1f1f1;
-                    border-radius: 4px;
-                }
-
-                &::-webkit-scrollbar-thumb {
-                    background: #8c1d2f;
-                    border-radius: 4px;
+                    display: none;
                 }
 
                 div.col.product-grid-col,
                 .product-grid-col {
-                    flex: 0 0 78%;
-                    max-width: 78%;
-                    width: 78%;
-                    min-width: 240px;
+                    flex: 0 0 calc(50% - 6px);
+                    max-width: calc(50% - 6px);
+                    width: calc(50% - 6px);
+                    min-width: 0;
                     scroll-snap-align: start;
                     scroll-snap-stop: normal;
                     margin-bottom: 0;
@@ -181,10 +171,10 @@
                     padding-right: 0;
 
                     @include media-breakpoint-down(sm) {
-                        flex: 0 0 86%;
-                        max-width: 86%;
-                        width: 86%;
-                        min-width: 240px;
+                        flex: 0 0 100%;
+                        max-width: 100%;
+                        width: 100%;
+                        min-width: 0;
                     }
 
                     .card,

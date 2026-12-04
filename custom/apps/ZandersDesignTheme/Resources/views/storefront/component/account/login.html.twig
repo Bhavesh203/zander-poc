@@ -19,17 +19,22 @@
                   method="post"
                   data-form-handler="true">
                 {% block component_account_login_form_redirect %}
+                    {% set safeRedirectTo = redirectTo|default('frontend.home.page') %}
+                    {% if safeRedirectTo == 'frontend.account.home.page' or safeRedirectTo == 'frontend.account.login.page' or safeRedirectTo starts with '/' or safeRedirectTo starts with 'http' %}
+                        {% set safeRedirectTo = 'frontend.home.page' %}
+                    {% endif %}
                     <input type="hidden"
                            name="redirectTo"
-                           value="{{ redirectTo }}">
+                           value="{{ safeRedirectTo }}">
 
                     <input type="hidden"
                            name="redirectParameters"
-                           value="{{ redirectParameters is iterable ? redirectParameters|json_encode : redirectParameters }}">
+                           value="{{ redirectParameters is iterable ? redirectParameters|json_encode : (safeRedirectTo != redirectTo ? '{}' : redirectParameters) }}">
                 {% endblock %}
 
                 {% block component_account_login_form_error %}
                     {% if loginError %}
+                        <script>try { sessionStorage.removeItem('zanders_login_success_pending'); } catch (e) {}</script>
                         <div class="mb-3">
                             {% if errorSnippet != null %}
                                 {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {

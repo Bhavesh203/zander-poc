@@ -314,16 +314,17 @@
 
             // Condition: Wishlist is only for logged-in customer!
             if (!isCustomerLoggedIn) {
-                var currentUrl = window.location.pathname + window.location.search;
-                var targetLoginUrl = loginUrl + '?redirectTo=' + encodeURIComponent(currentUrl);
+                try {
+                    sessionStorage.setItem('zanders_login_return_url', window.location.href);
+                } catch (err) {}
 
                 showWishlistNotification(
-                    msgLoginRequired + '<div class="mt-2"><a href="' + targetLoginUrl + '" class="btn btn-sm text-white fw-bold text-uppercase" style="background-color: #8c1d2f; border-radius: 2px; padding: 4px 14px; font-size: 12px; text-decoration: none;">Log In Now</a></div>',
+                    msgLoginRequired + '<div class="mt-2"><a href="' + loginUrl + '" class="btn btn-sm text-white fw-bold text-uppercase" style="background-color: #8c1d2f; border-radius: 2px; padding: 4px 14px; font-size: 12px; text-decoration: none;">Log In Now</a></div>',
                     'warning'
                 );
 
                 setTimeout(function() {
-                    window.location.href = targetLoginUrl;
+                    window.location.href = loginUrl;
                 }, 1400);
                 return;
             }
@@ -583,6 +584,35 @@
             restoreOpenCartQtySteppers();
         });
         cartObserver.observe(document.body, { childList: true, subtree: true });
+
+        /* =========================================================
+           Login Redirect & Success Notification Handler
+           ========================================================= */
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (form && form.classList && form.classList.contains('login-form')) {
+                try {
+                    sessionStorage.setItem('zanders_login_success_pending', '1');
+                } catch (err) {}
+            }
+        }, true);
+
+        if (isCustomerLoggedIn) {
+            try {
+                var returnUrl = sessionStorage.getItem('zanders_login_return_url');
+                if (returnUrl) {
+                    sessionStorage.removeItem('zanders_login_return_url');
+                    if (returnUrl.indexOf(window.location.origin) === 0 && returnUrl.indexOf('/account/login') === -1 && returnUrl !== window.location.href) {
+                        window.location.replace(returnUrl);
+                        return;
+                    }
+                }
+                if (sessionStorage.getItem('zanders_login_success_pending') === '1') {
+                    sessionStorage.removeItem('zanders_login_success_pending');
+                    showWishlistNotification('You have successfully logged in.', 'success');
+                }
+            } catch (err) {}
+        }
 
         /* =========================================================
            Orders Page: Print / Save Single Order as PDF

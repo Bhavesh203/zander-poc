@@ -23,19 +23,16 @@
         &-header {
             background-color: $zanders-color-dark-bg;
             color: $white;
-            font-family: 'Poppins', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 16px;
+            line-height: 19px;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             text-align: center;
-            padding: 9px 12px;
-            line-height: 1.2;
+            padding: 14px;
             border-radius: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 36px;
         }
 
         &-body {
@@ -131,18 +128,16 @@
         background-color: $zanders-color-dark-bg;
         border: 1px solid $zanders-color-dark-bg;
         color: $white;
-        font-family: 'Poppins', sans-serif;
-        font-size: 12px;
-        font-weight: 700;
+        font-size: 16px;
+        line-height: 19px;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
         text-align: center;
         display: flex;
         align-items: center;
         justify-content: center;
         width: 100%;
-        height: 38px;
-        padding: 0 14px;
+        padding: 14px;
         border-radius: 0;
         text-decoration: none;
         box-shadow: none;
@@ -164,29 +159,29 @@
 
         .zanders-compare-item {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 9px 0;
+            padding: 9px 16px;
             border-bottom: 1px solid $zanders-color-dark-bg; // Solid dark line divider between items
 
             .zanders-compare-item-name {
-                font-family: 'Poppins', sans-serif;
-                font-size: 11px;
-                font-weight: 700;
-                line-height: 1.35;
-                color: $zanders-color-dark-text;
+                font-size: 14px;
+                line-height: 16px;
+                font-weight: 400;
+                color: $black;
                 text-transform: uppercase;
+                text-decoration: none;
                 flex: 1 1 auto;
             }
 
             .zanders-compare-item-remove {
                 all: unset;
                 cursor: pointer;
-                font-size: 16px;
+                font-size: 24px;
                 line-height: 1;
-                color: $zanders-color-dark-text;
-                font-weight: 700;
+                color: $black;
+                font-weight: 500;
                 flex: 0 0 auto;
                 padding: 0 2px;
                 transition: color 0.15s ease;
@@ -211,16 +206,14 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 10px;
-        margin-bottom: 16px;
-        padding: 4px 0 0 0;
+        padding: 16px;
 
         .zanders-compare-clear-btn {
             all: unset;
             cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            font-size: 11.5px;
-            font-weight: 700;
+            font-size: 14px;
+            line-height: 16px;
+            font-weight: 600;
             color: $sw-color-brand-primary;
             text-transform: uppercase;
             text-decoration: underline !important;
@@ -236,14 +229,12 @@
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
             color: $white;
-            font-family: 'Poppins', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 14px;
+            line-height: 16px;
+            font-weight: 400;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             border-radius: 0;
-            padding: 6px 18px;
-            height: 32px;
+            padding: 12.5px 32.5px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -267,15 +258,14 @@
         padding: 0;
 
         .zanders-sidebar-recent-item {
-            padding: 9px 0;
+            padding: 16px;
             border-bottom: 1px solid $zanders-color-dark-bg; // Solid dark line divider
 
             .zanders-sidebar-recent-link {
-                font-family: 'Poppins', sans-serif;
-                font-size: 11px;
-                font-weight: 700;
-                line-height: 1.35;
-                color: $zanders-color-dark-text;
+                font-size: 14px;
+                line-height: 17px;
+                font-weight: 400;
+                color: $black;
                 text-transform: uppercase;
                 text-decoration: none;
                 display: block;

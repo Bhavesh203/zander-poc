@@ -181,7 +181,7 @@ body.offcanvas-open {
                     img {
                         width: 100%;
                         height: 100%;
-                        object-fit: cover;
+                        object-fit: fill;
                         display: block;
                     }
                 }
@@ -303,11 +303,44 @@ body.offcanvas-open {
     }
 }
 
+.left-top,
+.left-bottom {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+
+    .cms-element-image,
+    .cms-element-alignment,
+    .cms-image-container {
+        width: 100%;
+        height: 100%;
+
+        div {
+            width: 100%;
+        }
+    }
+
+    div {
+        height: 100%;
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+    }
+}
+
 // =============================================================================
 // Responsive Homepage & Navigation (Standard Shopware Breakpoints)
 // =============================================================================
 
 @include media-breakpoint-down(xl) {
+    .is-act-home .content-main>.flashbags.container {
+        padding-left: 260px;
+    }
+
     .home-hero-section {
         min-height: auto;
 
@@ -408,11 +441,17 @@ body.offcanvas-open {
 
             .left-top {
                 width: 100%;
+                height: auto;
+
+                div {
+                    height: auto;
+                }
 
                 img {
                     width: 100%;
                     height: auto;
                     display: block;
+                    object-fit: contain;
                 }
             }
 
@@ -433,6 +472,7 @@ body.offcanvas-open {
                 row-gap: 12px;
 
                 .col-md-6 {
+
                     &:nth-of-type(1),
                     &:nth-of-type(2) {
                         flex: 0 0 100%;
@@ -508,10 +548,14 @@ body.offcanvas-open {
             margin-bottom: 0;
         }
 
-        .cms-block.pos-0 .col-md-6:nth-of-type(1) {
-            flex-direction: column;
-            gap: 10px;
-            margin: 0;
+        .cms-block.pos-0 .col-md-6:nth-of-type(1),
+        .cms-block.pos-1 .cms-block-container .cms-block-container-row .col-md-6:nth-of-type(2) {
+            display: none;
+        }
+
+        .cms-block.pos-1 .cms-block-container .cms-block-container-row .col-md-6:nth-of-type(1) {
+            margin-bottom: 0;
+            margin-top: 24px;
         }
     }
 
@@ -630,7 +674,7 @@ body.offcanvas-open {
             }
         }
 
-        &.alert-info {
+            &.alert-info {
             background-color: $zanders-blue-50;
             border: 1px solid $zanders-blue-200;
             border-left: 4px solid $zanders-blue-500;
@@ -639,41 +683,6 @@ body.offcanvas-open {
             .alert-icon {
                 color: $zanders-blue-600;
             }
-        }
-    }
-}
-
-@media (min-width: 992px) and (max-width: 1399.98px) {
-    .is-act-home .content-main>.flashbags.container {
-        padding-left: 260px;
-    }
-}
-
-.left-top,
-.left-bottom {
-    flex: 1 1 0;
-    min-width: 0;
-    margin: 0;
-
-    .cms-element-image,
-    .cms-element-alignment,
-    .cms-image-container {
-        width: 100%;
-        height: 100%;
-
-        div {
-            width: 100%;
-        }
-    }
-
-    div {
-        height: 100%;
-
-        img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
         }
     }
 }

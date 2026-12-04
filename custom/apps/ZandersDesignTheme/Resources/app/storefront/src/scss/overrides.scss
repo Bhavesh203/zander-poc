@@ -7,17 +7,15 @@ Because of the !default flags, theme variable overrides have to be declared befo
 https://getbootstrap.com/docs/5.3/customize/sass/#variable-defaults
 */
 
-// Custom responsive breakpoints
+// Custom responsive breakpoints (Shopware / Bootstrap 5 standard keys, xxl at 1440px)
 $grid-breakpoints: (
     xs: 0,
     sm: 480px,
     md: 768px,
-    mb: 991px,
     lg: 1024px,
     xl: 1280px,
-    xxl: 1440px,
-    custom: 1600px
-);
+    xxl: 1440px
+) !default;
 
 // Container variables from theme configuration
 $zanders-container-full-width: 0 !default;
