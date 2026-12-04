@@ -25,7 +25,15 @@
             </div>
             <div class="zanders-sidebar-box-body">
                 <form action="{{ path('frontend.account.login') }}" method="post" class="login-form zanders-sidebar-login-form" data-form-handler="true">
-                    <input type="hidden" name="redirectTo" value="{{ app.request.uri }}">
+                    {% set currentRoute = app.request.attributes.get('_route')|default('frontend.home.page') %}
+                    {% if currentRoute starts with 'frontend.account.login' or currentRoute starts with 'frontend.account.logout' %}
+                        {% set currentRoute = 'frontend.home.page' %}
+                        {% set currentRouteParams = {} %}
+                    {% else %}
+                        {% set currentRouteParams = app.request.attributes.get('_route_params')|default({})|merge(app.request.query.all) %}
+                    {% endif %}
+                    <input type="hidden" name="redirectTo" value="{{ currentRoute }}">
+                    <input type="hidden" name="redirectParameters" value="{{ currentRouteParams|json_encode }}">
 
                     <div class="mb-2">
                         <input type="email"

@@ -676,7 +676,8 @@
 
     .zanders-alt-card {
         flex: 0 0 calc(25% - 12px);
-        min-width: 240px;
+        max-width: calc(25% - 12px);
+        min-width: 0;
         scroll-snap-align: start;
         background-color: $white;
         border: 1px solid $zanders-gray-170;
@@ -686,6 +687,14 @@
         flex-direction: column;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &.zanders-related-slide {
+            background-color: transparent;
+            border: 0;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+        }
 
         &:hover {
             border-color: $zanders-gray-260;
@@ -1068,13 +1077,22 @@
 
     .zanders-pdp-alternatives {
         .zanders-alt-card {
-            flex: 0 0 calc(50% - 8px);
-            min-width: 230px;
+            flex: 0 0 calc(33.3333% - 10.667px);
+            max-width: calc(33.3333% - 10.667px);
+            min-width: 0;
         }
     }
 }
 
 @include media-breakpoint-down(md) {
+    .zanders-pdp-alternatives {
+        .zanders-alt-card {
+            flex: 0 0 calc(50% - 8px);
+            max-width: calc(50% - 8px);
+            min-width: 0;
+        }
+    }
+
     .zanders-pdp-reviews-section {
         margin-top: 24px;
 
@@ -1259,8 +1277,9 @@
         }
 
         .zanders-alt-card {
-            flex: 0 0 84%;
-            min-width: 230px;
+            flex: 0 0 100%;
+            max-width: 100%;
+            min-width: 0;
         }
     }
 
