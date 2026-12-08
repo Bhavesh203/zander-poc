@@ -358,12 +358,12 @@ Handles:
             });
         }
 
-        // Attach click handlers to both floating left-edge tabs
-        openBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var type = btn.getAttribute('data-finder-type') || 'firearms';
-                openDrawer(type);
-            });
+        // Attach click handlers via delegation so both left-edge tabs and mobile bottom-bar buttons work
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.js-zanders-finder-open');
+            if (!btn) return;
+            var type = btn.getAttribute('data-finder-type') || 'firearms';
+            openDrawer(type);
         });
 
         // Close drawer on "×" button click, backdrop click, or Escape key

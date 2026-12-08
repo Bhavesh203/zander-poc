@@ -5,7 +5,7 @@
     <div class="container">
         <div class="top-bar-inner d-flex align-items-center justify-content-between w-100">
             {% block layout_header_top_bar_left %}
-            <div class="top-bar-left d-flex align-items-center gap-6">
+            <div class="top-bar-left d-flex align-items-center">
                 {% block layout_header_top_bar_phone %}
                 <a href="tel:{{ 'zanders.topBar.phone'|trans|striptags }}" class="top-bar-item top-bar-phone" title="{{ 'zanders.topBar.phoneTitle'|trans|striptags }}">
                     {% block layout_header_top_bar_phone_icon %}
@@ -50,7 +50,7 @@
             {% block layout_header_top_bar_right %}
             <div class="top-bar-right d-flex align-items-center">
                 {% if header.languages.count > 1 or header.currencies.count > 1 %}
-                <nav class="top-bar-nav d-flex align-items-center gap-2"
+                <nav class="top-bar-nav d-flex align-items-center"
                     aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
                     {% block layout_header_top_bar_language %}
                     {% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}

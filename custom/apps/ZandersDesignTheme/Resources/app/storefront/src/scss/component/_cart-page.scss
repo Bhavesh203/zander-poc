@@ -215,7 +215,10 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+
+        &>*+* {
+            margin-top: 8px;
+        }
     }
 
     .zanders-cart-item-name {
@@ -235,8 +238,12 @@
     .zanders-cart-prop65-badge {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
         padding: 8px;
+
+        &>*+* {
+            margin-left: 8px;
+        }
+
         background-color: $zanders-amber-50;
         border: 2px solid $zanders-amber-350;
         border-radius: 2px;
@@ -318,7 +325,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 8px;
+
+        &>*+* {
+            margin-left: 8px;
+        }
     }
 
     .zanders-cart-wishlist-btn {
@@ -326,6 +336,7 @@
         height: 32px;
         padding: 8px;
         border: 0;
+        border-radius: 50px;
         background: $zanders-gray-30;
         display: inline-flex;
         align-items: center;
@@ -399,23 +410,38 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+
+    &>* {
+        margin-block: 5px;
+    }
+
+    &>*+* {
+        margin-left: 10px;
+    }
 
     .zanders-cart-actions-left,
     .zanders-cart-actions-right {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 10px;
+        margin: -5px;
+
+        &>* {
+            margin: 5px;
+        }
     }
 
     .zanders-cart-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
         padding: 14px 32px;
+
+        &>*+* {
+            margin-left: 8px;
+        }
+
         border-radius: 0px;
         border: 1px solid transparent;
         color: $white;
@@ -425,7 +451,8 @@
         text-transform: uppercase;
         text-decoration: none;
         box-shadow: none;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
+        transition: background-color 0.15s ease,
+        border-color 0.15s ease;
 
         &--continue {
             background-color: $zanders-olive-600;
@@ -529,17 +556,24 @@
     .zanders-cart-summary-rows {
         display: flex;
         flex-direction: column;
-        gap: 4px;
         background-color: $zanders-gray-50;
         padding: 20px 8px;
+
+        &>*+* {
+            margin-top: 4px;
+        }
     }
 
     .zanders-cart-summary-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
         padding: 12px 8px;
+
+        &>*+* {
+            margin-left: 12px;
+        }
+
         background-color: $zanders-gray-200;
         font-size: 16px;
         line-height: 19px;
@@ -608,10 +642,13 @@
     .zanders-cart-recs-header {
         display: flex;
         align-items: center;
-        gap: 20px;
         justify-content: space-between;
         padding-bottom: 16px;
         border-bottom: 4px solid $sw-color-brand-primary;
+
+        &>*+* {
+            margin-left: 20px;
+        }
     }
 
     .zanders-cart-recs-title {
@@ -646,14 +683,20 @@
     .zanders-cart-recs-controls {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
         flex-wrap: wrap;
+
+        &>*+* {
+            margin-left: 10px;
+        }
     }
 
     .zanders-cart-recs-nav {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+
+        &>*+* {
+            margin-left: 6px;
+        }
     }
 
     .zanders-cart-recs-arrow {
@@ -707,13 +750,16 @@
 
     .zanders-cart-recs-track {
         display: flex;
-        gap: 16px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
         scrollbar-width: none;
         -ms-overflow-style: none;
         padding: 4px 2px 12px;
+
+        &>*+* {
+            margin-left: 16px;
+        }
 
         &::-webkit-scrollbar {
             display: none;
@@ -758,8 +804,12 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 14px;
         min-width: 240px;
+
+        &>*+* {
+            margin-top: 14px;
+        }
+
         padding: 26px 32px;
         background-color: $white;
         border: 1px solid $zanders-slate-200;
@@ -824,7 +874,10 @@
 
     .zanders-cart-actions-bar {
         flex-wrap: wrap;
-        gap: 10px;
+
+        &>*+* {
+            margin-left: 10px;
+        }
 
         .zanders-cart-btn {
             font-size: 14px;
@@ -884,7 +937,10 @@
         tbody {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+
+            &>*+* {
+                margin-top: 12px;
+            }
         }
 
         tbody tr.zanders-cart-row {
@@ -894,12 +950,12 @@
             background-color: $white;
             border: 0;
             border-radius: 6px;
-            padding: 14px;
-            gap: 10px 12px;
+            padding: 9px 8px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
 
             td {
                 padding: 0;
+                margin: 5px 6px;
                 width: auto;
                 border: 0;
                 font-size: 14px;
@@ -976,10 +1032,13 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
             font-size: 13px;
             padding: 3px 0;
             border-top: 0;
+
+            &>*+* {
+                margin-left: 8px;
+            }
 
             &::before {
                 content: attr(data-label);
@@ -1017,10 +1076,13 @@
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 10px;
             padding-top: 4px;
             border-top: 0;
             margin-left: 0;
+
+            &>*+* {
+                margin-left: 10px;
+            }
         }
     }
 
@@ -1029,8 +1091,11 @@
             min-width: 195px;
             min-height: 44px;
             padding: 12px 24px;
-            gap: 8px;
             justify-content: center;
+
+            &>*+* {
+                margin-left: 8px;
+            }
 
             svg {
                 width: 18px;
@@ -1055,7 +1120,10 @@
 
         .zanders-cart-summary-rows {
             padding: 16px;
-            gap: 6px;
+
+            &>*+* {
+                margin-top: 6px;
+            }
         }
 
         .zanders-cart-summary-row {
@@ -1118,8 +1186,11 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
         margin-bottom: 16px;
+
+        &>*+* {
+            margin-top: 8px;
+        }
 
         .zanders-cart-title {
             font-size: 18px;
@@ -1141,10 +1212,10 @@
     .zanders-cart-table {
         tbody tr.zanders-cart-row {
             border: 0;
-            padding: 12px;
-            gap: 10px 8px;
+            padding: 7px 8px;
 
             td {
+                margin: 5px 4px;
                 font-size: 14px;
                 line-height: 16px;
             }
@@ -1206,6 +1277,11 @@
         flex-direction: column;
         align-items: center;
 
+        &>*+* {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+
         .zanders-cart-actions-left,
         .zanders-cart-actions-right {
             flex-direction: column;
@@ -1220,8 +1296,11 @@
             font-size: 12px;
             line-height: 14px;
             padding: 12px;
-            gap: 8px;
             justify-content: center;
+
+            &>*+* {
+                margin-left: 8px;
+            }
 
             svg {
                 width: 19.98px;
@@ -1246,7 +1325,10 @@
 
         .zanders-cart-summary-rows {
             padding: 14px;
-            gap: 6px;
+
+            &>*+* {
+                margin-top: 6px;
+            }
         }
 
         .zanders-cart-summary-row {
@@ -1309,9 +1391,13 @@
         .zanders-cart-recs-header {
             flex-direction: column;
             align-items: flex-start;
-            gap: 8px;
             padding-bottom: 8px;
             border-bottom-width: 2px;
+
+            &>*+* {
+                margin-left: 0;
+                margin-top: 8px;
+            }
         }
 
         .zanders-cart-recs-title {
@@ -1355,5 +1441,15 @@
         flex: 0 0 100%;
         max-width: 100%;
         min-width: 0;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .zanders-cart-table tbody tr.zanders-cart-row td.zanders-cart-col-name {
+        flex: 1;
+    }
+
+    .zanders-cart-wishlist-btn {
+        margin-right: 6px;
     }
 }

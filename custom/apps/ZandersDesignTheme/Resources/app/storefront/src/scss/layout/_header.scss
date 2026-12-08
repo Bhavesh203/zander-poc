@@ -209,7 +209,6 @@ header .header-search-btn,
 @include media-breakpoint-down(lg) {
     .header-row {
         padding-block: 10px 8px;
-        row-gap: 10px;
     }
 
     .header-menu-col {
@@ -278,6 +277,7 @@ header .header-search-btn,
     }
 
     .header-search-col {
+        margin-top: 10px;
         padding-top: 6px;
         border-top: 1px solid $zanders-gray-120;
     }
@@ -336,7 +336,10 @@ header .header-search-btn,
 @include media-breakpoint-down(sm) {
     .header-row {
         padding-block: 8px 6px;
-        row-gap: 8px;
+    }
+
+    .header-search-col {
+        margin-top: 8px;
     }
 
     .header-logo-picture {

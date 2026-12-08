@@ -65,9 +65,9 @@
     null %}
 
     <div class="zanders-cart-item-card js-cart-item" data-line-item-id="{{ lineItem.id }}">
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center">
             {# Left: Clean Product Image #}
-            <div class="zanders-cart-item-img-wrapper flex-shrink-0">
+            <div class="zanders-cart-item-img-wrapper flex-shrink-0 me-3">
                 {% if lineItem.cover.url %}
                 {% if detailUrl %}
                 <a href="{{ detailUrl }}" title="{{ label }}"
@@ -105,8 +105,8 @@
                 </div>
 
                 {# Two Circular Action Buttons: Charcoal Edit Icon + Crimson Remove 'X' Icon #}
-                <div class="zanders-cart-action-dots d-flex align-items-center gap-2">
-                    <button type="button" class="zanders-cart-dot zanders-cart-dot-edit collapsed"
+                <div class="zanders-cart-action-dots d-flex align-items-center">
+                    <button type="button" class="zanders-cart-dot zanders-cart-dot-edit collapsed me-2"
                         data-bs-toggle="collapse" data-bs-target="#qty-collapse-{{ lineItem.id }}" aria-expanded="false"
                         aria-controls="qty-collapse-{{ lineItem.id }}"
                         title="{{ 'global.default.edit'|trans|default('Edit quantity') }}"

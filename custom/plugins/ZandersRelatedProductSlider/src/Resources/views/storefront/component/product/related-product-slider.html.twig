@@ -72,4 +72,126 @@
             {% endfor %}
         </div>
     </section>
+
+    <script>
+        (function () {
+            function initRelatedProductSliders() {
+                var sliders = document.querySelectorAll('[data-related-product-slider="true"]');
+                sliders.forEach(function (el) {
+                    if (el.dataset.zandersSliderInitialized === '1') {
+                        return;
+                    }
+                    el.dataset.zandersSliderInitialized = '1';
+
+                    var track = el.querySelector('.js-zanders-alt-track');
+                    var prevBtn = el.querySelector('.js-zanders-alt-prev');
+                    var nextBtn = el.querySelector('.js-zanders-alt-next');
+                    var stockToggle = el.querySelector('.js-zanders-alt-stock-toggle');
+
+                    if (!track) {
+                        return;
+                    }
+
+                    var options = {};
+                    try {
+                        options = JSON.parse(el.getAttribute('data-related-product-slider-options') || '{}');
+                    } catch (e) {
+                        options = {};
+                    }
+
+                    function updateArrowStates() {
+                        var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                        var atStart = track.scrollLeft <= 2;
+                        var atEnd = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
+
+                        if (prevBtn) {
+                            prevBtn.disabled = atStart;
+                            prevBtn.classList.toggle('is-disabled', atStart);
+                        }
+                        if (nextBtn) {
+                            nextBtn.disabled = atEnd;
+                            nextBtn.classList.toggle('is-disabled', atEnd);
+                        }
+                    }
+
+                    function slide(direction) {
+                        var firstVisible = track.querySelector('.js-zanders-alt-card:not(.is-hidden)');
+                        var step = 280;
+                        if (firstVisible) {
+                            var rect = firstVisible.getBoundingClientRect();
+                            var nextCard = firstVisible.nextElementSibling;
+                            var gap = 16;
+                            if (nextCard && !nextCard.classList.contains('is-hidden')) {
+                                var style = window.getComputedStyle(nextCard);
+                                gap = parseFloat(style.marginLeft) || 16;
+                            }
+                            step = rect.width + gap;
+                        }
+                        track.scrollBy({
+                            left: direction * step,
+                            behavior: 'smooth'
+                        });
+                    }
+
+                    if (prevBtn) {
+                        prevBtn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            slide(-1);
+                        });
+                    }
+
+                    if (nextBtn) {
+                        nextBtn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            slide(1);
+                        });
+                    }
+
+                    if (prevBtn || nextBtn) {
+                        updateArrowStates();
+                        track.addEventListener('scroll', updateArrowStates, { passive: true });
+                        window.addEventListener('resize', updateArrowStates);
+                    }
+
+                    if (stockToggle) {
+                        var hideOutOfStock = false;
+                        stockToggle.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            hideOutOfStock = !hideOutOfStock;
+                            stockToggle.setAttribute('aria-pressed', hideOutOfStock ? 'true' : 'false');
+                            stockToggle.classList.toggle('is-active', hideOutOfStock);
+                            stockToggle.textContent = hideOutOfStock
+                                ? 'SHOW OUT OF STOCK ITEMS'
+                                : 'HIDE OUT OF STOCK ITEMS';
+
+                            track.querySelectorAll('.js-zanders-alt-card').forEach(function (card) {
+                                var inStock = card.getAttribute('data-in-stock') === '1';
+                                card.classList.toggle('is-hidden', hideOutOfStock && !inStock);
+                            });
+
+                            track.scrollTo({ left: 0, behavior: 'smooth' });
+                            updateArrowStates();
+                        });
+                    }
+
+                    if (options.autoplay) {
+                        var timeout = parseInt(options.autoplayTimeout, 10) || 4000;
+                        setInterval(function () {
+                            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+                                track.scrollTo({ left: 0, behavior: 'smooth' });
+                            } else {
+                                slide(1);
+                            }
+                        }, timeout);
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initRelatedProductSliders);
+            } else {
+                initRelatedProductSliders();
+            }
+        })();
+    </script>
 {% endif %}

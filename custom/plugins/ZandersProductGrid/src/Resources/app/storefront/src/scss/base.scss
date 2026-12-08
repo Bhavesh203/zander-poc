@@ -4,8 +4,8 @@
 
 .cms-element-product-grid {
     width: 100%;
-    margin-top: 1.5rem;
-    margin-bottom: 2rem;
+    margin-top: 0;
+    margin-bottom: 0;
 
     .product-grid-header {
         .product-grid-title {
@@ -21,6 +21,7 @@
     .product-grid-container {
         display: flex;
         flex-wrap: wrap;
+        margin-bottom: -1.5rem;
 
         .product-grid-col {
             display: flex;
@@ -95,20 +96,57 @@
         border: 1px dashed #dee2e6;
     }
 
+    .product-grid-mobile-more-btn {
+        background-color: $sw-color-brand-primary;
+        border-color: $sw-color-brand-primary;
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 0.65rem 2rem;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        &:hover,
+        &:focus {
+            background-color: $zanders-color-primary-dark;
+            border-color: $zanders-color-primary-dark;
+            color: #ffffff;
+        }
+    }
+
+    // Mobile & Tablet (< 1024px): show first 6 products, reveal rest on "View More" click
+    @include media-breakpoint-down(lg) {
+        .product-grid-wrapper[data-has-mobile-more="true"]:not(.is-mobile-expanded) {
+            .product-grid-container .product-grid-col:nth-child(n + 7) {
+                display: none;
+            }
+
+            .product-grid-action {
+                display: none;
+            }
+        }
+    }
+
     // ==============================================================================
-    // Mobile Slider Mode (Standard Shopware media-breakpoint-down(md))
+    // Mobile & Tablet Slider Mode (Standard Shopware media-breakpoint-down(lg): < 1024px)
     // ==============================================================================
     &.has-mobile-slider {
-        @include media-breakpoint-down(md) {
+        @include media-breakpoint-down(lg) {
             position: relative;
 
             .product-grid-slider-controls {
                 display: flex;
                 justify-content: flex-end;
                 align-items: center;
-                gap: 8px;
                 margin-bottom: 12px;
                 padding: 0 4px;
+
+                & > * + * {
+                    margin-left: 8px;
+                }
 
                 .product-grid-slider-btn {
                     background: #ffffff;
@@ -150,7 +188,6 @@
                 padding: 4px 2px 16px 2px;
                 margin-left: 0;
                 margin-right: 0;
-                gap: 12px;
                 scrollbar-width: none;
                 -ms-overflow-style: none;
 
@@ -169,6 +206,10 @@
                     margin-bottom: 0;
                     padding-left: 0;
                     padding-right: 0;
+
+                    & + .product-grid-col {
+                        margin-left: 12px;
+                    }
 
                     @include media-breakpoint-down(sm) {
                         flex: 0 0 100%;

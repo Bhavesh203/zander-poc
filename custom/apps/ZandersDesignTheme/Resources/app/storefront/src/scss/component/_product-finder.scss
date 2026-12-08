@@ -18,16 +18,22 @@ body.zanders-finder-open {
     z-index: 1035;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+
+    & > * + * {
+        margin-top: 8px;
+    }
 
     .zanders-finder-tab {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 8px;
         width: 40px;
         padding: 14px 8px;
+
+        & > * + * {
+            margin-top: 8px;
+        }
         border: 0;
         border-radius: 0;
         color: $white;
@@ -177,8 +183,11 @@ body.zanders-finder-open {
     .zanders-finder-loader {
         display: flex;
         align-items: center;
-        gap: 8px;
         font-size: 13px;
+
+        & > * + * {
+            margin-left: 8px;
+        }
         color: $zanders-gray-650;
         margin-bottom: 10px;
 
@@ -190,8 +199,11 @@ body.zanders-finder-open {
     .zanders-finder-fields {
         display: flex;
         flex-direction: column;
-        gap: 10px;
         transition: opacity 0.15s ease;
+
+        & > * + * {
+            margin-top: 10px;
+        }
 
         &.is-loading {
             opacity: 0.55;
@@ -202,8 +214,11 @@ body.zanders-finder-open {
     .zanders-finder-field-row {
         display: flex;
         align-items: center;
-        gap: 8px;
         width: 100%;
+
+        & > * + * {
+            margin-left: 8px;
+        }
     }
 
     .zanders-finder-select {
@@ -273,7 +288,10 @@ body.zanders-finder-open {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
+
+        & > * + * {
+            margin-left: 14px;
+        }
 
         .zanders-finder-btn {
             background-color: $sw-color-brand-primary;
@@ -300,33 +318,17 @@ body.zanders-finder-open {
 }
 
 // =============================================================================
-// Responsive Adjustments (Standard Shopware media-breakpoint-down(sm) down to 320px)
+// Responsive Adjustments: Hide left-edge tabs on Tablet & Mobile (< 1024px)
+// (Firearms Finder & Ammo Finder are rendered in .mobile-bottom-bar)
 // =============================================================================
 
-@include media-breakpoint-down(sm) {
+@include media-breakpoint-down(lg) {
     .zanders-finder-tabs {
-        gap: 6px;
-
-        .zanders-finder-tab {
-            width: 34px;
-            padding: 10px 6px;
-            gap: 6px;
-
-            &:hover,
-            &:focus {
-                width: 36px;
-            }
-        }
-
-        .zanders-finder-tab-icon svg {
-            width: 15px;
-            height: 15px;
-        }
-
-        .zanders-finder-tab-label {
-            font-size: 12px;
-        }
+        display: none;
     }
+}
+
+@include media-breakpoint-down(sm) {
 
     .zanders-finder-drawer {
         width: 304px;
@@ -355,7 +357,9 @@ body.zanders-finder-open {
         }
 
         .zanders-finder-actions {
-            gap: 10px;
+            & > * + * {
+                margin-left: 10px;
+            }
 
             .zanders-finder-btn {
                 flex: 1 1 0;

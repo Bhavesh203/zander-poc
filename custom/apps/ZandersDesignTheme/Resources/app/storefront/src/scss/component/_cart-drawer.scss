@@ -17,26 +17,26 @@ Exact Match to Zanders Reference Mockup:
 .offcanvas.cart-offcanvas,
 .offcanvas.offcanvas-end.cart-offcanvas {
     --bs-offcanvas-width: 420px;
-    width: var(--bs-offcanvas-width) !important;
-    max-width: 100% !important;
-    right: 0 !important;
-    top: 0 !important;
-    bottom: 0 !important;
+    width: var(--bs-offcanvas-width);
+    max-width: 100%;
+    right: 0;
+    top: 0;
+    bottom: 0;
     font-family: 'Poppins', sans-serif;
     background-color: $white;
     box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
     border-left: none;
     transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     will-change: transform;
 
     &.showing,
     &.show:not(.hiding) {
-        transform: none !important;
+        transform: none;
     }
 
     &.hiding {
-        transform: translateX(100%) !important;
+        transform: translateX(100%);
     }
 
     // Header
@@ -73,11 +73,11 @@ Exact Match to Zanders Reference Mockup:
 
     // Body (non-scrolling flex wrapper; only items container scrolls)
     .offcanvas-body {
-        padding: 0 !important;
+        padding: 0;
         display: flex;
         flex-direction: column;
         background-color: $white;
-        overflow: hidden !important;
+        overflow: hidden;
         flex-grow: 1;
         min-height: 0;
         position: relative;
@@ -106,8 +106,8 @@ Exact Match to Zanders Reference Mockup:
             overflow-x: hidden;
             scrollbar-gutter: stable;
             padding: 30px 20px;
-            padding-right: 10px !important;
-            margin-bottom: 0 !important;
+            padding-right: 10px;
+            margin-bottom: 0;
         }
     }
 }
@@ -230,7 +230,10 @@ Exact Match to Zanders Reference Mockup:
         .zanders-cart-action-dots {
             display: flex;
             align-items: center;
-            gap: 8px;
+
+            & > * + * {
+                margin-left: 8px;
+            }
 
             .zanders-cart-dot {
                 width: 30px;
@@ -422,8 +425,8 @@ Exact Match to Zanders Reference Mockup:
 
         &:hover,
         &:focus {
-            background-color: $zanders-color-primary-darker !important;
-            color: $white !important;
+            background-color: $zanders-color-primary-darker;
+            color: $white;
             box-shadow: none;
         }
     }

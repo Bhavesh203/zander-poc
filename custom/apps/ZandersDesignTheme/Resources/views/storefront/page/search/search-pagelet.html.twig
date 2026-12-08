@@ -1,23 +1,18 @@
-{#
-    Zanders Search Pagelet Override
-    ==========================================================================
-    Renders search results in 3 columns using the standard Zanders product card
-    and two-row toolbar.
-#}
 {% sw_extends '@Storefront/storefront/page/search/search-pagelet.html.twig' %}
 
-{% set listingColumns = 'col-12 col-sm-6 col-md-4' %}
-
 {% block element_product_listing_wrapper %}
+    {% set showRightSidebar = theme_config('zanders-sidebar-right-show') is same as(false) ? false : true %}
+    {% set listingColumns = showRightSidebar ? 'col-sm-6 col-lg-6 col-xl-4' : 'col-sm-6 col-lg-4 col-xl-3' %}
+
     {% sw_include '@Storefront/storefront/component/product/listing.html.twig' with {
         searchResult: page.listing,
         dataUrl: path('widgets.search.pagelet.v2'),
         filterUrl: path('widgets.search.filter'),
         params: { search: page.searchTerm },
-        sidebar: 1,
-        boxLayout: 'standard',
+        sidebar: 0,
+        boxLayout: 'minimal',
         displayMode: '',
-        ariaLiveUpdates: true
+        ariaLiveUpdates: true,
+        listingColumns: listingColumns
     } %}
 {% endblock %}
-

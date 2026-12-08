@@ -7,14 +7,13 @@
 // =============================================================================
 
 .cms-breadcrumb {
-    border: 0 !important;
+    border: 0;
     margin-bottom: 0;
 }
 
 .zanders-breadcrumb-nav,
 .cms-breadcrumb {
     padding: 10px 0 14px 0;
-    border-bottom: 1px solid $zanders-gray-180;
     background: transparent;
 
     .breadcrumb,
@@ -94,8 +93,8 @@
     .zanders-breadcrumb-nav {
         padding-top: 0;
         margin-bottom: 12px;
-        border-bottom: 1px solid $zanders-gray-180;
-        padding-bottom: 12px;
+        // border-bottom: 1px solid $zanders-gray-180;
+        padding-bottom: 0;
     }
 
     .zanders-page-title {
@@ -109,7 +108,6 @@
     padding-top: 12px;
     padding-bottom: 12px;
     margin-bottom: 20px;
-    border-bottom: 1px solid $zanders-gray-180;
 
     .breadcrumb {
         font-size: 14px;
@@ -135,6 +133,10 @@
             }
         }
     }
+
+    .breadcrumb a {
+        font-size: 12px;
+    }
 }
 
 // Hide breadcrumbs on all account pages
@@ -147,6 +149,6 @@ body:has(.account-recover-password),
 body:has(.account-reset-password),
 body:has(.account-guest-auth) {
     .zanders-breadcrumb-nav {
-        display: none !important;
+        display: none;
     }
 }

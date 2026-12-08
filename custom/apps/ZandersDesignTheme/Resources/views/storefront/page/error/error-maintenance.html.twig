@@ -1,0 +1,172 @@
+{% sw_extends '@Storefront/storefront/page/error/error-maintenance.html.twig' %}
+
+{% block error_maintenance_body_classes %}{{ parent() }} zanders-maintenance-body{% endblock %}
+
+{% block error_maintenance_header %}
+    <header class="zanders-maint-header">
+        {% block error_maintenance_header_inner %}
+            <div class="container">
+                <div class="zanders-maint-header-inner">
+                    <div class="zanders-maint-logo">
+                        {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
+                    </div>
+                    <div class="zanders-maint-header-status">
+                        <span class="zanders-maint-status-dot" aria-hidden="true"></span>
+                        <span>{{ 'zanders.maintenance.headerStatus'|trans }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endblock %}
+    </header>
+{% endblock %}
+
+{% block error_maintenance_main %}
+    <main class="content-main zanders-maint-main">
+        {% block error_maintenance_main_content %}
+            {% if page is not null %}
+                {% set cmsPageClasses = ('cms-page ' ~ page.cmsPage.cssClass|striptags)|trim %}
+                <div class="{{ cmsPageClasses }}">
+                    {% block page_content_blocks %}
+                        {% sw_include '@Storefront/storefront/page/content/detail.html.twig' with {cmsPage: page.cmsPage} %}
+                    {% endblock %}
+                </div>
+            {% else %}
+                {% block error_maintenance_main_fallback %}
+                    <section class="zanders-maint-section">
+                        <div class="container">
+                            <div class="zanders-maint-card">
+                                <div class="zanders-maint-card-accent" aria-hidden="true"></div>
+
+                                <div class="zanders-maint-hero">
+                                    <div class="zanders-maint-badge">
+                                        <span class="zanders-maint-badge-dot" aria-hidden="true"></span>
+                                        <span>{{ 'zanders.maintenance.badge'|trans }}</span>
+                                    </div>
+
+                                    {# Custom Precision Maintenance SVG #}
+                                    <div class="zanders-maint-visual" aria-hidden="true">
+                                        <svg class="zanders-maint-svg" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="70" cy="60" r="46" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4" class="zanders-maint-ring" />
+                                            {# Large gear #}
+                                            <g class="zanders-maint-gear-lg">
+                                                <path d="M58 34L61.5 27H68.5L72 34C74.5 34.7 76.9 35.9 79 37.5L86 34.8L90.9 39.7L88.2 46.7C89.8 48.8 91 51.2 91.7 53.7L98.7 57.2V64.2L91.7 67.7C91 70.2 89.8 72.6 88.2 74.7L90.9 81.7L86 86.6L79 83.9C76.9 85.5 74.5 86.7 72 87.4L68.5 94.4H61.5L58 87.4C55.5 86.7 53.1 85.5 51 83.9L44 86.6L39.1 81.7L41.8 74.7C40.2 72.6 39 70.2 38.3 67.7L31.3 64.2V57.2L38.3 53.7C39 51.2 40.2 48.8 41.8 46.7L39.1 39.7L44 34.8L51 37.5C53.1 35.9 55.5 34.7 58 34Z" fill="#f8fafc" stroke="#222222" stroke-width="2.5" stroke-linejoin="round" />
+                                                <circle cx="65" cy="60.7" r="12" fill="#ffffff" stroke="#991020" stroke-width="2.5" />
+                                                <circle cx="65" cy="60.7" r="4.5" fill="#991020" />
+                                            </g>
+                                            {# Small accent gear #}
+                                            <g class="zanders-maint-gear-sm">
+                                                <circle cx="104" cy="36" r="14" fill="#ffffff" stroke="#991020" stroke-width="2.2" />
+                                                <circle cx="104" cy="36" r="5" fill="#222222" />
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <h1 class="zanders-maint-title">{{ 'general.maintenanceModeHeader'|trans|sw_sanitize }}</h1>
+                                    <p class="zanders-maint-desc">{{ 'general.maintenanceModeDescription'|trans|sw_sanitize }}</p>
+
+                                    <div class="zanders-maint-actions">
+                                        <button type="button"
+                                                onclick="window.location.reload();"
+                                                class="btn btn-primary zanders-maint-refresh-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="23 4 23 10 17 10"></polyline>
+                                                <polyline points="1 20 1 14 7 14"></polyline>
+                                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                            </svg>
+                                            <span>{{ 'zanders.maintenance.refreshButton'|trans }}</span>
+                                        </button>
+
+                                        <a href="tel:{{ 'zanders.topBar.phone'|trans|striptags }}" class="btn zanders-maint-support-btn">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                            </svg>
+                                            <span>{{ 'zanders.topBar.phone'|trans|sw_sanitize }}</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                {# 3-Column Reassurance Strip #}
+                                <div class="zanders-maint-highlights">
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-4">
+                                            <div class="zanders-maint-info-card">
+                                                <span class="zanders-maint-info-icon" aria-hidden="true">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                                    </svg>
+                                                </span>
+                                                <div class="zanders-maint-info-text">
+                                                    <div class="zanders-maint-info-title">{{ 'zanders.maintenance.card1Title'|trans }}</div>
+                                                    <div class="zanders-maint-info-sub">{{ 'zanders.maintenance.card1Sub'|trans }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="zanders-maint-info-card">
+                                                <span class="zanders-maint-info-icon" aria-hidden="true">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                                    </svg>
+                                                </span>
+                                                <div class="zanders-maint-info-text">
+                                                    <div class="zanders-maint-info-title">{{ 'zanders.maintenance.card2Title'|trans }}</div>
+                                                    <div class="zanders-maint-info-sub">{{ 'zanders.maintenance.card2Sub'|trans }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="zanders-maint-info-card">
+                                                <span class="zanders-maint-info-icon" aria-hidden="true">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <circle cx="12" cy="12" r="10"></circle>
+                                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                                    </svg>
+                                                </span>
+                                                <div class="zanders-maint-info-text">
+                                                    <div class="zanders-maint-info-title">{{ 'zanders.maintenance.card3Title'|trans }}</div>
+                                                    <div class="zanders-maint-info-sub">{{ 'zanders.maintenance.card3Sub'|trans }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                {% endblock %}
+            {% endif %}
+        {% endblock %}
+    </main>
+{% endblock %}
+
+{% block error_maintenance_footer %}
+    <footer class="zanders-maint-footer">
+        {% block error_maintenance_footer_content %}
+            <div class="container">
+                <div class="zanders-maint-footer-inner">
+                    <div class="zanders-maint-footer-copy">
+                        {{ 'zanders.footer.copyrightNotice'|trans({'%year%': 'now'|date('Y')}) }}
+                    </div>
+                    <div class="zanders-maint-footer-links">
+                        {% if config('core.basicInformation.imprintPage') is not null %}
+                            <a href="{{ seoUrl('frontend.maintenance.singlepage', { id: config('core.basicInformation.imprintPage') }) }}"
+                               title="{{ 'general.imprintLink'|trans|sw_sanitize }}"
+                               class="zanders-maint-footer-link">
+                                {{ 'general.imprintLink'|trans|sw_sanitize }}
+                            </a>
+                        {% endif %}
+
+                        {% if config('core.basicInformation.privacyPage') is not null %}
+                            <a href="{{ seoUrl('frontend.maintenance.singlepage', { id: config('core.basicInformation.privacyPage') }) }}"
+                               title="{{ 'general.privacyLink'|trans|sw_sanitize }}"
+                               class="zanders-maint-footer-link">
+                                {{ 'general.privacyLink'|trans|sw_sanitize }}
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endblock %}
+    </footer>
+{% endblock %}
+

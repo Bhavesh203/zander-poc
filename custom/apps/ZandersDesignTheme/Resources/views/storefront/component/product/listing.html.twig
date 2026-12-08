@@ -272,6 +272,16 @@
                                         {% if showSorting and searchResult.availableSortings|length > 0 %}
                                             <label for="zandersSortFieldSelect" class="zanders-toolbar-label">Sort By :</label>
 
+                                            <span class="zanders-mobile-sort-trigger d-lg-none" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                                                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                                                    <circle cx="9" cy="7" r="2.2" fill="#ffffff"></circle>
+                                                    <circle cx="15" cy="17" r="2.2" fill="#ffffff"></circle>
+                                                </svg>
+                                                <span>SORT BY</span>
+                                            </span>
+
                                             {# Visible grouped Sort By dropdown (e.g. Name, Price, Topseller) #}
                                             <select id="zandersSortFieldSelect"
                                                     class="zanders-toolbar-select zanders-toolbar-select--sort js-zanders-sort-field"
@@ -319,6 +329,15 @@
                                     {% endblock %}
                                 </div>
                             </div>
+
+                            {# Tablet & Mobile (< 1024px) Shopping Options Dropdown Bar #}
+                            <button type="button"
+                                    class="zanders-mobile-shopping-options d-lg-none js-zanders-mobile-filter-trigger">
+                                <span>{{ 'zanders.listing.shoppingOptions'|trans|default('SHOPPING OPTIONS') }}</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
                         </div>
                     {% endblock %}
                 {% endif %}
@@ -456,6 +475,15 @@
                                     <span class="zanders-toolbar-label">per page</span>
                                 </div>
                             </div>
+
+                            {# Tablet & Mobile (< 1024px) Shopping Options Dropdown Bar #}
+                            <button type="button"
+                                    class="zanders-mobile-shopping-options d-lg-none js-zanders-mobile-filter-trigger">
+                                <span>{{ 'zanders.listing.shoppingOptions'|trans|default('SHOPPING OPTIONS') }}</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
                         </div>
                     {% endblock %}
                 {% endif %}
@@ -729,6 +757,17 @@
         } else {
             initAllListingToolbars();
         }
+
+        // Delegate mobile/tablet "SHOPPING OPTIONS" bar click to Shopware's offcanvas filter toggle
+        document.addEventListener('click', function (e) {
+            var trigger = e.target.closest('.js-zanders-mobile-filter-trigger');
+            if (!trigger) return;
+            e.preventDefault();
+            var filterToggle = document.querySelector('.filter-panel-wrapper-toggle');
+            if (filterToggle) {
+                filterToggle.click();
+            }
+        });
     })();
     </script>
 {% endblock %}

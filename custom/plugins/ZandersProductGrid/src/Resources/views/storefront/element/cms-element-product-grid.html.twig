@@ -23,11 +23,13 @@
     total: grid.total
     } %}
 
+    {% set hasMobileMore = grid.products and grid.products.count > 6 %}
     <div class="product-grid-wrapper" data-product-grid="true"
+        data-has-mobile-more="{{ hasMobileMore ? 'true' : 'false' }}"
         data-product-grid-options="{{ productGridOptions|json_encode }}">
 
         {% if grid.mobileLayout == 'slider' %}
-        <div class="product-grid-slider-controls d-md-none" data-product-grid-controls="true">
+        <div class="product-grid-slider-controls d-lg-none" data-product-grid-controls="true">
             <button type="button" class="product-grid-slider-btn prev" data-product-grid-prev="true"
                 aria-label="Previous">
                 <span>&#10094;</span>
@@ -46,6 +48,14 @@
             {% endblock %}
         </div>
 
+        {% if hasMobileMore %}
+        <div class="product-grid-mobile-more-wrap d-lg-none text-center mt-3 mb-0" data-product-grid-mobile-more-wrap="true">
+            <button type="button" class="btn btn-primary product-grid-mobile-more-btn" data-product-grid-mobile-more="true">
+                {{ 'zandersProductGrid.viewMore'|trans|default('VIEW MORE') }}
+            </button>
+        </div>
+        {% endif %}
+
         {% block element_product_grid_loader %}
         <div class="product-grid-loader text-center my-4 d-none" data-product-grid-loader="true">
             <div class="spinner-border text-primary" role="status">
@@ -57,7 +67,7 @@
 
         {% block element_product_grid_actions %}
         {% if grid.loadMode == 'load_more' %}
-        <div class="product-grid-action text-center mt-3 mb-4" data-product-grid-action="true">
+        <div class="product-grid-action text-center mt-3 mb-0" data-product-grid-action="true">
             <button type="button" class="btn btn-primary product-grid-load-more-btn px-4 py-2 font-weight-bold"
                 data-product-grid-button="true" {% if not grid.hasMore %}style="display: none;" {% endif %}>
                 {{ 'zandersProductGrid.loadMore'|trans }}
@@ -119,6 +129,18 @@
                     var endMsg = gridEl.querySelector('[data-product-grid-end="true"]');
                     var prevBtn = gridEl.querySelector('[data-product-grid-prev="true"]');
                     var nextBtn = gridEl.querySelector('[data-product-grid-next="true"]');
+                    var mobileMoreBtn = gridEl.querySelector('[data-product-grid-mobile-more="true"]');
+                    var mobileMoreWrap = gridEl.querySelector('[data-product-grid-mobile-more-wrap="true"]');
+
+                    if (mobileMoreBtn) {
+                        mobileMoreBtn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            gridEl.classList.add('is-mobile-expanded');
+                            if (mobileMoreWrap) {
+                                mobileMoreWrap.style.display = 'none';
+                            }
+                        });
+                    }
 
                     var isLoading = false;
                     var currentPage = parseInt(options.page, 10) || 1;
@@ -210,28 +232,28 @@
                         });
                     }
 
-                    // Bind mobile slider Previous button: scrolls one card width to the left
+                    // Bind mobile/tablet slider Previous button: scrolls one card width to the left
                     if (prevBtn) {
                         prevBtn.addEventListener('click', function (e) {
                             e.preventDefault();
-                            var scrollAmount = container.firstElementChild ? (container.firstElementChild.offsetWidth + 14) : 260;
+                            var scrollAmount = container.firstElementChild ? (container.firstElementChild.offsetWidth + 12) : 260;
                             container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
                         });
                     }
 
-                    // Bind mobile slider Next button: scrolls one card width to the right
+                    // Bind mobile/tablet slider Next button: scrolls one card width to the right
                     if (nextBtn) {
                         nextBtn.addEventListener('click', function (e) {
                             e.preventDefault();
-                            var scrollAmount = container.firstElementChild ? (container.firstElementChild.offsetWidth + 14) : 260;
+                            var scrollAmount = container.firstElementChild ? (container.firstElementChild.offsetWidth + 12) : 260;
                             container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
                         });
                     }
 
-                    // Mobile horizontal slider infinite scroll: load next batch when nearing right edge
+                    // Mobile/tablet horizontal slider infinite scroll: load next batch when nearing right edge
                     if (options.mobileLayout === 'slider' && container) {
                         container.addEventListener('scroll', function () {
-                            if (window.innerWidth < 768 && options.loadMode === 'infinite_scroll' && !isLoading && hasMore) {
+                            if (window.innerWidth < 1024 && options.loadMode === 'infinite_scroll' && !isLoading && hasMore) {
                                 if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 120) {
                                     loadNextPage();
                                 }
