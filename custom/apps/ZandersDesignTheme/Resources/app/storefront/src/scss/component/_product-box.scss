@@ -92,17 +92,25 @@ Matches Zanders product card design:
         justify-content: flex-start;
     }
 
+    .product-review-point,
+    .point-container {
+        display: flex;
+    }
+
     .product-rating {
         display: flex;
         align-items: center;
-        justify-content: center;
+        // justify-content: center;
         min-height: 20px;
         margin-bottom: 8px;
 
         .product-review-rating {
             display: inline-flex;
             align-items: center;
-            gap: 2px;
+
+            &>*+* {
+                margin-left: 2px;
+            }
         }
     }
 
@@ -192,9 +200,12 @@ Matches Zanders product card design:
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
         margin-bottom: 14px;
         width: 100%;
+
+        &>*+* {
+            margin-left: 8px;
+        }
 
         .product-card-qty-label {
             font-family: 'Poppins', sans-serif;
@@ -241,9 +252,8 @@ Matches Zanders product card design:
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 4px 10px;
-        width: 100%;
-        margin-bottom: 14px;
+        width: calc(100% + 10px);
+        margin: -2px -5px 12px;
         padding: 0;
         font-size: 16px;
         line-height: 19px;
@@ -253,9 +263,13 @@ Matches Zanders product card design:
         .price-col {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            margin: 2px 5px;
             white-space: nowrap;
             color: $sw-color-brand-primary;
+
+            &>*+* {
+                margin-left: 4px;
+            }
         }
 
         .primary-price-col {
@@ -269,7 +283,6 @@ Matches Zanders product card design:
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0;
     }
 
     /* Circular action icons row: Wishlist, Compare, Quick View */
@@ -277,9 +290,12 @@ Matches Zanders product card design:
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 16px;
         margin-bottom: 16px;
         width: 100%;
+
+        &>*+* {
+            margin-left: 16px;
+        }
 
         .product-card-icon-btn {
             all: unset;
@@ -299,8 +315,12 @@ Matches Zanders product card design:
             cursor: pointer;
             line-height: 1;
 
+            &+.product-card-icon-btn {
+                margin-left: 16px;
+            }
+
             .icon {
-                color: inherit !important;
+                color: inherit;
             }
 
             svg {
@@ -372,7 +392,7 @@ Matches Zanders product card design:
 
                 .icon,
                 svg {
-                    color: $white !important;
+                    color: $white;
                 }
 
                 &:hover {
@@ -389,8 +409,11 @@ Matches Zanders product card design:
     .product-card-action-buttons {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
         width: 100%;
+
+        &>*+* {
+            margin-left: 8px;
+        }
 
         .product-card-btn-add,
         .product-card-btn-buy,
@@ -492,8 +515,11 @@ Matches Zanders product card design:
         align-items: stretch;
         justify-content: space-between;
         text-align: left;
-        gap: 12px;
         height: 100%;
+
+        &>*+* {
+            margin-top: 12px;
+        }
     }
 
     .zanders-mc-media {
@@ -567,7 +593,10 @@ Matches Zanders product card design:
         z-index: 2;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+
+        &>*+* {
+            margin-top: 6px;
+        }
 
         .zanders-mc-float-btn {
             width: 32px;
@@ -616,17 +645,24 @@ Matches Zanders product card design:
     .zanders-mc-content {
         display: flex;
         flex-direction: column;
-        gap: 6px;
         flex: 1 1 auto;
+
+        &>*+* {
+            margin-top: 6px;
+        }
     }
 
     .zanders-mc-meta-row {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 6px;
+        margin: -3px;
         font-size: 11px;
         color: $zanders-slate-500;
+
+        &>* {
+            margin: 3px;
+        }
 
         .zanders-mc-sku {
             font-weight: 700;
@@ -672,8 +708,11 @@ Matches Zanders product card design:
         .zanders-mc-price-main {
             display: flex;
             align-items: baseline;
-            gap: 8px;
             margin-bottom: 6px;
+
+            &>*+* {
+                margin-left: 8px;
+            }
         }
 
         .zanders-mc-price-now {
@@ -693,7 +732,11 @@ Matches Zanders product card design:
         .zanders-mc-price-chips {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            margin: -3px;
+
+            &>* {
+                margin: 3px;
+            }
 
             .zanders-mc-chip {
                 font-size: 11px;
@@ -710,15 +753,21 @@ Matches Zanders product card design:
     .zanders-mc-form {
         display: flex;
         flex-direction: column;
-        gap: 8px;
         padding-top: 10px;
         border-top: 1px solid $zanders-slate-100;
+
+        &>*+* {
+            margin-top: 8px;
+        }
     }
 
     .zanders-mc-buy-row {
         display: flex;
         align-items: center;
-        gap: 8px;
+
+        &>*+* {
+            margin-left: 8px;
+        }
 
         .zanders-mc-qty-input {
             width: 54px;
@@ -807,8 +856,12 @@ Matches Zanders product card design:
         .zanders-mc-body {
             flex-direction: row;
             align-items: center;
-            gap: 20px;
             padding: 16px;
+
+            &>*+* {
+                margin-top: 0;
+                margin-left: 20px;
+            }
         }
 
         .zanders-mc-media {
@@ -842,8 +895,12 @@ Matches Zanders product card design:
         .zanders-mc-body {
             flex-direction: row;
             align-items: center;
-            gap: 16px;
             padding: 14px 16px;
+
+            &>*+* {
+                margin-top: 0;
+                margin-left: 16px;
+            }
         }
 
         .zanders-mc-content {
@@ -876,12 +933,20 @@ Matches Zanders product card design:
             font-size: 13px;
             line-height: 17px;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            width: calc(100% + 8px);
+            margin: -2px -4px 12px;
+
+            .price-col {
+                margin: 2px 4px;
+            }
         }
 
         .product-card-action-icons {
-            gap: 10px;
             margin-bottom: 14px;
+
+            &>*+* {
+                margin-left: 10px;
+            }
 
             .product-card-icon-btn {
                 width: 38px;
@@ -890,7 +955,9 @@ Matches Zanders product card design:
         }
 
         .product-card-action-buttons {
-            gap: 6px;
+            &>*+* {
+                margin-left: 6px;
+            }
 
             .product-card-btn-add,
             .product-card-btn-buy,
@@ -899,6 +966,54 @@ Matches Zanders product card design:
                 font-size: 12px;
                 padding: 9px 6px;
             }
+        }
+    }
+
+    .card.product-box .card-body,
+    .product-box .card-body {
+        padding: 12px;
+    }
+
+    .card.product-box .product-card-action-buttons .product-card-btn-add,
+    .card.product-box .product-card-action-buttons .product-card-btn-buy {
+        font-size: 14px;
+        line-height: 16px;
+        padding: 10px;
+    }
+
+    .card.product-box .product-card-action-icons .product-card-icon-btn+.product-card-icon-btn,
+    .product-box .product-card-action-icons .product-card-icon-btn+.product-card-icon-btn {
+        margin-left: 12px;
+    }
+
+    .card.product-box .product-name,
+    .product-box .product-name {
+        font-size: 16px;
+        line-height: 20px;
+        min-height: 40px;
+    }
+
+    .card.product-box .product-card-secondary-prices,
+    .product-box .product-card-secondary-prices {
+
+        font-size: 13px;
+        line-height: 16px;
+
+    }
+
+    .card.product-box .product-card-meta .product-card-meta-item,
+    .product-box .product-card-meta .product-card-meta-item {
+        font-size: 14px;
+        line-height: 16px;
+    }
+
+    .cms-listing-row {
+        --bs-gutter-x: 16px;
+        margin-inline: -8px;
+
+        &>.cms-listing-col {
+            padding-inline: 8px;
+            margin-bottom: 16px;
         }
     }
 }
@@ -979,7 +1094,11 @@ Matches Zanders product card design:
             .zanders-mc-body {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 10px;
+
+                &>*+* {
+                    margin-left: 0;
+                    margin-top: 10px;
+                }
             }
 
             .zanders-mc-form {
@@ -994,96 +1113,34 @@ Matches Zanders product card design:
 
 @include media-breakpoint-down(sm) {
 
-    .card.product-box,
-    .product-box {
-        .card-body {
-            padding: clamp(12px, 3.5vw, 14px) clamp(10px, 3vw, 12px);
-        }
+    .cms-element-product-listing.is-view-list .card.product-box .card-body,
+    .cms-element-product-listing.is-view-list .product-box .card-body {
+        padding: 8px;
+    }
 
-        .product-image-wrapper {
-            height: clamp(125px, 36vw, 145px);
-            max-height: clamp(125px, 36vw, 145px);
-            margin-bottom: 12px;
+    .cms-element-product-listing.is-view-list .card.product-box .product-image-wrapper,
+    .cms-element-product-listing.is-view-list .product-box .product-image-wrapper {
+        flex: 0 0 95px;
+        width: 95px;
+        height: 95px;
+        max-height: 130px;
+    }
 
-            .product-image {
-                max-height: clamp(120px, 34vw, 135px);
-            }
-        }
-
-        .product-name {
-            font-size: 14px;
-            line-height: 17px;
-            min-height: 34px;
-            margin-bottom: 8px;
-            color: $black;
-        }
-
-        .product-card-meta {
-            margin-bottom: 8px;
-
-            .product-card-meta-item {
-                font-size: 13px;
-                line-height: 15px;
-            }
-        }
-
-        .product-card-price-primary .primary-price-value {
-            font-size: 13px;
-            line-height: 15px;
-        }
-
-        .product-card-qty-row {
-            margin-bottom: 10px;
-
-            .product-card-qty-input {
-                width: 54px;
-                height: 28px;
-                font-size: 13px;
-            }
-        }
-
-        .product-card-secondary-prices {
-            font-size: 13px;
-            line-height: 15px;
-            margin-bottom: 12px;
-            justify-content: center;
-            gap: 4px clamp(10px, 3vw, 14px);
-        }
-
-        .product-card-action-icons {
-            gap: 10px;
-            margin-bottom: 10px;
-
-            .product-card-icon-btn {
-                width: 32px;
-                height: 32px;
-
-                svg {
-                    width: 18px;
-                    height: 18px;
-                }
-            }
-        }
-
-        .product-card-action-buttons {
-            gap: clamp(6px, 2vw, 8px);
-
-            .product-card-btn-add,
-            .product-card-btn-buy {
-                font-size: clamp(11px, 3vw, 12px);
-                line-height: 15px;
-                padding: 8px clamp(4px, 1.5vw, 6px);
-                letter-spacing: 0.1px;
-            }
-        }
+    .cms-element-product-listing.is-view-list .card.product-box .product-info,
+    .cms-element-product-listing.is-view-list .product-box .product-info {
+        margin-left: 8px;
     }
 
     .cms-element-product-listing.is-view-list .product-box.is-modern-card {
         .zanders-mc-body {
             flex-direction: column;
             align-items: stretch;
-            gap: 12px;
             padding: 14px;
+
+            &>*+* {
+                margin-left: 0;
+                margin-top: 12px;
+            }
         }
 
         .zanders-mc-media {

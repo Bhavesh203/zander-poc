@@ -106,6 +106,27 @@
     },
     "pdp": {
       "writeReview": "Write a review"
+    },
+    "error404": {
+      "badge": "Error 404 • Off Target",
+      "goBack": "Go Back",
+      "helpfulLinks": "Quick Destinations",
+      "browseCategory": "Explore category",
+      "homeSub": "Featured deals & catalog",
+      "searchSub": "Find SKU or brand",
+      "cartSub": "Review your cart",
+      "accountSub": "Orders & profile"
+    },
+    "maintenance": {
+      "headerStatus": "Scheduled Maintenance",
+      "badge": "Maintenance • In Progress",
+      "refreshButton": "Refresh Page",
+      "card1Title": "System Upgrades",
+      "card1Sub": "Improving catalog performance and reliability",
+      "card2Title": "Data Protected",
+      "card2Sub": "Your account, orders, and cart remain safe",
+      "card3Title": "Auto-Refresh",
+      "card3Sub": "This page checks automatically every 30s"
     }
   }
 }

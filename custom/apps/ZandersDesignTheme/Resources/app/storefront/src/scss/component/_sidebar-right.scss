@@ -161,9 +161,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
             padding: 9px 16px;
             border-bottom: 1px solid $zanders-color-dark-bg; // Solid dark line divider between items
+
+            &>*+* {
+                margin-left: 8px;
+            }
 
             .zanders-compare-item-name {
                 font-size: 14px;
@@ -183,6 +186,7 @@
                 color: $black;
                 font-weight: 500;
                 flex: 0 0 auto;
+                margin-left: 8px;
                 padding: 0 2px;
                 transition: color 0.15s ease;
 
@@ -216,8 +220,8 @@
             font-weight: 600;
             color: $sw-color-brand-primary;
             text-transform: uppercase;
-            text-decoration: underline !important;
-            text-decoration-color: $sw-color-brand-primary !important;
+            text-decoration: underline;
+            text-decoration-color: $sw-color-brand-primary;
             letter-spacing: 0.3px;
 
             &:hover {
@@ -278,5 +282,33 @@
                 }
             }
         }
+    }
+}
+
+@include media-breakpoint-down(xl) {
+    .zanders-sidebar-right .zanders-compare-actions {
+        padding: 8px;
+    }
+
+    .zanders-sidebar-right .zanders-compare-items-list .zanders-compare-item,
+    .zanders-sidebar-right .zanders-sidebar-recent-body .zanders-sidebar-recent-item {
+        padding: 8px;
+
+        a {
+            font-size: 13px;
+            line-height: 15px;
+        }
+    }
+
+    .zanders-sidebar-right .zanders-compare-actions .zanders-compare-submit-btn {
+        padding: 8px;
+    }
+
+    .zanders-sidebar-right .zanders-sidebar-dark-btn,
+    .zanders-sidebar-right .zanders-sidebar-box-header {
+        padding: 10px;
+        font-size: 14px;
+        line-height: 16px;
+        font-weight: 500;
     }
 }

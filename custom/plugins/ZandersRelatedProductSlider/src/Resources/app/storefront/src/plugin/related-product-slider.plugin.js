@@ -14,6 +14,11 @@ export default class RelatedProductSliderPlugin extends Plugin {
     };
 
     init() {
+        if (this.el.dataset.zandersSliderInitialized === '1') {
+            return;
+        }
+        this.el.dataset.zandersSliderInitialized = '1';
+
         this.track = this.el.querySelector(this.options.trackSelector);
         this.prevBtn = this.el.querySelector(this.options.prevButtonSelector);
         this.nextBtn = this.el.querySelector(this.options.nextButtonSelector);

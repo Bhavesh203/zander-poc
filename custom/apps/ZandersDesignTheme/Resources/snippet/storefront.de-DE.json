@@ -88,6 +88,27 @@
     },
     "pdp": {
       "writeReview": "Bewertung schreiben"
+    },
+    "error404": {
+      "badge": "Fehler 404 • Nicht gefunden",
+      "goBack": "Zurück",
+      "helpfulLinks": "Schnellzugriff",
+      "browseCategory": "Kategorie entdecken",
+      "homeSub": "Angebote & Katalog",
+      "searchSub": "Artikel oder Marke finden",
+      "cartSub": "Warenkorb ansehen",
+      "accountSub": "Bestellungen & Profil"
+    },
+    "maintenance": {
+      "headerStatus": "Wartungsarbeiten",
+      "badge": "Wartung • In Bearbeitung",
+      "refreshButton": "Seite neu laden",
+      "card1Title": "System-Updates",
+      "card1Sub": "Verbesserung von Leistung und Zuverlässigkeit",
+      "card2Title": "Daten geschützt",
+      "card2Sub": "Konto, Bestellungen und Warenkorb bleiben sicher",
+      "card3Title": "Auto-Aktualisierung",
+      "card3Sub": "Diese Seite lädt automatisch alle 30 Sekunden"
     }
   }
 }

@@ -210,7 +210,10 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
         .zanders-form-check {
             display: flex;
             align-items: center;
-            gap: 8px;
+
+            & > * + * {
+                margin-left: 8px;
+            }
 
             .zanders-check-input {
                 width: 16px;
@@ -233,8 +236,11 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
                 margin: 0;
+
+                & > * + * {
+                    margin-left: 6px;
+                }
             }
         }
 
@@ -392,7 +398,9 @@ Matches live Zanders site (https://shop2.gzanders.com/customer/account/login/):
 @include media-breakpoint-down(lg) {
     .account-register .zanders-account-login-row,
     .zanders-account-login-row {
-        gap: 24px;
+        & > * + * {
+            margin-top: 24px;
+        }
     }
 }
 

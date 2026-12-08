@@ -17,10 +17,18 @@
         <div class="account-aside zanders-account-aside">
             <div class="card account-menu-inner">
                 {% block page_account_sidebar_header %}
-                    <div class="card-header account-aside-header zanders-account-aside-header">
+                    <div class="card-header account-aside-header zanders-account-aside-header js-zanders-account-aside-toggle"
+                         role="button"
+                         tabindex="0"
+                         aria-expanded="false">
                         <div class="account-aside-title">
                             {{ 'account.myAccount'|trans|default('MY ACCOUNT') }}
                         </div>
+                        <span class="zanders-account-aside-chevron d-lg-none" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
                     </div>
                 {% endblock %}
 
@@ -110,6 +118,19 @@
                 {% endblock %}
             </div>
         </div>
+
+        <script>
+            (function () {
+                document.addEventListener('click', function (e) {
+                    var toggle = e.target.closest('.js-zanders-account-aside-toggle');
+                    if (!toggle || window.innerWidth >= 1024) return;
+                    var aside = toggle.closest('.zanders-account-aside');
+                    if (!aside) return;
+                    var isOpen = aside.classList.toggle('is-mobile-open');
+                    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            })();
+        </script>
 
     {% else %}
         {# ========================================================================= #}

@@ -30,12 +30,12 @@
     <article class="order-wrapper zanders-order-wrapper" aria-label="{{ 'account.orderItemAriaLabel'|trans({ '%order_number%': order.orderNumber }) }}">
         {# --- 1. Order Header: Date, Order Number, Status, Context Menu --- #}
         <div class="order-item-header zanders-order-item-header">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                <div class="d-flex align-items-center flex-wrap gap-3">
-                    <span class="zanders-order-number-badge">
+            <div class="d-flex align-items-center justify-content-between flex-wrap mb-3">
+                <div class="d-flex align-items-center flex-wrap me-2">
+                    <span class="zanders-order-number-badge me-3">
                         #{{ order.orderNumber }}
                     </span>
-                    <span class="zanders-order-date text-muted">
+                    <span class="zanders-order-date text-muted me-3">
                         {{ 'account.orderHeadline'|trans|trim(': ')|default('Order date') }}: <strong>{{ order.orderDateTime|date('d M Y') }}</strong>
                     </span>
                     <span class="badge zanders-status-pill zanders-status-{{ orderState|lower }}">

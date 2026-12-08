@@ -105,10 +105,13 @@ Zanders-styled Quick View modal for previewing products:
 
         .quickview-thumbnails-row {
             display: flex;
-            gap: 8px;
             margin-top: 10px;
             overflow-x: auto;
             padding-bottom: 4px;
+
+            & > * + * {
+                margin-left: 8px;
+            }
 
             .qv-thumb-btn {
                 width: 54px;
@@ -175,10 +178,13 @@ Zanders-styled Quick View modal for previewing products:
         .quickview-meta {
             display: flex;
             flex-direction: column;
-            gap: 3px;
             margin-bottom: 12px;
             padding-bottom: 12px;
             border-bottom: 1px solid $zanders-gray-120;
+
+            & > * + * {
+                margin-top: 3px;
+            }
 
             .quickview-meta-row {
                 font-size: 13px;
@@ -220,14 +226,20 @@ Zanders-styled Quick View modal for previewing products:
 
             .quickview-price-secondary {
                 display: flex;
-                gap: 16px;
                 font-size: 13px;
                 font-weight: 600;
                 color: $zanders-color-primary-accent;
 
+                & > * + * {
+                    margin-left: 16px;
+                }
+
                 .price-item {
                     display: inline-flex;
-                    gap: 4px;
+
+                    & > * + * {
+                        margin-left: 4px;
+                    }
 
                     .price-lbl {
                         color: $zanders-color-primary-accent;
@@ -258,8 +270,11 @@ Zanders-styled Quick View modal for previewing products:
         .quickview-qty-row {
             display: flex;
             align-items: center;
-            gap: 10px;
             margin-bottom: 14px;
+
+            & > * + * {
+                margin-left: 10px;
+            }
 
             .quickview-qty-label {
                 font-size: 14px;
@@ -327,8 +342,11 @@ Zanders-styled Quick View modal for previewing products:
         /* Action buttons row */
         .quickview-action-buttons {
             display: flex;
-            gap: 10px;
             width: 100%;
+
+            & > * + * {
+                margin-left: 10px;
+            }
 
             .qv-btn-add,
             .qv-btn-buy {
@@ -336,12 +354,12 @@ Zanders-styled Quick View modal for previewing products:
                 background-color: $zanders-color-primary-accent;
                 border: 1px solid $zanders-color-primary-accent;
                 color: $white;
-                font-family: 'Roboto', sans-serif !important;
-                font-size: 16px !important;
-                font-weight: 500 !important;
-                line-height: 100% !important;
-                letter-spacing: 0 !important;
-                text-transform: uppercase !important;
+                font-family: 'Roboto', sans-serif;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 100%;
+                letter-spacing: 0;
+                text-transform: uppercase;
                 border-radius: 2px;
                 padding: 10px 10px;
                 text-align: center;
@@ -382,8 +400,11 @@ Zanders-styled Quick View modal for previewing products:
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
                 text-decoration: none;
+
+                & > * + * {
+                    margin-left: 6px;
+                }
                 transition: color 0.2s ease;
 
                 svg {
@@ -559,6 +580,7 @@ Default Shopware-style notification for adding/removing items to wishlist
         opacity: 0;
         transform: translateY(-16px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -572,6 +594,7 @@ Default Shopware-style notification for adding/removing items to wishlist
 }
 
 @include media-breakpoint-down(sm) {
+
     .modal.quickview-modal,
     #zanders-quickview-modal {
         .modal-dialog {

@@ -50,9 +50,9 @@
                                 <li class="line-item line-item-product is-order zanders-line-item-row">
                                     <div class="row align-items-center g-3">
                                         {# Product Info: Image + Title + SKU #}
-                                        <div class="col-12 col-md-6 d-flex align-items-center gap-3">
+                                        <div class="col-12 col-md-6 d-flex align-items-center">
                                             {# Product Image Thumbnail #}
-                                            <div class="zanders-item-thumbnail flex-shrink-0">
+                                            <div class="zanders-item-thumbnail flex-shrink-0 me-3">
                                                 {% if lineItem.cover.url %}
                                                     <img src="{{ lineItem.cover.url }}" alt="{{ lineItem.label }}" class="img-fluid" />
                                                 {% else %}

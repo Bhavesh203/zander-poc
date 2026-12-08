@@ -12,9 +12,18 @@
     <div class="cms-page wishlist-page zanders-wishlist-page container">
         {% if context.customer and not context.customer.guest %}
             <div class="account account-content zanders-account-shell row g-4">
-                {# Mobile & Tablet Horizontal Account Navigation Tabs (<= 991.98px) #}
+                {# Mobile & Tablet Account Navigation Dropdown (< 1024px) #}
                 <div class="col-12 d-lg-none">
-                    <nav class="zanders-account-mobile-nav" aria-label="{{ 'account.myAccount'|trans|striptags }}">
+                    <div class="zanders-account-mobile-dropdown">
+                        <button type="button"
+                                class="zanders-account-mobile-dropdown-toggle js-zanders-account-mobile-toggle"
+                                aria-expanded="false">
+                            <span>{{ 'account.myAccount'|trans|default('MY ACCOUNT') }}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <nav class="zanders-account-mobile-nav" aria-label="{{ 'account.myAccount'|trans|striptags }}">
                         <a href="{{ path('frontend.account.home.page') }}" class="zanders-account-mobile-tab">
                             {{ 'account.overviewLink'|trans|sw_sanitize }}
                         </a>
@@ -33,8 +42,23 @@
                         <a href="{{ path('frontend.account.logout.page') }}" class="zanders-account-mobile-tab zanders-account-mobile-tab--logout">
                             {{ 'account.logout'|trans|sw_sanitize }}
                         </a>
-                    </nav>
+                        </nav>
+                    </div>
                 </div>
+                <script>
+                    (function () {
+                        if (window.__zandersAccountMobileDropdownInit) return;
+                        window.__zandersAccountMobileDropdownInit = true;
+                        document.addEventListener('click', function (e) {
+                            var btn = e.target.closest('.js-zanders-account-mobile-toggle');
+                            if (!btn) return;
+                            var wrap = btn.closest('.zanders-account-mobile-dropdown');
+                            if (!wrap) return;
+                            var isOpen = wrap.classList.toggle('is-open');
+                            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                        });
+                    })();
+                </script>
 
                 <div class="account-content-aside col-lg-3 d-none d-lg-block">
                     {% sw_include '@Storefront/storefront/page/account/sidebar.html.twig' with {

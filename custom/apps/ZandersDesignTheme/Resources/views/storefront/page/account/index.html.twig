@@ -90,9 +90,9 @@
 {% block page_account_overview_newest_order %}
     {% if page.newestOrder %}
         <div class="account-overview-newest-order zanders-overview-newest-order mt-2">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center justify-content-between flex-wrap mb-3">
                 {% block page_account_overview_newest_order_title %}
-                    <h2 class="zanders-overview-section-heading m-0">
+                    <h2 class="zanders-overview-section-heading m-0 me-2">
                         {{ 'account.overviewNewestOrderHeader'|trans|sw_sanitize }}
                     </h2>
                 {% endblock %}
