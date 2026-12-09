@@ -77,7 +77,7 @@ toggle and Prev / Next arrows
         1. TOP 2-COLUMN PRODUCT SHOWCASE
         ================================================================= #}
         <section class="zanders-pdp-showcase">
-            <div class="row g-4 align-items-start">
+            <div class="row g-4 align-items-start zander-pdp-row">
 
                 {# Left Column: Gallery Main Frame + Thumbnail Grid #}
                 <div class="col-12 col-lg-7 zanders-pdp-gallery-col">
@@ -119,21 +119,19 @@ toggle and Prev / Next arrows
                                 data-product-id="{{ id }}"
                                 data-add-to-wishlist-options="{{ addToWishlistOptions|json_encode }}">
                                 <span class="icon-wishlist-not-added">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
+                                    <svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                         <path
-                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                                        </path>
+                                            d="M16.44 3.10001C14.63 3.10001 13.01 3.98001 12 5.33001C10.99 3.98001 9.37 3.10001 7.56 3.10001C4.49 3.10001 2 5.60001 2 8.69001C2 9.88001 2.19 10.98 2.52 12C4.1 17 8.97 19.99 11.38 20.81C11.72 20.93 12.28 20.93 12.62 20.81C15.03 19.99 19.9 17 21.48 12C21.81 10.98 22 9.88001 22 8.69001C22 5.60001 19.51 3.10001 16.44 3.10001Z"
+                                            fill="currentColor" />
                                     </svg>
                                 </span>
                                 <span class="icon-wishlist-added">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#991020" stroke="#991020"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        aria-hidden="true">
+                                    <svg class="icon icon-heart-fill" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                         <path
-                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                                        </path>
+                                            d="M16.44 3.10001C14.63 3.10001 13.01 3.98001 12 5.33001C10.99 3.98001 9.37 3.10001 7.56 3.10001C4.49 3.10001 2 5.60001 2 8.69001C2 9.88001 2.19 10.98 2.52 12C4.1 17 8.97 19.99 11.38 20.81C11.72 20.93 12.28 20.93 12.62 20.81C15.03 19.99 19.9 17 21.48 12C21.81 10.98 22 9.88001 22 8.69001C22 5.60001 19.51 3.10001 16.44 3.10001Z"
+                                            fill="currentColor" />
                                     </svg>
                                 </span>
                             </button>
@@ -282,8 +280,7 @@ toggle and Prev / Next arrows
                                 <input type="number" id="zandersPdpQty" name="lineItems[{{ id }}][quantity]"
                                     value="{{ product.minPurchase ?: 1 }}" min="{{ product.minPurchase ?: 1 }}"
                                     max="{{ product.maxPurchase ?: 999 }}" step="{{ product.purchaseSteps ?: 1 }}"
-                                    placeholder="00"
-                                    class="form-control zanders-pdp-qty-input js-zanders-pdp-qty">
+                                    placeholder="00" class="form-control zanders-pdp-qty-input js-zanders-pdp-qty">
                             </div>
 
                             <div class="zanders-pdp-cta-wrap">
@@ -730,7 +727,8 @@ toggle and Prev / Next arrows
     #}
     <script>
         (function () {
-            var currencySymbol = {{ context.currency.symbol|json_encode|raw }};
+            var currencySymbol = {{ context.currency.symbol| json_encode | raw
+        }};
 
         /**
          * Initializes thumbnail click switching for the main product gallery.
@@ -844,9 +842,10 @@ toggle and Prev / Next arrows
             try {
                 var storageKey = 'zanders-recently-viewed-products';
                 var currentProduct = {
-                    id: {{ id|json_encode|raw }},
-                    name: {{ name|json_encode|raw }},
-                    url: window.location.pathname + window.location.search
+                    id: {{ id| json_encode | raw
+            }},
+        name: {{ name|json_encode|raw }},
+        url: window.location.pathname + window.location.search
                 };
         var items = [];
         var raw = localStorage.getItem(storageKey);

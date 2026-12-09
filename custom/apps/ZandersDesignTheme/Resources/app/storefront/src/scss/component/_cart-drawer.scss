@@ -22,7 +22,7 @@ Exact Match to Zanders Reference Mockup:
     right: 0;
     top: 0;
     bottom: 0;
-    font-family: 'Poppins', sans-serif;
+
     background-color: $white;
     box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
     border-left: none;
@@ -128,7 +128,7 @@ Exact Match to Zanders Reference Mockup:
     .zanders-btn-continue-shopping {
         background-color: $sw-color-brand-primary;
         color: $white;
-        font-family: 'Poppins', sans-serif;
+
         font-size: 13px;
         font-weight: 700;
         text-transform: uppercase;
@@ -231,7 +231,7 @@ Exact Match to Zanders Reference Mockup:
             display: flex;
             align-items: center;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 8px;
             }
 
@@ -378,7 +378,7 @@ Exact Match to Zanders Reference Mockup:
     }
 
     .zanders-cart-subtotal-text {
-        font-family: 'Poppins', sans-serif;
+
         font-size: 14px;
         font-weight: 700;
         color: $zanders-gray-950;
@@ -386,7 +386,7 @@ Exact Match to Zanders Reference Mockup:
     }
 
     .zanders-free-shipping-text {
-        font-family: 'Poppins', sans-serif;
+
         font-size: 13px;
         color: $zanders-gray-950;
 
