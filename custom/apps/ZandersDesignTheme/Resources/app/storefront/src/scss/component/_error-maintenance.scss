@@ -6,7 +6,7 @@ body.zanders-maintenance-body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: #f8fafc;
+    background-color: $zanders-slate-50;
     background-image:
         radial-gradient(circle at 15% 20%, rgba($sw-color-brand-primary, 0.05) 0%, transparent 45%),
         radial-gradient(circle at 85% 80%, rgba(15, 23, 42, 0.04) 0%, transparent 45%);
@@ -15,7 +15,7 @@ body.zanders-maintenance-body {
 /* Header */
 .zanders-maint-header {
     background-color: $white;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid $zanders-slate-200;
     padding: 14px 0;
 }
 
@@ -26,7 +26,7 @@ body.zanders-maintenance-body {
     flex-wrap: wrap;
     margin: -6px;
 
-    & > * {
+    &>* {
         margin: 6px;
     }
 }
@@ -43,14 +43,14 @@ body.zanders-maintenance-body {
     align-items: center;
     padding: 6px 12px;
     border-radius: 999px;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    font-family: 'Poppins', sans-serif;
+    background-color: $zanders-slate-50;
+    border: 1px solid $zanders-slate-200;
+
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #475569;
+    color: $zanders-slate-600;
 
     .zanders-maint-status-dot {
         width: 8px;
@@ -79,7 +79,7 @@ body.zanders-maintenance-body {
     max-width: 840px;
     margin: 0 auto;
     background-color: $white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid $zanders-slate-200;
     border-radius: 10px;
     box-shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
     overflow: hidden;
@@ -109,7 +109,7 @@ body.zanders-maintenance-body {
     background-color: rgba($sw-color-brand-primary, 0.08);
     border: 1px solid rgba($sw-color-brand-primary, 0.22);
     color: $sw-color-brand-primary;
-    font-family: 'Poppins', sans-serif;
+
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.9px;
@@ -146,17 +146,20 @@ body.zanders-maintenance-body {
     from {
         transform: rotate(0deg);
     }
+
     to {
         transform: rotate(360deg);
     }
 }
 
 @keyframes zanders-maint-pulse {
+
     0%,
     100% {
         opacity: 1;
         transform: scale(1);
     }
+
     50% {
         opacity: 0.45;
         transform: scale(0.9);
@@ -164,7 +167,7 @@ body.zanders-maintenance-body {
 }
 
 .zanders-maint-title {
-    font-family: 'Poppins', sans-serif;
+
     font-size: 28px;
     font-weight: 700;
     color: $zanders-color-dark-text;
@@ -177,7 +180,7 @@ body.zanders-maintenance-body {
     margin: 0 auto 26px;
     font-size: 14.5px;
     line-height: 1.65;
-    color: #475569;
+    color: $zanders-slate-600;
 }
 
 .zanders-maint-actions {
@@ -187,7 +190,7 @@ body.zanders-maintenance-body {
     flex-wrap: wrap;
     margin: -6px;
 
-    & > * {
+    &>* {
         margin: 6px;
     }
 }
@@ -198,7 +201,7 @@ body.zanders-maintenance-body {
     align-items: center;
     justify-content: center;
     padding: 10px 22px;
-    font-family: 'Poppins', sans-serif;
+
     font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
@@ -218,21 +221,21 @@ body.zanders-maintenance-body {
 
 .zanders-maint-support-btn {
     background-color: $white;
-    border: 1px solid #cbd5e1;
+    border: 1px solid $zanders-slate-300;
     color: $zanders-color-dark-text;
 
     &:hover,
     &:focus {
-        background-color: #f1f5f9;
-        border-color: #94a3b8;
+        background-color: $zanders-slate-100;
+        border-color: $zanders-slate-400;
         color: $zanders-color-dark-text;
     }
 }
 
 /* Highlights Strip */
 .zanders-maint-highlights {
-    background-color: #f8fafc;
-    border-top: 1px solid #e2e8f0;
+    background-color: $zanders-slate-50;
+    border-top: 1px solid $zanders-slate-200;
     padding: 24px 36px 28px;
 }
 
@@ -242,7 +245,7 @@ body.zanders-maintenance-body {
     height: 100%;
     padding: 14px 16px;
     background-color: $white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid $zanders-slate-200;
     border-radius: 6px;
 }
 
@@ -264,7 +267,7 @@ body.zanders-maintenance-body {
 }
 
 .zanders-maint-info-title {
-    font-family: 'Poppins', sans-serif;
+
     font-size: 13px;
     font-weight: 600;
     color: $zanders-color-dark-text;
@@ -274,13 +277,13 @@ body.zanders-maintenance-body {
 .zanders-maint-info-sub {
     font-size: 12px;
     line-height: 1.45;
-    color: #64748b;
+    color: $zanders-slate-500;
 }
 
 /* Footer */
 .zanders-maint-footer {
     background-color: $white;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid $zanders-slate-200;
     padding: 16px 0;
 }
 
@@ -291,14 +294,14 @@ body.zanders-maintenance-body {
     flex-wrap: wrap;
     margin: -6px;
 
-    & > * {
+    &>* {
         margin: 6px;
     }
 }
 
 .zanders-maint-footer-copy {
     font-size: 12px;
-    color: #64748b;
+    color: $zanders-slate-500;
 }
 
 .zanders-maint-footer-links {
@@ -306,7 +309,7 @@ body.zanders-maintenance-body {
     align-items: center;
     flex-wrap: wrap;
 
-    & > * + * {
+    &>*+* {
         margin-left: 18px;
     }
 }
@@ -314,7 +317,7 @@ body.zanders-maintenance-body {
 .zanders-maint-footer-link {
     font-size: 12px;
     font-weight: 500;
-    color: #475569;
+    color: $zanders-slate-600;
     text-decoration: none;
     transition: color 0.15s ease;
 
@@ -346,4 +349,3 @@ body.zanders-maintenance-body {
         text-align: center;
     }
 }
-

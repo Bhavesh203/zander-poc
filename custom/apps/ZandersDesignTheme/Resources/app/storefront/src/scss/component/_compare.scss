@@ -18,7 +18,7 @@
     margin-bottom: 24px;
 
     .product-compare-main-header.zanders-compare-title {
-        font-family: 'Poppins', sans-serif;
+
         font-size: 28px;
         font-weight: 700;
         color: $sw-color-brand-primary;
@@ -38,7 +38,7 @@
 
 // 2. Compare Action Toolbar (Print, Clear All, Show Only Differences)
 .compare-product-container {
-    font-family: 'Poppins', sans-serif;
+
     padding-bottom: 48px;
 
     .action-row.zanders-compare-toolbar {
@@ -52,11 +52,11 @@
         border: 1px solid $zanders-gray-190;
         border-radius: 4px;
 
-        & > * {
+        &>* {
             margin-block: 7px;
         }
 
-        & > * + * {
+        &>*+* {
             margin-left: 14px;
         }
     }
@@ -67,7 +67,7 @@
         flex-wrap: wrap;
         margin: -5px;
 
-        & > * {
+        &>* {
             margin: 5px;
         }
     }
@@ -78,10 +78,10 @@
         justify-content: center;
         padding: 8px 16px;
 
-        & > * + * {
+        &>*+* {
             margin-left: 7px;
         }
-        font-family: 'Poppins', sans-serif;
+
         font-size: 13px;
         font-weight: 600;
         text-transform: uppercase;
@@ -89,7 +89,9 @@
         border-radius: 3px;
         line-height: 1.25;
         box-shadow: none;
-        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        transition: background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 
         .zanders-compare-btn-icon {
             flex-shrink: 0;
@@ -131,7 +133,7 @@
         margin: 0;
         padding-left: 0;
 
-        & > * + * {
+        &>*+* {
             margin-left: 10px;
         }
 
@@ -316,7 +318,7 @@
                     }
 
                     .accordion-button {
-                        font-family: 'Poppins', sans-serif;
+
                         font-size: 13.5px;
                         font-weight: 700;
                         color: $sw-color-brand-primary;
@@ -325,7 +327,7 @@
                         background-color: transparent;
                         padding: 0;
 
-                        & > * + * {
+                        &>*+* {
                             margin-left: 8px;
                         }
 
@@ -401,7 +403,7 @@
         justify-content: center;
         padding: 12px 6px;
 
-        & > * + * {
+        &>*+* {
             margin-top: 8px;
         }
     }
@@ -532,9 +534,10 @@
             align-items: center;
             margin-bottom: 8px;
 
-            & > * + * {
+            &>*+* {
                 margin-top: 4px;
             }
+
             font-size: 12px;
             line-height: 1.35;
         }
@@ -586,7 +589,7 @@
             margin: 0 -2.5px 8px;
             width: calc(100% + 5px);
 
-            & > * {
+            &>* {
                 margin: 2.5px;
             }
         }
@@ -596,9 +599,10 @@
             align-items: center;
             padding: 2px 8px;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 4px;
             }
+
             background-color: $zanders-gray-70;
             border: 1px solid $zanders-gray-180;
             border-radius: 3px;
@@ -643,7 +647,7 @@
             background-color: $sw-color-brand-primary;
             border: 1px solid $sw-color-brand-primary;
             color: $white;
-            font-family: 'Poppins', sans-serif;
+
             font-size: 12.5px;
             font-weight: 700;
             text-transform: uppercase;
@@ -666,7 +670,7 @@
 
 // 5. Compare Offcanvas Drawer Styling (Classic Zanders B2B Design)
 .offcanvas:has(.zanders-compare-offcanvas) {
-    font-family: 'Poppins', sans-serif;
+
     background-color: $white;
     border-left: 1px solid $zanders-gray-215;
 
@@ -691,13 +695,13 @@
         align-items: center;
         min-width: 0;
 
-        & > * + * {
+        &>*+* {
             margin-left: 6px;
         }
     }
 
     .zanders-compare-drawer-title {
-        font-family: 'Poppins', sans-serif;
+
         font-size: 16px;
         font-weight: 700;
         color: $zanders-slate-900;
@@ -707,7 +711,7 @@
         display: flex;
         align-items: center;
 
-        & > * + * {
+        &>*+* {
             margin-left: 6px;
         }
     }
@@ -718,7 +722,7 @@
         align-items: center;
         justify-content: center;
         color: $sw-color-brand-primary;
-        font-family: 'Poppins', sans-serif;
+
         font-size: 15px;
         font-weight: 700;
         line-height: 1;
@@ -745,7 +749,7 @@
 }
 
 .offcanvas .zanders-compare-offcanvas {
-    font-family: 'Poppins', sans-serif;
+
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -758,7 +762,7 @@
         border: 0;
         padding: 0;
 
-        & > * + * {
+        &>*+* {
             margin-top: 12px;
         }
     }
@@ -781,7 +785,7 @@
             display: flex;
             align-items: flex-start;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 14px;
             }
         }
@@ -822,7 +826,7 @@
             display: flex;
             flex-direction: column;
 
-            & > * + * {
+            &>*+* {
                 margin-top: 5px;
             }
         }
@@ -832,7 +836,7 @@
             align-items: flex-start;
             justify-content: space-between;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 8px;
             }
         }
@@ -894,7 +898,7 @@
             flex-wrap: wrap;
             margin: -2px;
 
-            & > * {
+            &>* {
                 margin: 2px;
             }
         }
@@ -904,9 +908,10 @@
             align-items: center;
             padding: 2px 7px;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 3px;
             }
+
             border-radius: 3px;
             background-color: $zanders-slate-50;
             border: 1px solid $zanders-slate-200;
@@ -931,7 +936,7 @@
             flex-wrap: wrap;
             margin-top: 2px;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 8px;
             }
         }
@@ -959,9 +964,10 @@
             align-items: center;
             width: auto;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 6px;
             }
+
             max-width: none;
             height: auto;
             min-height: 0;
@@ -1049,13 +1055,13 @@
             align-items: center;
             justify-content: space-between;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 12px;
             }
         }
 
         .zanders-compare-offcanvas-clear {
-            font-family: 'Poppins', sans-serif;
+
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
@@ -1084,7 +1090,7 @@
             max-height: 40px;
             line-height: 38px;
             padding: 0 24px;
-            font-family: 'Poppins', sans-serif;
+
             font-size: 12.5px;
             font-weight: 700;
             text-transform: uppercase;
@@ -1227,11 +1233,11 @@
             padding: 12px;
             margin-bottom: 16px;
 
-            & > * {
+            &>* {
                 margin-block: 0;
             }
 
-            & > * + * {
+            &>*+* {
                 margin-left: 0;
                 margin-top: 12px;
             }
@@ -1241,7 +1247,7 @@
             width: 100%;
             margin: -4px;
 
-            & > * {
+            &>* {
                 margin: 4px;
             }
 
@@ -1427,7 +1433,7 @@
             margin: 0 0 14px;
             border-bottom: 2px solid $sw-color-brand-primary;
 
-            & > * + * {
+            &>*+* {
                 margin-left: 16px;
             }
 
@@ -1442,7 +1448,7 @@
             }
 
             .zanders-compare-print-title {
-                font-family: 'Poppins', sans-serif;
+
                 font-size: 16px;
                 font-weight: 700;
                 color: $sw-color-brand-primary;
@@ -1452,7 +1458,7 @@
             }
 
             .zanders-compare-print-subtitle {
-                font-family: 'Poppins', sans-serif;
+
                 font-size: 10px;
                 color: $zanders-gray-650;
                 margin-top: 2px;
@@ -1580,7 +1586,7 @@
                     font-size: 9.5px;
                     margin-bottom: 5px;
 
-                    & > * + * {
+                    &>*+* {
                         margin-top: 2px;
                     }
                 }
@@ -1594,7 +1600,7 @@
                     margin: 0.5px -1.5px 4.5px;
                     width: calc(100% + 3px);
 
-                    & > * {
+                    &>* {
                         margin: 1.5px;
                     }
                 }

@@ -8,7 +8,6 @@
 
 .zanders-cart-page {
     padding-top: 28px;
-    // padding-bottom: 56px;
 }
 
 // 1. Page Header
@@ -181,7 +180,6 @@
         height: 100px;
         padding: 0;
         background-color: $white;
-        // border: 1px solid #e8e8e8;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -591,13 +589,8 @@
         }
 
         &--total {
-            // background-color: #dedede;
-            // font-size: 13.5px;
-
             .zanders-cart-summary-label,
             .zanders-cart-summary-val {
-                // font-weight: 700;
-                // color: #111111;
             }
         }
     }
@@ -1179,7 +1172,6 @@
 @include media-breakpoint-down(sm) {
     .zanders-cart-page {
         padding-top: 14px;
-        // padding-bottom: 36px;
     }
 
     .zanders-cart-header {

@@ -30,6 +30,10 @@
         opacity: 0.65;
         cursor: not-allowed;
     }
+
+    &.nav-main-toggle-btn {
+        padding-inline: 0;
+    }
 }
 
 // Button Size Modifiers - Contained to prevent giant buttons

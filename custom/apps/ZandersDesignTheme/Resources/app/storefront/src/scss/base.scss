@@ -23,6 +23,7 @@
 @import 'component/cms-pages';
 @import 'component/error-404';
 @import 'component/error-maintenance';
+@import 'component/cookie-modal';
 @import 'layout/footer';
 @import 'layout/age-verification';
 
@@ -74,7 +75,7 @@ body.offcanvas-open {
 
 .container,
 .container-fluid {
-    padding-inline: 14px;
+    padding-inline: 24px;
 }
 
 .navbar-nav li.dropdown.nav-item:first-of-type .dropdown-menu .navigation-flyout-categories .col-3 {
@@ -83,12 +84,17 @@ body.offcanvas-open {
 }
 
 @include media-breakpoint-up(lg) {
-    .is-act-home .navbar-nav li.dropdown.nav-item:first-of-type .dropdown-menu {
+
+    .is-act-home .navbar-nav li.dropdown.nav-item:first-of-type .dropdown-menu,
+    .is-ctl-product .navbar-nav li.dropdown.nav-item:first-of-type .dropdown-menu {
         display: block;
     }
 
-    // Clear the pinned 280px Catalog sidebar on Home Page desktop
-    .is-act-home .content-main>.flashbags.container {
+    // Clear the pinned 280px Catalog sidebar on Home & Product Detail desktop
+    .is-act-home .content-main>.flashbags.container,
+    .is-ctl-product .content-main>.flashbags.container,
+    .is-ctl-product .cms-breadcrumb,
+    .is-ctl-product .zanders-pdp-showcase {
         padding-left: 320px;
     }
 
@@ -254,12 +260,13 @@ body.offcanvas-open {
     min-height: auto;
 
     .cms-section-default {
-        padding-left: 320px;
+        padding-left: 328px;
+        min-height: 834px;
     }
 }
 
 .featured_categories {
-    padding-block: 28px;
+    padding-block: 36px;
 
     .cms-block-container-row {
         margin-inline: -12px;
@@ -272,13 +279,13 @@ body.offcanvas-open {
 
 .featured_categories_list {
     background-color: $zanders-gray-120;
-    padding-block: 36px;
+    padding-block: 48px;
 }
 
 .is-act-home .cms-block-product-grid {
     .cms-block-container {
-        padding-top: 24px;
-        padding-bottom: 16px;
+        padding-top: 48px;
+        padding-bottom: 48px;
     }
 }
 
@@ -345,7 +352,11 @@ body.offcanvas-open {
 // =============================================================================
 
 @include media-breakpoint-down(xl) {
-    .is-act-home .content-main>.flashbags.container {
+
+    .is-act-home .content-main>.flashbags.container,
+    .is-ctl-product .content-main>.flashbags.container,
+    .is-ctl-product .cms-breadcrumb,
+    .is-ctl-product .zanders-pdp-showcase {
         padding-left: 260px;
     }
 
@@ -353,7 +364,8 @@ body.offcanvas-open {
         min-height: auto;
 
         .cms-section-default {
-            padding-left: 260px;
+            padding-left: 280px;
+            min-height: 644px;
         }
     }
 
@@ -384,15 +396,38 @@ body.offcanvas-open {
 }
 
 @include media-breakpoint-down(lg) {
+
+    .is-ctl-product .cms-breadcrumb,
+    .is-ctl-product .zanders-pdp-showcase {
+        padding-left: 0;
+    }
+
     body {
         padding-bottom: 70px;
+    }
+
+    .featured_categories_list {
+        padding-block: 36px;
+    }
+
+    .featured_categories {
+        padding-block: 24px;
+    }
+
+    .home-hero-section .cms-block.pos-1 .cms-block-container .cms-block-container-row .col-md-6:nth-of-type(2) {
+        display: none;
+    }
+
+    .home-hero-section .cms-section-default {
+        min-height: auto;
+        margin-bottom: 12px;
     }
 
     .home-hero-section {
         min-height: auto;
 
         .cms-section-default {
-            padding-left: 0;
+            padding-left: 24px;
         }
 
         .cms-block.pos-0 .cms-block-container {
@@ -405,6 +440,7 @@ body.offcanvas-open {
                 margin-inline: 0;
 
                 &>*+* {
+                    margin-bottom: 12px;
                     margin-bottom: 12px;
                 }
             }
@@ -455,11 +491,13 @@ body.offcanvas-open {
 
             &>*+* {
                 margin-left: 12px;
+                margin-bottom: 12px;
             }
 
             .left-top {
                 width: 100%;
                 height: auto;
+                margin-bottom: 12px;
 
                 div {
                     height: auto;
@@ -589,7 +627,6 @@ body.offcanvas-open {
             img.cms-image {
                 width: 100%;
                 height: 100%;
-                // max-height: 460px;
                 object-fit: cover;
                 display: block;
             }
@@ -684,7 +721,6 @@ body.offcanvas-open {
 
     .container,
     .container-fluid {
-        padding-inline: clamp(10px, 3.2vw, 14px);
     }
 
     .home-hero-section {
@@ -699,7 +735,6 @@ body.offcanvas-open {
 
         .cms-block.pos-1 .cms-block-container .cms-block-container-row .col-md-6:nth-of-type(1) {
             margin-bottom: 0;
-            // margin-top: 24px;
         }
     }
 
@@ -802,7 +837,6 @@ body.offcanvas-open {
 
             img.cms-image {
                 height: auto;
-                // max-height: 340px;
                 object-fit: cover;
                 border-radius: 4px;
             }
@@ -870,7 +904,6 @@ body.offcanvas-open {
             img.cms-image {
                 height: 100%;
                 height: 100%;
-                // max-height: 440px;
                 object-fit: cover;
                 border-radius: 4px;
             }
@@ -886,6 +919,80 @@ body.offcanvas-open {
     }
 }
 
+@include media-breakpoint-between(md, lg) {
+    .featured_categories .cms-block-container-row .col-md-3 {
+        max-width: 25%;
+    }
+
+    .featured_categories_products .cms-block-container-row {
+        margin-inline: -8px;
+    }
+
+    .featured_categories .cms-block-container-row .col-md-3 {
+        padding-inline: 8px;
+    }
+
+    .featured_categories_list {
+        .cms-block .cms-block-container .cms-block-container-row {
+            margin-right: -8px;
+            margin-left: -8px;
+
+            .col-md-3 {
+                padding-inline: 8px;
+            }
+        }
+    }
+
+    .featured_categories {
+
+        .card.product-box .product-image-wrapper,
+        .product-box .product-image-wrapper {
+            max-height: unset;
+            height: 120px;
+            flex-basis: auto;
+        }
+
+        .card.product-box .card-body,
+        .product-box .card-body {
+            padding: 8px;
+        }
+
+        .card.product-box .product-name,
+        .product-box .product-name {
+            font-size: 13px;
+            line-height: 15px;
+            min-height: 30px;
+        }
+
+        .card.product-box .product-card-meta .product-card-meta-item,
+        .card.product-box .product-card-price-primary .primary-price-value,
+        .card.product-box .product-card-secondary-prices,
+        .product-box .product-card-meta .product-card-meta-item,
+        .product-box .product-card-price-primary .primary-price-value,
+        .product-box .product-card-secondary-prices {
+            font-size: 11px;
+            line-height: 14px;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .card.product-box .product-card-action-buttons .product-card-btn-add,
+        .card.product-box .product-card-action-buttons .product-card-btn-buy,
+        .card.product-box .product-card-action-buttons .product-card-btn-backorder,
+        .product-box .product-card-action-buttons .product-card-btn-backorder {
+            font-size: 10px;
+            line-height: 14px;
+            padding: 6px;
+        }
+
+        .card.product-box .product-card-action-icons .product-card-icon-btn,
+        .product-box .product-card-action-icons .product-card-icon-btn {
+            width: 32px;
+            height: 32px;
+        }
+    }
+}
+
 // =============================================================================
 // Global & Home Page Flashbag / Alert Messages
 // =============================================================================
@@ -895,7 +1002,6 @@ body.offcanvas-open {
         margin-bottom: 10px;
         padding: 12px 18px;
         border-radius: 6px;
-        font-family: 'Poppins', sans-serif;
         font-size: 13.5px;
         font-weight: 500;
         line-height: 1.45;
