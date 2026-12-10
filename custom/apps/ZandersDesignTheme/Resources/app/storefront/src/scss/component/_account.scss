@@ -1728,7 +1728,7 @@
 .zanders-wishlist-page {
     padding-top: 28px;
     padding-bottom: 56px;
-    padding-inline: 14px;
+    padding-inline: 0;
 
     @include media-breakpoint-up(lg) {
         .zanders-account-shell {
@@ -1750,6 +1750,51 @@
             flex: 1 1 0;
             min-width: 0;
             max-width: none;
+            margin-left: 28px;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        padding-top: 16px;
+        padding-bottom: 32px;
+
+        .zanders-account-section-header {
+            margin-bottom: 16px;
+
+            .zanders-account-section-title {
+                font-size: 22px;
+            }
+        }
+
+        .zanders-wishlist-toolbar {
+            flex-wrap: wrap;
+            padding: 10px 12px;
+        }
+
+        .zanders-wishlist-card-actions {
+            padding: 12px;
+        }
+
+        .zanders-wishlist-price-row {
+            flex-wrap: wrap;
+        }
+
+        .zanders-wishlist-cta-pair {
+            max-width: 100%;
+        }
+    }
+
+    @include media-breakpoint-down(sm) {
+        .zanders-wishlist-card-actions {
+            .product-card-btn-add,
+            .product-card-btn-buy {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+        }
+
+        .zanders-wishlist-circle-actions {
+            justify-content: center;
         }
     }
 
@@ -1771,6 +1816,57 @@
             background-color: $sw-color-brand-primary;
             width: 100%;
             margin-top: 8px;
+        }
+    }
+
+    .zanders-wishlist-comments {
+        min-height: 44px;
+        height: 44px;
+        resize: vertical;
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .zanders-wishlist-circle-actions {
+        justify-content: flex-start;
+        margin-top: 10px;
+    }
+
+    .zanders-wishlist-cta-pair {
+        max-width: 360px;
+
+        @include media-breakpoint-down(sm) {
+            max-width: 100%;
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        .zanders-wishlist-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .zanders-wishlist-price-row {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .zanders-wishlist-comments-wrap {
+            flex: 1 1 0;
+            min-width: 220px;
+            margin-bottom: 0;
+        }
+
+        .zanders-wishlist-circle-actions {
+            margin-left: 16px;
+            margin-top: 0;
+            align-self: center;
+        }
+
+        .zanders-wishlist-cta-wrap {
+            margin-left: 12px;
+            margin-top: 0;
         }
     }
 

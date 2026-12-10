@@ -426,8 +426,9 @@
 
 .zanders-pdp-btn-buy {
     width: fit-content;
-    padding: 14px 28px;
-    min-width: 240px;
+    padding: 14px;
+    max-width: 240px;
+    width: 100%;
     background-color: $sw-color-brand-primary;
     border: 1px solid $sw-color-brand-primary;
     border-radius: 2px;
@@ -2099,6 +2100,179 @@
 
         p {
             margin: 0;
+        }
+    }
+}
+
+// Customer Quote Modal
+#zandersCustomerQuoteModal {
+    .zanders-pdp-modal {
+        border: 1px solid $zanders-cool-gray-200;
+        border-top: 3px solid $sw-color-brand-primary;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .zanders-pdp-modal-header {
+        background-color: $zanders-cool-gray-100;
+        border-bottom: 1px solid $sw-color-brand-primary;
+        padding: 14px 20px;
+
+        .modal-title {
+            color: $sw-color-brand-primary;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .zanders-quote-summary {
+        background-color: $zanders-cool-gray-100;
+        border-left: 3px solid $sw-color-brand-primary;
+        border-radius: 4px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+    }
+
+    .zanders-quote-product-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: $zanders-color-dark-text;
+        margin-bottom: 4px;
+    }
+
+    .zanders-quote-sku {
+        font-size: 12.5px;
+        color: $zanders-cool-gray-600;
+    }
+
+    .zanders-quote-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: $zanders-color-dark-text;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 4px;
+        border-color: $zanders-cool-gray-300;
+        padding: 9px 12px;
+        font-size: 14px;
+
+        &:focus {
+            border-color: $sw-color-brand-primary;
+            box-shadow: 0 0 0 0.15rem rgba(153, 16, 32, 0.15);
+        }
+    }
+
+    .zanders-quote-total-box {
+        background-color: $zanders-cool-gray-100;
+        border: 1px solid $zanders-cool-gray-200;
+        border-radius: 4px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+
+        #zandersQuoteTotal {
+            color: $sw-color-brand-primary;
+            font-size: 18px;
+            font-weight: 700;
+        }
+    }
+
+    .modal-footer {
+        background-color: $zanders-cool-gray-100;
+        border-top: 1px solid $zanders-cool-gray-200;
+        padding: 14px 20px;
+    }
+}
+
+#zandersQuotePrintArea {
+    display: none;
+}
+
+@media print {
+    body.is-printing-zanders-quote > *:not(#zandersQuotePrintArea) {
+        display: none;
+    }
+
+    body.is-printing-zanders-quote #zandersQuotePrintArea {
+        display: block;
+        width: 100%;
+        padding: 24px;
+        color: $zanders-color-dark-text;
+        background: $white;
+
+        .zq-hdr {
+            border-bottom: 3px solid $sw-color-brand-primary;
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .zq-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: $sw-color-brand-primary;
+        }
+
+        .zq-sub {
+            font-size: 12px;
+            color: $zanders-cool-gray-600;
+            margin-top: 4px;
+        }
+
+        .zq-cust {
+            background: $zanders-cool-gray-100;
+            border-left: 3px solid $sw-color-brand-primary;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .zq-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+
+            th {
+                background: $zanders-cool-gray-100;
+                color: $sw-color-brand-primary;
+                border-top: 2px solid $sw-color-brand-primary;
+                border-bottom: 1px solid $sw-color-brand-primary;
+                text-align: left;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            td {
+                padding: 12px;
+                border-bottom: 1px solid $zanders-cool-gray-200;
+                font-size: 14px;
+            }
+        }
+
+        .zq-tot {
+            text-align: right;
+            font-size: 18px;
+            font-weight: 700;
+            color: $sw-color-brand-primary;
+        }
+
+        .zq-ftr {
+            margin-top: 40px;
+            font-size: 12px;
+            color: $zanders-cool-gray-600;
+            border-top: 1px solid $zanders-cool-gray-200;
+            padding-top: 12px;
         }
     }
 }

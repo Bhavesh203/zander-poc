@@ -1,0 +1,1 @@
+const e='{% block sw_cms_element_product_grid_preview %} <div class="sw-cms-el-preview-product-grid"> <div class="sw-cms-el-preview-product-grid__grid"> <div class="sw-cms-el-preview-product-grid__item" v-for="i in 4" :key="i"> <sw-cms-product-box-preview /> </div> </div> </div> {% endblock %}',i={template:e};export{i as default};

@@ -146,6 +146,9 @@
             <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
             <input type="hidden" name="product-name" value="{{ name }}">
 
+            {% set hideProductCardFormForGuests = theme_config('zanders-hide-product-card-form') and not context.customer %}
+
+            {% if not hideProductCardFormForGuests %}
             {# Quantity Selector: Qty: [ 00 ] #}
             {% set minQty = product.minPurchase ?: 1 %}
             {% set positiveStock = (product.availableStock is not null and product.availableStock > 0) ? product.availableStock : ((product.stock is not null and product.stock > 0) ? product.stock : 0) %}
@@ -173,7 +176,9 @@
                     <span class="price-val">{{ mapVal|currency }}</span>
                 </div>
             </div>
+            {% endif %}
 
+            {% if not hideProductCardFormForGuests %}
             {# Bottom Row: Action Icons on Left, Buttons on Right (in List View) #}
             <div class="product-card-bottom-row">
                 {# Circular Action Icons Row (Wishlist [logged-in only], Compare, Quick View) #}
@@ -306,6 +311,7 @@
                     {% endif %}
                 </div>
             </div>
+            {% endif %}
         </form>
     </div>
     {% endblock %}

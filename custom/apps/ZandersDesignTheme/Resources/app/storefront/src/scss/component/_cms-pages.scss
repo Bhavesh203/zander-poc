@@ -564,3 +564,146 @@
         }
     }
 }
+
+// =============================================================================
+// Zanders Brands / Manufacturers Directory Page (/brands, /manufacturers)
+// =============================================================================
+.zanders-brands-page {
+    background-color: $zanders-slate-75;
+    padding: 28px 0 48px;
+
+    .zanders-brands-hero {
+        background-color: $white;
+        border: 1px solid $zanders-cool-gray-200;
+        border-top: 2px solid $sw-color-brand-primary;
+        border-radius: 4px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .zanders-brands-eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        color: $sw-color-brand-primary;
+        margin-bottom: 4px;
+    }
+
+    .zanders-brands-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: $zanders-color-dark-text;
+        margin: 0 0 4px;
+    }
+
+    .zanders-brands-subtitle {
+        font-size: 14px;
+        color: $zanders-cool-gray-600;
+        margin: 0;
+    }
+
+    .zanders-brands-search-wrap {
+        width: 280px;
+        margin-top: 8px;
+    }
+
+    .zanders-brands-search-input {
+        border-radius: 4px;
+        border-color: $zanders-cool-gray-300;
+        font-size: 14px;
+
+        &:focus {
+            border-color: $sw-color-brand-primary;
+            box-shadow: 0 0 0 0.15rem rgba(153, 16, 32, 0.15);
+        }
+    }
+
+    .zanders-brand-col {
+        margin-bottom: 16px;
+    }
+
+    .zanders-brand-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        background-color: $white;
+        border: 1px solid $zanders-cool-gray-200;
+        border-top: 2px solid transparent;
+        border-radius: 4px;
+        padding: 16px 12px;
+        text-decoration: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            border-top-color: $sw-color-brand-primary;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+
+            .zanders-brand-name {
+                color: $sw-color-brand-primary;
+            }
+        }
+    }
+
+    .zanders-brand-logo-wrap {
+        width: 100%;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .zanders-brand-logo {
+        max-width: 100%;
+        max-height: 76px;
+        object-fit: contain;
+    }
+
+    .zanders-brand-fallback {
+        font-size: 20px;
+        font-weight: 700;
+        color: $sw-color-brand-primary;
+    }
+
+    .zanders-brand-name {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: $zanders-color-dark-text;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    .zanders-brands-empty {
+        background-color: $white;
+        border: 1px solid $zanders-cool-gray-200;
+        border-radius: 4px;
+        padding: 32px;
+        text-align: center;
+        color: $zanders-cool-gray-600;
+    }
+
+    @media (max-width: 767.98px) {
+        padding: 16px 0 32px;
+
+        .zanders-brands-hero {
+            padding: 16px;
+        }
+
+        .zanders-brands-title {
+            font-size: 20px;
+        }
+
+        .zanders-brands-search-wrap {
+            width: 100%;
+            margin-top: 12px;
+        }
+    }
+}

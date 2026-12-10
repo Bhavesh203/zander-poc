@@ -173,9 +173,13 @@
                 <div class="zanders-wishlist-oos-label">
                     {{ 'zanders.productCard.outOfStock'|trans|default('OUT OF STOCK')|upper }}
                 </div>
-                <a href="{{ detailUrl }}" class="zanders-wishlist-notify-link">
+                <button type="button"
+                        class="btn btn-link p-0 zanders-wishlist-notify-link js-zanders-notify-btn"
+                        data-product-id="{{ id }}"
+                        data-product-name="{{ name }}"
+                        data-customer-email="{{ context.customer.email ?? '' }}">
                     Notify Me, When Back In Stock
-                </a>
+                </button>
             {% endif %}
         </div>
     </form>
@@ -187,6 +191,42 @@
           class="d-none">
         <input type="hidden" name="redirectTo" value="frontend.wishlist.page">
     </form>
+
+    <script>
+    (function () {
+        if (window.__zandersNotifyInit) return;
+        window.__zandersNotifyInit = true;
+        var KEY = 'zanders_stock_notify_v1';
+        function getList() {
+            try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function saveList(data) {
+            try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+        }
+        function markSubscribed(btn, email) {
+            btn.textContent = '✓ Alert set for ' + email;
+            btn.classList.add('is-subscribed');
+            btn.disabled = true;
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            var list = getList();
+            document.querySelectorAll('.js-zanders-notify-btn').forEach(function (btn) {
+                var pid = btn.getAttribute('data-product-id');
+                if (list[pid]) {
+                    markSubscribed(btn, list[pid]);
+                }
+                btn.addEventListener('click', function () {
+                    var email = btn.getAttribute('data-customer-email') || window.prompt('Enter your email for back-in-stock notification:');
+                    if (!email || !email.trim()) return;
+                    var current = getList();
+                    current[pid] = email.trim();
+                    saveList(current);
+                    markSubscribed(btn, email.trim());
+                });
+            });
+        });
+    })();
+    </script>
 </div>
 {% endblock %}
 

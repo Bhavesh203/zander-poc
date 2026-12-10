@@ -376,12 +376,16 @@
             justify-content: flex-start;
         }
 
+        .point-rating {
+            display: flex;
+        }
+
         // Product Title: Bold, uppercase, black #111827
         .product-name {
             font-size: 14px;
             line-height: 16px;
             font-weight: 400;
-            color: $zanders-cool-gray-900;
+            color: $black;
             text-transform: uppercase;
             text-align: left;
             margin: 0 0 8px 0;
@@ -422,8 +426,8 @@
             }
 
             .meta-value {
-                color: $zanders-cool-gray-900;
-                font-weight: 700;
+                color: $black;
+                font-weight: 500;
             }
         }
     }
@@ -505,6 +509,7 @@
         margin-bottom: 12px;
         padding: 0;
         width: 100%;
+        margin-inline: 0;
 
         &>*+* {
             margin-left: 18px;
@@ -512,6 +517,7 @@
 
         &>.primary-price-col+.price-col {
             margin-left: 0;
+            margin-right: 21px;
         }
 
         .price-col {
@@ -525,7 +531,9 @@
 
         .primary-price-col {
             display: inline-flex;
-            width: 100%;
+            width: auto;
+            margin-left: 0;
+            margin-right: 21px;
 
             .primary-price-val {
                 font-size: 12px;
@@ -539,13 +547,13 @@
         .map-col {
             .price-label {
                 font-size: 12px;
-                font-weight: 500;
+                font-weight: 400;
                 color: $sw-color-brand-primary;
             }
 
             .price-val {
                 font-size: 12px;
-                font-weight: 600;
+                font-weight: 400;
                 color: $sw-color-brand-primary;
             }
         }
@@ -738,6 +746,14 @@
             text-align: left;
             height: auto;
             width: 100%;
+
+            @include media-breakpoint-down(md) {
+                padding: 12px;
+            }
+
+            @include media-breakpoint-down(sm) {
+                padding: 8px;
+            }
         }
 
         // NO IMAGE IN SIMPLE VIEW
@@ -758,11 +774,10 @@
         // Product Title: Bold, uppercase, black #111827
         .product-name {
             font-size: 14px;
-            line-height: 1.35;
-            font-weight: 700;
-            color: $zanders-cool-gray-900;
+            line-height: 16px;
+            font-weight: 400;
+            color: $black;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
             text-align: left;
             margin: 0 0 6px 0;
             min-height: 0;
@@ -839,9 +854,10 @@
         }
 
         .product-card-qty-label {
-            font-size: 14px;
-            color: $zanders-gray-700;
-            font-weight: 500;
+            font-size: 12px;
+            line-height: 14px;
+            color: #787878;
+            font-weight: 400;
             margin: 0;
         }
 
@@ -850,8 +866,8 @@
             height: 27px;
             padding: 3px 6px;
             text-align: center;
-            font-size: 16px;
-            line-height: 19px;
+            font-size: 12px;
+            line-height: 14px;
             font-weight: 400;
             color: $zanders-color-dark-text;
             background-color: $zanders-gray-30;
@@ -901,6 +917,8 @@
 
         .primary-price-col {
             display: inline-flex;
+            width: auto;
+            margin-right: 21px;
 
             .primary-price-val {
                 font-size: 12px;
@@ -1341,7 +1359,7 @@
                 .product-card-btn-add,
                 .product-card-btn-buy {
                     flex: 1 1 0;
-                    padding: 9px 10px;
+                    padding: 6px 10px;
                     font-size: 12px;
                     font-weight: 400;
                 }
@@ -1406,6 +1424,7 @@
     .cms-element-product-listing.is-view-list .card.product-box .product-card-secondary-prices .primary-price-col,
     .cms-element-product-listing.is-view-list .product-box .product-card-secondary-prices .primary-price-col {
         margin-inline-start: 0;
+        width: 100%;
     }
 
     .cms-element-product-listing.is-view-list .card.product-box .product-card-secondary-prices .primary-price-col .primary-price-val,
@@ -1441,62 +1460,52 @@
         justify-content: flex-start;
     }
 
-    .cms-element-product-listing.is-view-simple .card.product-box .card-body,
-    .cms-element-product-listing.is-view-simple .product-box .card-body,
-    .cms-element-product-listing.is-view-compact .card.product-box .card-body,
-    .cms-element-product-listing.is-view-compact .product-box .card-body {
-        padding: 12px;
-    }
+    .cms-element-product-listing {
 
-    .cms-element-product-listing.is-view-simple .card.product-box .product-card-bottom-row,
-    .cms-element-product-listing.is-view-simple .product-box .product-card-bottom-row,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-card-bottom-row,
-    .cms-element-product-listing.is-view-compact .product-box .product-card-bottom-row {
-        flex-direction: column;
-        align-items: start;
+        &.is-view-simple,
+        &.is-view-compact {
+            .product-box {
+                .card-body {
+                    padding: 12px;
 
-    }
+                    @include media-breakpoint-down(sm) {
+                        padding: 8px;
+                    }
+                }
 
-    .cms-element-product-listing.is-view-simple .card.product-box .product-info,
-    .cms-element-product-listing.is-view-simple .product-box .product-info,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-info,
-    .cms-element-product-listing.is-view-compact .product-box .product-info {
-        margin-top: 0;
-    }
+                .product-card-bottom-row {
+                    flex-direction: column;
+                    align-items: start;
+                }
 
-    .cms-element-product-listing.is-view-simple .card.product-box .product-card-secondary-prices .price-col,
-    .cms-element-product-listing.is-view-simple .product-box .product-card-secondary-prices .price-col,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-card-secondary-prices .price-col,
-    .cms-element-product-listing.is-view-compact .product-box .product-card-secondary-prices .price-col {
-        margin-left: 0;
-    }
+                .product-info {
+                    margin-top: 0;
+                }
 
-    .cms-element-product-listing.is-view-simple .card.product-box .product-card-secondary-prices .primary-price-col,
-    .cms-element-product-listing.is-view-simple .product-box .product-card-secondary-prices .primary-price-col,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-card-secondary-prices .primary-price-col,
-    .cms-element-product-listing.is-view-compact .product-box .product-card-secondary-prices .primary-price-col {
-        margin: 0;
-        width: 100%;
-    }
+                .product-card-secondary-prices {
+                    margin: 0;
 
-    .cms-element-product-listing.is-view-simple .card.product-box .product-card-secondary-prices,
-    .cms-element-product-listing.is-view-simple .product-box .product-card-secondary-prices,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-card-secondary-prices,
-    .cms-element-product-listing.is-view-compact .product-box .product-card-secondary-prices {
-        margin: 0;
-    }
+                    .price-col {
+                        margin-left: 0;
+                    }
 
-    .cms-element-product-listing.is-view-simple .card.product-box .product-card-action-buttons .product-card-btn-add,
-    .cms-element-product-listing.is-view-simple .card.product-box .product-card-action-buttons .product-card-btn-buy,
-    .cms-element-product-listing.is-view-simple .product-box .product-card-action-buttons .product-card-btn-add,
-    .cms-element-product-listing.is-view-simple .product-box .product-card-action-buttons .product-card-btn-buy,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-card-action-buttons .product-card-btn-add,
-    .cms-element-product-listing.is-view-compact .card.product-box .product-card-action-buttons .product-card-btn-buy,
-    .cms-element-product-listing.is-view-compact .product-box .product-card-action-buttons .product-card-btn-add,
-    .cms-element-product-listing.is-view-compact .product-box .product-card-action-buttons .product-card-btn-buy {
-        padding: 8px 12px;
-        font-size: 13px;
-        line-height: 15px;
+                    .primary-price-col {
+                        margin: 0;
+                        width: 100%;
+                    }
+                }
+
+                .product-card-action-buttons {
+
+                    .product-card-btn-add,
+                    .product-card-btn-buy {
+                        padding: 8px 12px;
+                        font-size: 13px;
+                        line-height: 15px;
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -1513,7 +1522,7 @@
     .cms-section-sidebar-main-content {
         .zanders-center-header {
             background-color: #F9F9F9;
-            margin-inline: -14px;
+            margin-inline: -24px;
             padding: 15px 24px;
             margin-bottom: 0;
 
@@ -1532,7 +1541,7 @@
     }
 
     .cms-element-product-listing .cms-element-product-listing-actions.zanders-listing-toolbar:not(.zanders-listing-toolbar--bottom) {
-        margin-inline: -14px;
+        margin-inline: -24px;
         margin-bottom: 14px;
 
         .zanders-toolbar-row--top {
@@ -1646,16 +1655,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            width: calc(100% - 28px);
+            width: calc(100% - 48px);
             margin: 0 auto;
             background-color: $white;
             border: 0;
             border-bottom: 1px solid #e5e7eb;
-            padding: 14px 4px;
+            padding: 14px 16px;
             font-size: 13px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            margin-bottom: 40px;
             color: $black;
             cursor: pointer;
             transition: background-color 0.15s ease;

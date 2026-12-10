@@ -830,6 +830,32 @@ toggle and Prev / Next arrows
 
             if (printBtn) {
                 printBtn.addEventListener('click', function () {
+                    var cust = (document.getElementById('zandersQuoteCustomer')?.value || '').trim() || 'Valued Customer';
+                    var qty = Math.max(1, parseInt(quoteQty.value, 10) || 1);
+                    var unit = Math.max(0, parseFloat(quoteUnit.value) || 0).toFixed(2);
+                    var total = (qty * parseFloat(unit)).toFixed(2);
+                    var prodName = {{ name|json_encode|raw }};
+                    var prodSku = {{ sku|json_encode|raw }};
+                    var prodUpc = {{ upcVal|json_encode|raw }};
+                    var dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    var area = document.getElementById('zandersQuotePrintArea');
+                    if (!area) {
+                        area = document.createElement('div');
+                        area.id = 'zandersQuotePrintArea';
+                        document.body.appendChild(area);
+                    }
+                    area.innerHTML =
+                        '<div class="zq-hdr"><div><div class="zq-brand">ZANDERS SPORTING GOODS</div><div class="zq-sub">Customer Price Quote</div></div><div class="zq-meta"><strong>Date:</strong> ' + dateStr + '</div></div>' +
+                        '<div class="zq-cust"><strong>Prepared For:</strong> ' + cust + '</div>' +
+                        '<table class="zq-table"><thead><tr><th>Item Number</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>' +
+                        '<tbody><tr><td>' + prodSku + (prodUpc ? '<br><small>UPC: ' + prodUpc + '</small>' : '') + '</td><td>' + prodName + '</td><td>' + qty + '</td><td>' + currencySymbol + unit + '</td><td><strong>' + currencySymbol + total + '</strong></td></tr></tbody></table>' +
+                        '<div class="zq-tot">Estimated Quote Total: ' + currencySymbol + total + '</div>' +
+                        '<div class="zq-ftr">Prices and availability are subject to change. Thank you for your business.</div>';
+                    document.body.classList.add('is-printing-zanders-quote');
+                    window.addEventListener('afterprint', function cleanup() {
+                        document.body.classList.remove('is-printing-zanders-quote');
+                        window.removeEventListener('afterprint', cleanup);
+                    });
                     window.print();
                 });
             }

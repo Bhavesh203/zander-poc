@@ -1,0 +1,76 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_content %}
+<div class="zanders-brands-page">
+    <div class="container">
+        {# Page Header #}
+        <div class="zanders-brands-hero">
+            <div class="zanders-brands-hero-left">
+                <span class="zanders-brands-eyebrow">AUTHORIZED DISTRIBUTOR</span>
+                <h1 class="zanders-brands-title">OUR BRANDS &amp; MANUFACTURERS</h1>
+                <p class="zanders-brands-subtitle">
+                    Browse {{ manufacturers.total }} leading firearms, ammunition, optics, and outdoor gear manufacturers.
+                </p>
+            </div>
+            <div class="zanders-brands-search-wrap">
+                <input type="search"
+                       id="zandersBrandSearch"
+                       class="form-control zanders-brands-search-input"
+                       placeholder="Filter brands by name..."
+                       aria-label="Filter brands by name">
+            </div>
+        </div>
+
+        {# Brand Grid #}
+        <div class="row zanders-brands-grid" id="zandersBrandsGrid">
+            {% for manufacturer in manufacturers %}
+                {% set name = manufacturer.translated.name ?: manufacturer.name %}
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 zanders-brand-col" data-brand-name="{{ name|lower }}">
+                    <a href="{{ path('frontend.search.page') }}?search={{ name|url_encode }}"
+                       class="zanders-brand-card"
+                       title="{{ name }}">
+                        <div class="zanders-brand-logo-wrap">
+                            {% if manufacturer.media %}
+                                <img src="{{ manufacturer.media.url }}"
+                                     alt="{{ name }}"
+                                     class="zanders-brand-logo"
+                                     loading="lazy">
+                            {% else %}
+                                <span class="zanders-brand-fallback">{{ name|slice(0, 2)|upper }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="zanders-brand-name">{{ name }}</div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div id="zandersBrandsEmpty" class="zanders-brands-empty d-none">
+            No manufacturers matched your search.
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('zandersBrandSearch');
+    var cols = document.querySelectorAll('.zanders-brand-col');
+    var empty = document.getElementById('zandersBrandsEmpty');
+    if (!input) return;
+
+    input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var visible = 0;
+        cols.forEach(function (col) {
+            var match = !q || (col.getAttribute('data-brand-name') || '').indexOf(q) !== -1;
+            col.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+        if (empty) {
+            empty.classList.toggle('d-none', visible > 0);
+        }
+    });
+});
+</script>
+{% endblock %}
+

@@ -1,10 +1,11 @@
 {
   "name": "ZandersDesignTheme",
   "author": "Shopware AG",
+  "previewMedia": "app/storefront/src/assets/theme-preview.png",
   "views": [
-     "@Storefront",
-     "@Plugins",
-     "@ZandersDesignTheme"
+    "@Storefront",
+    "@Plugins",
+    "@ZandersDesignTheme"
   ],
   "style": [
     "app/storefront/src/scss/overrides.scss",
@@ -238,6 +239,40 @@
         "helpText": {
           "en-GB": "Switch between the Classic Zanders product card and the Modern rounded card with floating action pills and stock badges.",
           "de-DE": "Wechselt zwischen der klassischen Zanders-Produktkarte und dem modernen Karten-Design mit schwebenden Aktions-Buttons und Lagerstatus-Badge."
+        }
+      },
+      "zanders-cart-drawer-v2": {
+        "scss": false,
+        "type": "switch",
+        "tab": "zandersSettings",
+        "block": "zandersLayout",
+        "order": 510,
+        "value": true,
+        "editable": true,
+        "label": {
+          "en-GB": "Use Cart Drawer Version 2",
+          "de-DE": "Warenkorb-Drawer Version 2 verwenden"
+        },
+        "helpText": {
+          "en-GB": "Enable the Version 2 Shopping Cart drawer design with crimson header, light-gray subtotal bar, and outlined continue shopping button.",
+          "de-DE": "Aktiviert das Version-2-Design des Warenkorb-Drawers."
+        }
+      },
+      "zanders-hide-product-card-form": {
+        "scss": false,
+        "type": "switch",
+        "tab": "zandersSettings",
+        "block": "zandersLayout",
+        "order": 520,
+        "value": true,
+        "editable": true,
+        "label": {
+          "en-GB": "Hide Product card form for Guests",
+          "de-DE": "Hide Product card form for Guests"
+        },
+        "helpText": {
+          "en-GB": "When enabled, MSRP, MAP, quantity input, and add-to-cart action buttons are hidden on product cards until the customer logs in.",
+          "de-DE": "Blendet UVP, MAP, Mengenfeld und Warenkorb-Buttons auf Produktkarten für nicht angemeldete Benutzer aus."
         }
       }
     }
