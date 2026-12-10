@@ -1,6 +1,6 @@
 {
   "main.js": {
-    "file": "assets/swag-extension-store-sCdBT4sD.js",
+    "file": "assets/swag-extension-store-BOL9Wwnl.js",
     "name": "swag-extension-store",
     "src": "main.js",
     "isEntry": true,
@@ -60,7 +60,7 @@
     ]
   },
   "module/sw-extension-store/component/sw-extension-store-purchase-confirmation-checkout/index.ts": {
-    "file": "assets/index-Dmfg3FsK.js",
+    "file": "assets/index-BLNkaE_q.js",
     "name": "index",
     "src": "module/sw-extension-store/component/sw-extension-store-purchase-confirmation-checkout/index.ts",
     "isDynamicEntry": true,
@@ -72,7 +72,7 @@
     ]
   },
   "module/sw-extension-store/component/sw-extension-store-purchase-confirmation-modal/index.ts": {
-    "file": "assets/index-j_pln8vv.js",
+    "file": "assets/index-DRWxkJRS.js",
     "name": "index",
     "src": "module/sw-extension-store/component/sw-extension-store-purchase-confirmation-modal/index.ts",
     "isDynamicEntry": true,
@@ -93,7 +93,7 @@
     ]
   },
   "module/sw-extension-store/page/sw-extension-store-index/index.js": {
-    "file": "assets/index-BqEvSfiP.js",
+    "file": "assets/index-D5-J07Dm.js",
     "name": "index",
     "src": "module/sw-extension-store/page/sw-extension-store-index/index.js",
     "isDynamicEntry": true,
@@ -150,7 +150,7 @@
     ]
   },
   "module/sw-in-app-purchases/component/sw-in-app-purchase-checkout/index.ts": {
-    "file": "assets/index-DYO7jo79.js",
+    "file": "assets/index--YmSovf6.js",
     "name": "index",
     "src": "module/sw-in-app-purchases/component/sw-in-app-purchase-checkout/index.ts",
     "isDynamicEntry": true,
@@ -171,7 +171,7 @@
     ]
   },
   "module/sw-payments/component/sw-payments-dashboard-promotion-card/index.js": {
-    "file": "assets/index-CF49yu4L.js",
+    "file": "assets/index-CvPldFjW.js",
     "name": "index",
     "src": "module/sw-payments/component/sw-payments-dashboard-promotion-card/index.js",
     "isDynamicEntry": true,

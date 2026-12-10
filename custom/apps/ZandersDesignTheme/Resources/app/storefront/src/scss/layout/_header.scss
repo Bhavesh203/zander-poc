@@ -69,6 +69,7 @@ The header contains the shop logo, the search form and various actions like the 
     .header-cart-icon,
     .header-wishlist-icon {
         border-color: $primary;
+
         svg path {
             fill: $primary;
         }
@@ -380,19 +381,23 @@ header .header-search-btn,
     }
 
     .header-search {
+        max-width: calc(100% + 48px);
+        width: calc(100% + 48px);
+        margin-inline: -24px;
+
         .input-group {
-            padding: 6px 10px;
+            padding: 6px 24px;
             height: auto;
             min-height: 0;
 
             .header-search-icon {
-                width: 16px;
-                height: 16px;
+                width: 18px;
+                height: 18px;
                 margin-right: 8px;
 
                 svg {
-                    width: 15px;
-                    height: 15px;
+                    width: 20px;
+                    height: 20px;
                 }
             }
         }

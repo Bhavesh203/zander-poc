@@ -1,9 +1,10 @@
 {% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart.html.twig' %}
 
 {% set isCartNotEmpty = (page.cart.lineItems|length > 0) %}
+{% set isCartDrawerV2 = theme_config('zanders-cart-drawer-v2') %}
 
 {% block utilities_offcanvas_header %}
-<div class="offcanvas-header zanders-cart-header d-flex align-items-center justify-content-between">
+<div class="offcanvas-header zanders-cart-header{{ isCartDrawerV2 ? ' zanders-cart-drawer-v2' : '' }} d-flex align-items-center justify-content-between">
     <h4 class="offcanvas-cart-title m-0">
         {{ 'checkout.cartTitle'|trans|default('My Cart') }}
     </h4>

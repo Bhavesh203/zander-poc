@@ -2,12 +2,16 @@
   "base": "/bundles/zandersproductgrid/administration/",
   "entryPoints": {
     "zanders-product-grid": {
-      "css": [
-        "/bundles/zandersproductgrid/administration/zanders-product-grid.css"
+      "css": [],
+      "dynamic": [
+        "/bundles/zandersproductgrid/administration/assets/index-DNtT2RUU.js",
+        "/bundles/zandersproductgrid/administration/assets/index-CCoITdW5.js",
+        "/bundles/zandersproductgrid/administration/assets/index-w5r8YyZf.js",
+        "/bundles/zandersproductgrid/administration/assets/index-Dc9Co1NO.js",
+        "/bundles/zandersproductgrid/administration/assets/index-BopLM7YX.js"
       ],
-      "dynamic": [],
       "js": [
-        "/bundles/zandersproductgrid/administration/zanders-product-grid.js"
+        "/bundles/zandersproductgrid/administration/assets/zanders-product-grid-C28Sp21Y.js"
       ],
       "legacy": false,
       "preload": []
@@ -20,6 +24,6 @@
     7,
     1,
     0
-  ]
+  ],
+  "viteServer": null
 }
-

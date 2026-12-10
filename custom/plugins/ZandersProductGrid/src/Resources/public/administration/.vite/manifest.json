@@ -1,12 +1,57 @@
 {
   "main.js": {
-    "file": "zanders-product-grid.js",
+    "file": "assets/zanders-product-grid-C28Sp21Y.js",
     "name": "zanders-product-grid",
     "src": "main.js",
     "isEntry": true,
+    "dynamicImports": [
+      "module/sw-cms/elements/product-grid/preview/index.js",
+      "module/sw-cms/elements/product-grid/config/index.js",
+      "module/sw-cms/elements/product-grid/component/index.js",
+      "module/sw-cms/blocks/commerce/product-grid/preview/index.js",
+      "module/sw-cms/blocks/commerce/product-grid/component/index.js"
+    ]
+  },
+  "module/sw-cms/blocks/commerce/product-grid/component/index.js": {
+    "file": "assets/index-BopLM7YX.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/commerce/product-grid/component/index.js",
+    "isDynamicEntry": true
+  },
+  "module/sw-cms/blocks/commerce/product-grid/preview/index.js": {
+    "file": "assets/index-Dc9Co1NO.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/commerce/product-grid/preview/index.js",
+    "isDynamicEntry": true,
     "css": [
-      "zanders-product-grid.css"
+      "assets/index-DkaXJ49p.css"
+    ]
+  },
+  "module/sw-cms/elements/product-grid/component/index.js": {
+    "file": "assets/index-w5r8YyZf.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/product-grid/component/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-DFF_ea6V.css"
+    ]
+  },
+  "module/sw-cms/elements/product-grid/config/index.js": {
+    "file": "assets/index-CCoITdW5.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/product-grid/config/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-CPD-XAqU.css"
+    ]
+  },
+  "module/sw-cms/elements/product-grid/preview/index.js": {
+    "file": "assets/index-DNtT2RUU.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/product-grid/preview/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-2y7lAy9P.css"
     ]
   }
 }
-

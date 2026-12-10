@@ -670,15 +670,15 @@
 
 // 5. Compare Offcanvas Drawer Styling (Classic Zanders B2B Design)
 .offcanvas:has(.zanders-compare-offcanvas) {
-
-    background-color: $white;
+    background-color: $zanders-cool-gray-100;
     border-left: 1px solid $zanders-gray-215;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
 
     .offcanvas-body {
         padding: 16px;
         display: flex;
         flex-direction: column;
-        background-color: $white;
+        background-color: $zanders-cool-gray-100;
     }
 }
 
@@ -686,9 +686,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 20px;
-    background-color: $white;
-    border-bottom: 2px solid $sw-color-brand-primary;
+    padding: 16px 20px;
+    background-color: $zanders-cool-gray-100;
+    border-top: 2px solid $sw-color-brand-primary;
+    border-bottom: 1px solid $sw-color-brand-primary;
 
     .zanders-compare-drawer-title-group {
         display: flex;

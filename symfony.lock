@@ -1,6 +1,6 @@
 {
     "doctrine/deprecations": {
-        "version": "1.1",
+        "version": "1.2",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
@@ -18,7 +18,7 @@
         }
     },
     "php-http/discovery": {
-        "version": "1.20",
+        "version": "1.21",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
@@ -158,7 +158,7 @@
         }
     },
     "symfony/mcp-bundle": {
-        "version": "0.14",
+        "version": "0.15",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",

@@ -242,7 +242,7 @@ body.offcanvas-open {
                 img {
                     width: 100%;
                     height: 100%;
-                    object-fit: cover;
+                    object-fit: fill;
                     display: block;
                     max-height: none;
                 }
@@ -720,8 +720,7 @@ body.offcanvas-open {
 @include media-breakpoint-down(sm) {
 
     .container,
-    .container-fluid {
-    }
+    .container-fluid {}
 
     .home-hero-section {
         .main-grid .col-md-6:nth-of-type(2) {
