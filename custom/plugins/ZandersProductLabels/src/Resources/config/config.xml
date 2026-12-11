@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Product Labels Manager Settings</title>
+        <input-field type="bool">
+            <name>enabled</name>
+            <label>Enable Product Labels</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>labelPosition</name>
+            <label>Label Position</label>
+            <defaultValue>top-left</defaultValue>
+            <options>
+                <option>
+                    <id>top-left</id>
+                    <name>Top Left</name>
+                </option>
+                <option>
+                    <id>top-right</id>
+                    <name>Top Right</name>
+                </option>
+                <option>
+                    <id>bottom-left</id>
+                    <name>Bottom Left</name>
+                </option>
+                <option>
+                    <id>bottom-right</id>
+                    <name>Bottom Right</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="single-select">
+            <name>labelShape</name>
+            <label>Label Shape</label>
+            <defaultValue>rounded</defaultValue>
+            <options>
+                <option>
+                    <id>rounded</id>
+                    <name>Rounded (4px)</name>
+                </option>
+                <option>
+                    <id>pill</id>
+                    <name>Pill</name>
+                </option>
+                <option>
+                    <id>square</id>
+                    <name>Square</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>badgeBgColor</name>
+            <label>Label Background Color</label>
+            <defaultValue>#991020</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>badgeTextColor</name>
+            <label>Label Text Color</label>
+            <defaultValue>#ffffff</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Custom &amp; Dynamic Labels</title>
+        <input-field type="text">
+            <name>customLabelText</name>
+            <label>Custom Label Text (optional, shown on all products)</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>newLabelText</name>
+            <label>New Product Label Text</label>
+            <defaultValue>NEW</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showDiscountBadge</name>
+            <label>Show Discount Percentage Label</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>showLowStockBadge</name>
+            <label>Show Low Stock Label</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="int">
+            <name>lowStockThreshold</name>
+            <label>Low Stock Threshold</label>
+            <defaultValue>5</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>lowStockLabelText</name>
+            <label>Low Stock Label Text</label>
+            <defaultValue>LOW STOCK</defaultValue>
+        </input-field>
+    </card>
+</config>

@@ -9,8 +9,9 @@
 
 // 1. Account Layout Shell & Mobile Horizontal Nav
 .zanders-account-shell {
-    &>*+* {
-    }
+    margin-inline: -24px;
+
+    &>*+* {}
 }
 
 .zanders-account-mobile-nav {
@@ -176,6 +177,7 @@
             color: $white;
             justify-content: left;
             text-decoration: none;
+
             svg {
                 width: 20PX;
                 height: 20PX;
@@ -183,8 +185,7 @@
             }
 
             &:hover,
-            &:focus {
-            }
+            &:focus {}
         }
     }
 }
@@ -1730,15 +1731,15 @@
     padding-bottom: 56px;
     padding-inline: 0;
 
-    @include media-breakpoint-up(lg) {
+    @include media-breakpoint-up(xl) {
         .zanders-account-shell {
             flex-wrap: nowrap;
         }
 
         .account-content-aside {
-            flex: 0 0 260px;
-            width: 260px;
-            max-width: 260px;
+            flex: 0 0 280px;
+            width: 280px;
+            max-width: 280px;
 
             .zanders-account-aside {
                 width: 100%;
@@ -1786,6 +1787,7 @@
 
     @include media-breakpoint-down(sm) {
         .zanders-wishlist-card-actions {
+
             .product-card-btn-add,
             .product-card-btn-buy {
                 padding: 8px 10px;
@@ -1795,6 +1797,40 @@
 
         .zanders-wishlist-circle-actions {
             justify-content: center;
+        }
+    }
+
+    @include media-breakpoint-down(lg) {
+        .cms-element-product-listing .cms-element-product-listing-actions.zanders-listing-toolbar:not(.zanders-listing-toolbar--bottom) {
+            margin: 0;
+
+            .zanders-mobile-shopping-options {
+                width: 100%;
+            }
+        }
+
+        .cms-element-product-listing.is-view-list .product-action-wrapper {
+            padding-inline: 0;
+        }
+
+        .cms-element-product-listing {
+
+            &.is-view-simple,
+            &.is-view-compact {
+                .product-action-wrapper {
+                    padding: 0;
+                }
+            }
+        }
+
+        .cms-element-product-listing {
+
+            &.is-view-simple,
+            &.is-view-compact {
+                .product-action-wrapper {
+                    padding: 0;
+                }
+            }
         }
     }
 
@@ -1870,6 +1906,30 @@
         }
     }
 
+    .is-view-list,
+    .is-view-simple,
+    .is-view-compact {
+        .zanders-wishlist-card-actions {
+            .zanders-wishlist-price-row {
+                justify-content: unset;
+                flex-wrap: wrap;
+            }
+
+            .zanders-wishlist-comments-wrap {
+                max-width: 360px;
+            }
+
+            .zanders-wishlist-circle-actions {
+                margin-right: auto;
+                margin-left: 0;
+            }
+
+            .zanders-wishlist-cta-wrap {
+                margin-left: 0;
+            }
+        }
+    }
+
     .zanders-wishlist-listing-panel {
         background-color: $white;
         border: 1px solid $zanders-cool-gray-200;
@@ -1900,7 +1960,7 @@
         }
 
         .product-box {
-            box-shadow: 0px 4px 8px 0px $zanders-shadow-xs;
+            box-shadow: 4px 4px 12px 0px #00000024;
             border-radius: 0;
             border: 0;
 
@@ -2043,11 +2103,13 @@
                 text-align: left;
                 min-height: 15px;
                 margin-top: 3px;
+                display: none;
                 opacity: 0;
                 transition: opacity 0.2s ease;
 
                 &.is-visible {
                     opacity: 1;
+                    display: block;
                 }
             }
         }
@@ -2111,21 +2173,18 @@
 
             .zanders-wishlist-cta-btn {
                 width: 100%;
-                height: 40px;
-                padding: 8px 10px;
-
-                font-size: 13.5px;
+                padding: 8px;
+                font-size: 14px;
                 font-weight: 600;
-                letter-spacing: 0.4px;
                 border-radius: 0;
                 white-space: nowrap;
+                max-width: 260px;
             }
 
             .zanders-wishlist-oos-label {
 
                 font-size: 14px;
                 font-weight: 600;
-                letter-spacing: 0.4px;
                 text-transform: uppercase;
                 color: $sw-color-brand-primary;
                 text-align: center;
@@ -2231,13 +2290,78 @@
     }
 }
 
+.order-table {
+    border: 0;
+}
+
+.zanders-order-print-bar {
+    .zanders-order-print-btn {
+        display: inline-flex;
+        align-items: center;
+        font-size: 12.5px;
+
+        &>*+* {
+            margin-left: 6px;
+        }
+
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        padding: 7px 14px;
+        border-radius: 6px;
+        border: 1px solid $zanders-slate-300;
+        color: $zanders-slate-800;
+        background: $white;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: all 0.15s ease;
+
+        &:hover,
+        &:focus {
+            border-color: $sw-color-brand-primary;
+            color: $sw-color-brand-primary;
+            background: $zanders-color-rose-50;
+            box-shadow: 0 2px 6px rgba(153, 16, 32, 0.1);
+        }
+    }
+}
+
+
 // =============================================================================
 // Responsive Adjustments (Standard Shopware Breakpoints — Single Block Each)
 // =============================================================================
 
+
+@include media-breakpoint-between(lg, xl) {
+    .zanders-wishlist-page .account-content-aside {
+        flex: 0 0 240px;
+        width: 240px;
+        max-width: 240px;
+        margin-top: 0;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-listing-panel {
+        border: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .is-ctl-wishlist .account-content-main {
+        padding-left: 24px;
+        margin-top: 0;
+    }
+
+    .zanders-account-aside .account-aside-list-group .account-aside-item,
+    .zanders-account-aside .card-header.zanders-account-aside-header {
+        padding: 12px;
+    }
+}
+
 @include media-breakpoint-down(lg) {
+    .zanders-wishlist-page {
+        padding-top: 0;
+    }
+
     .zanders-account-shell {
-        padding: 18px 0 40px;
+        padding: 0;
 
         .account-welcome h1,
         h1.account-welcome {
@@ -2247,6 +2371,53 @@
 
     .zanders-account-shell>*+* {
         margin-left: 0;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-listing-panel {
+        padding: 0;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-listing-panel .zanders-wishlist-toolbar {
+        margin-bottom: 0;
+        padding: 10px 12px;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-comments-wrap .zanders-wishlist-comments {
+        min-height: 80px;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-circle-actions {
+        margin-top: 0;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-cta-wrap .zanders-wishlist-cta-btn {
+        padding: 6px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-price-row .zanders-wishlist-price-old {
+        margin-right: 14px;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-price-row .zanders-wishlist-price-old {
+        margin-right: 14px;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-price-row .zanders-wishlist-price-right,
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-price-row .zanders-wishlist-price-current {
+        font-size: 12px;
+        line-height: 14px;
+        font-weight: 400;
+        margin-left: 0;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-price-row .zanders-wishlist-price-left {
+        flex-wrap: wrap;
+    }
+
+    .zanders-wishlist-page .zanders-wishlist-card-actions .zanders-wishlist-price-row .zanders-wishlist-price-left {
+        width: 100%;
     }
 }
 
@@ -2547,40 +2718,6 @@
             .zanders-wishlist-guest-cta {
                 width: 100%;
             }
-        }
-    }
-}
-
-.order-table {
-    border: 0;
-}
-
-.zanders-order-print-bar {
-    .zanders-order-print-btn {
-        display: inline-flex;
-        align-items: center;
-        font-size: 12.5px;
-
-        &>*+* {
-            margin-left: 6px;
-        }
-
-        font-weight: 600;
-        letter-spacing: 0.2px;
-        padding: 7px 14px;
-        border-radius: 6px;
-        border: 1px solid $zanders-slate-300;
-        color: $zanders-slate-800;
-        background: $white;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        transition: all 0.15s ease;
-
-        &:hover,
-        &:focus {
-            border-color: $sw-color-brand-primary;
-            color: $sw-color-brand-primary;
-            background: $zanders-color-rose-50;
-            box-shadow: 0 2px 6px rgba(153, 16, 32, 0.1);
         }
     }
 }

@@ -103,4 +103,42 @@ Matches live site (shop2.gzanders.com) filter bar shown in media_1795080748290_7
 
 {# Neutralize bottom active container so it doesn't render twice #}
 {% block component_filter_panel_active_container %}
+<script>
+(function () {
+    if (window.__zandersFilterGroupPrefixInit) return;
+    window.__zandersFilterGroupPrefixInit = true;
+
+    function annotateActiveFilters() {
+        document.querySelectorAll('.filter-panel-active-container .filter-active').forEach(function (chip) {
+            if (chip.querySelector('.zanders-filter-group-prefix')) return;
+            var removeBtn = chip.querySelector('.filter-active-remove');
+            var id = removeBtn ? removeBtn.getAttribute('data-id') : null;
+            if (!id) return;
+
+            var input = document.getElementById(id) || document.querySelector('input[value="' + CSS.escape(id) + '"]');
+            var groupItem = input ? input.closest('.filter-panel-item') : null;
+            var toggle = groupItem ? groupItem.querySelector('.filter-panel-item-toggle') : null;
+            if (!toggle) return;
+
+            var clone = toggle.cloneNode(true);
+            clone.querySelectorAll('.filter-multi-select-count, .icon, svg').forEach(function (el) { el.remove(); });
+            var groupName = clone.textContent.trim();
+            if (!groupName) return;
+
+            var prefix = document.createElement('span');
+            prefix.className = 'zanders-filter-group-prefix fw-bold me-1';
+            prefix.textContent = groupName + ': ';
+            chip.insertBefore(prefix, chip.firstChild);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        annotateActiveFilters();
+        var container = document.querySelector('.filter-panel-active-container');
+        if (container) {
+            new MutationObserver(annotateActiveFilters).observe(container, { childList: true, subtree: true });
+        }
+    });
+})();
+</script>
 {% endblock %}

@@ -163,16 +163,16 @@
             width: 100%;
             background-color: $zanders-color-light-bg;
             border-bottom: 1px solid $zanders-color-border; // Thin divider between filter items
-            padding: 9px 12px;
+            padding: 16px;
             margin: 0;
             text-align: left;
             cursor: pointer;
             text-decoration: none;
             transition: background-color 0.15s ease;
-
-            font-size: 12px;
-            font-weight: 600;
-            color: $zanders-color-dark-text;
+            font-size: 16px;
+            line-height: 19px;
+            font-weight: 400;
+            color: $black;
 
             &:hover {
                 background-color: darken($zanders-color-light-bg, 5%);
@@ -207,10 +207,10 @@
             .filter-active-remove,
             span[aria-hidden="true"] {
                 flex: 0 0 auto;
-                font-size: 17px;
-                font-weight: 700;
-                line-height: 1;
-                color: $zanders-color-dark-text;
+                font-size: 20px;
+                line-height: 20px;
+                font-weight: 400;
+                color: $black;
                 margin-left: 10px;
                 text-decoration: none;
                 transition: color 0.15s ease;
@@ -227,9 +227,9 @@
         .filter-active-clear-all {
             all: unset;
             box-sizing: border-box;
-
-            font-size: 11.5px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 19px;
             color: $sw-color-brand-primary;
             text-transform: none;
             text-decoration: underline;
@@ -238,7 +238,7 @@
             margin-left: auto;
             display: block;
             text-align: right;
-            padding: 8px 12px;
+            padding: 20px 16px;
             transition: color 0.15s ease;
 
             &:hover,

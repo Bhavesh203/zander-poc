@@ -4,7 +4,8 @@
 {% set isCartDrawerV2 = theme_config('zanders-cart-drawer-v2') %}
 
 {% block utilities_offcanvas_header %}
-<div class="offcanvas-header zanders-cart-header{{ isCartDrawerV2 ? ' zanders-cart-drawer-v2' : '' }} d-flex align-items-center justify-content-between">
+<div
+    class="offcanvas-header zanders-cart-header{{ isCartDrawerV2 ? ' zanders-cart-drawer-v2' : '' }} d-flex align-items-center justify-content-between">
     <h4 class="offcanvas-cart-title m-0">
         {{ 'checkout.cartTitle'|trans|default('My Cart') }}
     </h4>
@@ -19,24 +20,24 @@
 {% endblock %}
 
 {% block component_offcanvas_cart_flashbags %}
-    {# Consume session flashes so they do not accumulate and leak onto the home page; only render errors/warnings #}
-    <div class="flashbags">
-        {% for type, messages in app.flashes %}
-            {% if type in ['danger', 'warning'] %}
-                {% set uniqueMessages = [] %}
-                {% for msg in messages %}
-                    {% if msg not in uniqueMessages %}
-                        {% set uniqueMessages = uniqueMessages|merge([msg]) %}
-                    {% endif %}
-                {% endfor %}
-                {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
-                    type: type,
-                    list: uniqueMessages,
-                    dismissible: true
-                } %}
-            {% endif %}
-        {% endfor %}
-    </div>
+{# Consume session flashes so they do not accumulate and leak onto the home page; only render errors/warnings #}
+<div class="flashbags">
+    {% for type, messages in app.flashes %}
+    {% if type in ['danger', 'warning'] %}
+    {% set uniqueMessages = [] %}
+    {% for msg in messages %}
+    {% if msg not in uniqueMessages %}
+    {% set uniqueMessages = uniqueMessages|merge([msg]) %}
+    {% endif %}
+    {% endfor %}
+    {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+    type: type,
+    list: uniqueMessages,
+    dismissible: true
+    } %}
+    {% endif %}
+    {% endfor %}
+</div>
 {% endblock %}
 
 {% block component_offcanvas_cart_items %}

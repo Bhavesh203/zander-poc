@@ -121,6 +121,12 @@
             color: $white;
         }
 
+        .icon-wishlist-added svg,
+        svg {
+            color: $white;
+            fill: $white;
+        }
+
         .icon-wishlist-not-added {
             display: none;
         }

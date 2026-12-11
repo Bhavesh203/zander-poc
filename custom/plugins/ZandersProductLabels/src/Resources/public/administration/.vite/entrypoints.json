@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/zandersproductlabels/administration/",
+  "entryPoints": {
+    "zanders-product-labels": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/zandersproductlabels/administration/assets/zanders-product-labels-Cq7F9FQE.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}
