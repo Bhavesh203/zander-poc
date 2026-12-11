@@ -476,6 +476,113 @@
                                 </div>
                             </div>
 
+                            <div class="zanders-toolbar-row zanders-toolbar-row--bottom">
+                                <div class="zanders-toolbar-left-controls">
+                                    <div class="zanders-toolbar-view" role="group" aria-label="View mode">
+                                        <span class="zanders-toolbar-label">View as :</span>
+
+                                        <button type="button"
+                                                class="zanders-view-btn is-active js-zanders-view-btn"
+                                                data-zanders-view="grid"
+                                                title="Grid View"
+                                                aria-label="Grid View"
+                                                aria-pressed="true">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                <rect x="0.5" y="0.5" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="6" y="0.5" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="11.5" y="0.5" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="0.5" y="6" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="6" y="6" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="11.5" y="6" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="0.5" y="11.5" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="6" y="11.5" width="4" height="4" rx="0.4"></rect>
+                                                <rect x="11.5" y="11.5" width="4" height="4" rx="0.4"></rect>
+                                            </svg>
+                                        </button>
+
+                                        <button type="button"
+                                                class="zanders-view-btn js-zanders-view-btn"
+                                                data-zanders-view="list"
+                                                title="List View"
+                                                aria-label="List View"
+                                                aria-pressed="false">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                <rect x="0.5" y="1.5" width="3" height="2.6" rx="0.4"></rect>
+                                                <rect x="5" y="2" width="10.5" height="1.8" rx="0.4"></rect>
+                                                <rect x="0.5" y="6.7" width="3" height="2.6" rx="0.4"></rect>
+                                                <rect x="5" y="7.1" width="10.5" height="1.8" rx="0.4"></rect>
+                                                <rect x="0.5" y="11.9" width="3" height="2.6" rx="0.4"></rect>
+                                                <rect x="5" y="12.3" width="10.5" height="1.8" rx="0.4"></rect>
+                                            </svg>
+                                        </button>
+
+                                        <button type="button"
+                                                class="zanders-view-btn js-zanders-view-btn"
+                                                data-zanders-view="simple"
+                                                title="Simple View"
+                                                aria-label="Simple View"
+                                                aria-pressed="false">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                <rect x="0.5" y="2" width="15" height="1.8" rx="0.4"></rect>
+                                                <rect x="0.5" y="7.1" width="15" height="1.8" rx="0.4"></rect>
+                                                <rect x="0.5" y="12.2" width="15" height="1.8" rx="0.4"></rect>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <button type="button"
+                                            class="zanders-stock-toggle-btn js-zanders-stock-toggle{% if hideOutOfStockActive %} is-active{% endif %}"
+                                            aria-pressed="{{ hideOutOfStockActive ? 'true' : 'false' }}">
+                                        {% if hideOutOfStockActive %}
+                                            SHOW OUT OF STOCK ITEMS
+                                        {% else %}
+                                            HIDE OUT OF STOCK ITEMS
+                                        {% endif %}
+                                    </button>
+                                </div>
+
+                                <div class="zanders-toolbar-sort">
+                                    {% set showSortingBottom = (slot.config.showSorting.value is defined) ? slot.config.showSorting.value : true %}
+                                    {% if showSortingBottom and searchResult.availableSortings|length > 0 %}
+                                        <label for="zandersSortFieldSelectBottom" class="zanders-toolbar-label">Sort By :</label>
+
+                                        <select id="zandersSortFieldSelectBottom"
+                                                class="zanders-toolbar-select zanders-toolbar-select--sort js-zanders-sort-field"
+                                                aria-label="{{ 'general.sortingLabel'|trans|striptags }}">
+                                            {% for baseKey, group in sortGroups %}
+                                                <option value="{{ baseKey }}"
+                                                        data-asc-key="{{ group.ascKey }}"
+                                                        data-desc-key="{{ group.descKey }}"
+                                                        {% if baseKey == currentSortBase %}selected{% endif %}>
+                                                    {{ group.label }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+
+                                        <button type="button"
+                                                class="zanders-sort-dir-btn js-zanders-sort-dir{% if not canToggleSortDir %} is-disabled{% endif %}"
+                                                data-dir="{{ currentSortDir }}"
+                                                title="{{ currentSortDir == 'desc' ? 'Set Ascending Direction' : 'Set Descending Direction' }}"
+                                                aria-label="{{ currentSortDir == 'desc' ? 'Sorted descending. Switch to ascending' : 'Sorted ascending. Switch to descending' }}"
+                                                {% if not canToggleSortDir %}disabled{% endif %}>
+                                            {% if currentSortDir == 'desc' %}
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                                </svg>
+                                            {% else %}
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                                    <polyline points="5 12 12 5 19 12"></polyline>
+                                                </svg>
+                                            {% endif %}
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+
                             {# Tablet & Mobile (< 1024px) Shopping Options Dropdown Bar #}
                             <button type="button"
                                     class="zanders-mobile-shopping-options d-lg-none js-zanders-mobile-filter-trigger">

@@ -707,3 +707,11 @@
         }
     }
 }
+
+// Mobile Homepage Rendering Performance: defer layout/paint for off-screen sections
+.is-act-home {
+    .cms-section:nth-child(n+3) {
+        content-visibility: auto;
+        contain-intrinsic-size: 1px 450px;
+    }
+}

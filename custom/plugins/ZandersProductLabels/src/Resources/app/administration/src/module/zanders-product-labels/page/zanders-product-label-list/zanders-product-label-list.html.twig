@@ -1,0 +1,21 @@
+<sw-page class="zanders-product-label-list">
+    <template #smart-bar-header>
+        <h2>Product Labels</h2>
+    </template>
+    <template #smart-bar-actions>
+        <sw-button variant="primary" :routerLink="{ name: 'zanders.product.labels.create' }">
+            Add Label
+        </sw-button>
+    </template>
+    <template #content>
+        <sw-entity-listing
+            v-if="items"
+            :items="items"
+            :repository="repository"
+            :columns="columns"
+            detailRoute="zanders.product.labels.detail"
+            :isLoading="isLoading"
+        />
+    </template>
+</sw-page>
+

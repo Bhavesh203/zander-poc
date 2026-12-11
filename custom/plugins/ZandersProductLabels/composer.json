@@ -1,0 +1,27 @@
+{
+  "name": "zanders/product-labels",
+  "description": "Product Labels Manager for Shopware 6",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Zanders"
+    }
+  ],
+  "require": {
+    "shopware/core": "~6.6.0 || ~6.7.0"
+  },
+  "extra": {
+    "shopware-plugin-class": "ZandersProductLabels\\ZandersProductLabels",
+    "label": {
+      "en-GB": "Product Labels Manager",
+      "de-DE": "Produkt-Label-Manager"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "ZandersProductLabels\\": "src/"
+    }
+  }
+}

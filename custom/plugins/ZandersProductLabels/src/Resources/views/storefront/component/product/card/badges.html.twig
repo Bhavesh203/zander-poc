@@ -1,0 +1,35 @@
+{% sw_extends '@Storefront/storefront/component/product/card/badges.html.twig' %}
+
+{% block component_product_badges %}
+    {% set labelsEnabled = config('ZandersProductLabels.config.enabled') is not same as(false) %}
+    {% if labelsEnabled %}
+        {% set cf = product.translated.customFields ?? product.customFields ?? {} %}
+        {% set assignedText = cf.zanders_product_label_text ?? null %}
+        {% set isOnSale = product.calculatedPrice.listPrice is not null and product.calculatedPrice.listPrice.percentage > 0 %}
+        {% if assignedText or isOnSale %}
+            {% set bg = cf.zanders_product_label_bg ?? '#991020' %}
+            {% set fg = cf.zanders_product_label_fg ?? '#ffffff' %}
+            {% set pos = cf.zanders_product_label_pos ?? 'top-left' %}
+            {% set shape = cf.zanders_product_label_shape ?? 'rounded' %}
+            {% set radius = shape == 'pill' ? '999px' : (shape == 'square' ? '0px' : '4px') %}
+            {% set posStyle = pos == 'top-right' ? 'top: 8px; right: 8px; left: auto;' : (pos == 'bottom-left' ? 'bottom: 8px; left: 8px; top: auto;' : (pos == 'bottom-right' ? 'bottom: 8px; right: 8px; top: auto; left: auto;' : 'top: 8px; left: 8px;')) %}
+
+            <div class="product-badges zanders-product-labels zanders-labels--{{ pos }}" style="{{ posStyle }}">
+                {% if assignedText %}
+                <span class="badge zanders-product-label" style="background-color: {{ bg }}; color: {{ fg }}; border-radius: {{ radius }};">
+                    {{ assignedText }}
+                </span>
+                {% endif %}
+                {% if isOnSale %}
+                <span class="badge zanders-product-label" style="background-color: #991020; color: #ffffff; border-radius: {{ radius }};">
+                    SALE
+                </span>
+                {% endif %}
+            </div>
+        {% else %}
+            {{ parent() }}
+        {% endif %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

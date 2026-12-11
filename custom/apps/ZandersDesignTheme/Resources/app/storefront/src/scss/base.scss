@@ -810,6 +810,10 @@ body.offcanvas-open {
     .container-main:has(.zanders-shop-layout-row) {
         padding-top: 0;
     }
+
+    .cookie-permission-actions .btn {
+        padding: 6px;
+    }
 }
 
 @include media-breakpoint-down(md) {
@@ -1075,3 +1079,67 @@ body.offcanvas-open {
 }
 
 .home-hero-section .cms-block.pos-1 {}
+
+// Scroll-to-Top Button
+.scroll-up-button {
+    right: 20px;
+    bottom: 24px;
+    z-index: 1030;
+
+    .btn {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 50%;
+        background-color: $sw-color-brand-primary;
+        border: 1px solid $sw-color-brand-primary;
+        color: $white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+        .icon,
+        svg {
+            color: $white;
+            fill: currentColor;
+            position: unset;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: $zanders-color-primary-dark;
+            border-color: $zanders-color-primary-dark;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        right: 14px;
+        bottom: 72px;
+    }
+}
+
+// Search Page Layout Polish
+.is-ctl-search,
+.is-act-search {
+    .container-main>.breadcrumb {
+        display: none;
+    }
+
+    .search-headline {
+        color: $sw-color-brand-primary;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    @media (min-width: 992px) {
+        .cms-section-sidebar-main-content {
+            padding-left: 28px;
+            min-width: 0;
+        }
+    }
+}
