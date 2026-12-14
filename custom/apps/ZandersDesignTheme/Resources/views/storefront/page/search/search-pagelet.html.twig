@@ -1,5 +1,6 @@
 {% sw_extends '@Storefront/storefront/page/search/search-pagelet.html.twig' %}
 
+{# Override product listing wrapper to apply Zanders responsive column grid #}
 {% block element_product_listing_wrapper %}
     {% set showRightSidebar = theme_config('zanders-sidebar-right-show') is same as(false) ? false : true %}
     {% set listingColumns = showRightSidebar ? 'col-sm-6 col-lg-6 col-xl-4' : 'col-sm-6 col-lg-4 col-xl-3' %}

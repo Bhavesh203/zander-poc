@@ -14,7 +14,7 @@
   ],
   "script": [
     "@Storefront",
-    "app/storefront/dist/storefront/js/zanders-design-theme/zanders-design-theme.js"
+    "app/storefront/dist/storefront/js/zanders-custom.js"
   ],
   "asset": [
     "@Storefront",

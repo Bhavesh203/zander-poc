@@ -82,7 +82,7 @@
 
     // Top Header: Solid Crimson Red banner with centered white uppercase title
     .card-header.zanders-account-aside-header {
-        background-color: $sw-color-brand-primary; // #991020
+        background-color: $sw-color-brand-primary; // $sw-color-brand-primary
         border-radius: 0;
         padding: 19px 14px;
         text-align: center;
@@ -1101,7 +1101,7 @@
 // Exact visual match to reference screenshot:
 // - Header: "MY OPEN ORDERS" in crimson red with full-width crimson underline
 // - Table: Zebra-striped rows with dashed horizontal dividers
-// - Header: light grey #f2f2f2 with bold crimson red #991020 headers
+// - Header: light grey #f2f2f2 with bold crimson red $sw-color-brand-primary headers
 // - Action: crimson red "VIEW ORDER" link
 // =============================================================================
 // Orders Page & Order History Table (Exact Match to Reference Mockup)
@@ -1125,7 +1125,7 @@
             display: inline-block;
             width: 14px;
             height: 32px;
-            background-color: $sw-color-brand-primary; // #991020
+            background-color: $sw-color-brand-primary; // $sw-color-brand-primary
             flex-shrink: 0;
         }
 
@@ -1133,7 +1133,7 @@
 
             font-size: 26px;
             font-weight: 600;
-            color: $sw-color-brand-primary; // #991020
+            color: $sw-color-brand-primary; // $sw-color-brand-primary
             text-transform: uppercase;
             letter-spacing: 0.5px;
             line-height: 1.2;
@@ -1165,7 +1165,7 @@
 .order-wrapper {
     background-color: $white;
     border: 1px solid $zanders-slate-200;
-    border-left: 4px solid $sw-color-brand-primary; // #991020
+    border-left: 4px solid $sw-color-brand-primary; // $sw-color-brand-primary
     border-radius: 6px;
     padding: 22px 24px;
     margin-bottom: 22px;
@@ -2461,7 +2461,7 @@
         margin-bottom: 16px;
 
         .account-menu-inner {
-            border: 1px solid #e5e7eb;
+            border: 1px solid $zanders-cool-gray-200;
             border-radius: 2px;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
             background-color: $white;
@@ -2501,7 +2501,7 @@
 
         &.is-mobile-open {
             .card-header.zanders-account-aside-header {
-                border-bottom: 1px solid #e5e7eb;
+                border-bottom: 1px solid $zanders-cool-gray-200;
             }
 
             .zanders-account-aside-chevron {
@@ -2520,7 +2520,7 @@
 
     .zanders-account-mobile-dropdown {
         background-color: $white;
-        border: 1px solid #e5e7eb;
+        border: 1px solid $zanders-cool-gray-200;
         border-radius: 2px;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 
@@ -2549,7 +2549,7 @@
         .zanders-account-mobile-nav {
             display: none;
             flex-direction: column;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid $zanders-cool-gray-200;
             margin: 0;
 
             .zanders-account-mobile-tab {

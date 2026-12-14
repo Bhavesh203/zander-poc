@@ -77,7 +77,7 @@
                                                             (termUpper): '<span class="search-highlight">' ~ termUpper ~ '</span>',
                                                             (termLower): '<span class="search-highlight">' ~ termLower ~ '</span>',
                                                             (termCap): '<span class="search-highlight">' ~ termCap ~ '</span>'
-                                                        })|raw }}
+                                                        })|sw_sanitize }}
                                                 {% else %}
                                                     {{ product.translated.name }}
                                                 {% endif %}

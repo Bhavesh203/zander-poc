@@ -1,5 +1,6 @@
 {% sw_extends '@Storefront/storefront/base.html.twig' %}
 
+{# Main content block for the Zanders Brands & Manufacturers directory #}
 {% block base_content %}
 <div class="zanders-brands-page">
     <div class="container">
@@ -13,11 +14,14 @@
                 </p>
             </div>
             <div class="zanders-brands-search-wrap">
-                <input type="search"
-                       id="zandersBrandSearch"
-                       class="form-control zanders-brands-search-input"
-                       placeholder="Filter brands by name..."
-                       aria-label="Filter brands by name">
+                {% sw_include '@Storefront/storefront/component/form/form-input.html.twig' with {
+                    id: 'zandersBrandSearch',
+                    name: 'brandSearch',
+                    type: 'search',
+                    value: '',
+                    placeholder: 'zanders.brands.searchPlaceholder'|trans|default('Filter brands by name...'),
+                    additionalClass: 'zanders-brands-search-input'
+                } %}
             </div>
         </div>
 
@@ -50,27 +54,5 @@
         </div>
     </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var input = document.getElementById('zandersBrandSearch');
-    var cols = document.querySelectorAll('.zanders-brand-col');
-    var empty = document.getElementById('zandersBrandsEmpty');
-    if (!input) return;
-
-    input.addEventListener('input', function () {
-        var q = input.value.trim().toLowerCase();
-        var visible = 0;
-        cols.forEach(function (col) {
-            var match = !q || (col.getAttribute('data-brand-name') || '').indexOf(q) !== -1;
-            col.style.display = match ? '' : 'none';
-            if (match) visible++;
-        });
-        if (empty) {
-            empty.classList.toggle('d-none', visible > 0);
-        }
-    });
-});
-</script>
 {% endblock %}
 
