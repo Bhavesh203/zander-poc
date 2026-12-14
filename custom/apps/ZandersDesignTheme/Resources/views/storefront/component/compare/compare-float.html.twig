@@ -12,7 +12,7 @@
 {% sw_extends '@Storefront/storefront/component/compare/compare-float.html.twig' %}
 
 {% block frosh_product_compare_float_button_inner %}
-    {% set currentRoute = app.request ? app.request.attributes.get('_route') : '' %}
+    {% set currentRoute = activeRoute|default('') %}
     {% if not (currentRoute starts with 'frontend.checkout.') %}
         {% set buttonClasses = 'zanders-compare-float-btn' %}
         {% set badgeClasses = 'zanders-compare-float-badge' %}

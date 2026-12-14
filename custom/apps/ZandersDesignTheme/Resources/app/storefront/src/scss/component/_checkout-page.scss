@@ -1,6 +1,6 @@
 // =============================================================================
 // Zanders Classic Standard Checkout Design
-// Matches Website Container Width, Theme Crimson Red (#991020) & Charcoal (#343434)
+// Matches Website Container Width, Theme Crimson Red ($sw-color-brand-primary) & Charcoal (#343434)
 // Neutralizes all vendor Shopware offset margins and column collapse
 // (/checkout/address, /checkout/confirm, /checkout/finish, /checkout/cart)
 // =============================================================================
@@ -243,7 +243,7 @@ body:has(.zanders-checkout-wrap):not(.is-act-cartpage):not(:has(.zanders-cart-pa
             white-space: nowrap;
         }
 
-        // Active Step State (Always Crimson #991020)
+        // Active Step State (Always Crimson $sw-color-brand-primary)
         &.is-active {
             .zanders-step-badge {
                 background-color: $sw-color-brand-primary;
@@ -825,7 +825,7 @@ body:has(.zanders-checkout-wrap) {
 
 .zanders-confirm-block {
     background-color: $white;
-    border: 1px solid #e5e7eb;
+    border: 1px solid $zanders-cool-gray-200;
     border-radius: 8px;
     margin-bottom: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);

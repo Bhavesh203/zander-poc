@@ -14,23 +14,24 @@ $grid-breakpoints: (
     md: 768px,
     lg: 1024px,
     xl: 1280px,
-    xxl: 1440px
-) !default;
+    xxl: 1440px) !default;
 
 // Container variables from theme configuration
 $zanders-container-full-width: 0 !default;
 $zanders-container-max-width: 1440px !default;
 
 // Determine if full width is active (handles 1, true, '1', 'true')
-$is-zanders-full-width: ($zanders-container-full-width == 1 or $zanders-container-full-width == true or $zanders-container-full-width == '1' or $zanders-container-full-width == 'true');
+$is-zanders-full-width: (
+    $zanders-container-full-width ==1 or $zanders-container-full-width ==true or $zanders-container-full-width =='1' or $zanders-container-full-width =='true'
+);
 
 // Container configuration (Shopware sets container max-width on xs)
 $container-max-widths: (
-    xs: if($is-zanders-full-width, 100%, if(type-of($zanders-container-max-width) == 'number' and unitless($zanders-container-max-width), #{$zanders-container-max-width}px, $zanders-container-max-width)),
-) !default;
+    xs: if($is-zanders-full-width, 100%, if(type-of($zanders-container-max-width)=='number' and unitless($zanders-container-max-width), #{$zanders-container-max-width}px, $zanders-container-max-width)),
+    ) !default;
 
-$container-padding-x: 28px !default;
-$grid-gutter-width: 28px !default;
+$container-padding-x: 24px !default;
+$grid-gutter-width: 24px !default;
 
 $sw-font-family-base: 'Poppins',
     'Roboto',
