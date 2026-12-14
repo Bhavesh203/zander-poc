@@ -17,7 +17,7 @@
         {% set level = 0 %}
     {% endif %}
 
-    <div class="{% if level == 0 %}row {% endif %}navigation-flyout-categories is-level-{{ level|raw }}{% if level == 1 %} zanders-subcat-flyout-list{% endif %}">
+    <div class="{% if level == 0 %}row {% endif %}navigation-flyout-categories is-level-{{ level|sw_sanitize }}{% if level == 1 %} zanders-subcat-flyout-list{% endif %}">
         {% for treeItem in navigationTree %}
             {% set category = treeItem.category %}
             {% set id = category.id %}
@@ -27,10 +27,10 @@
 
             {% block layout_navbar_categories_item %}
                 {% set columnCount = navigationMedia ? 3 : 4 %}
-                <div class="{% if level == 0 %}col-{{ (12 / columnCount)|raw }} zanders-catalog-item{% if hasChildren %} has-subcategories{% endif %}{% else %}zanders-subcat-item{% endif %}{% if loop.index0 % columnCount != 0 %} navigation-flyout-col{% endif %}">
+                <div class="{% if level == 0 %}col-{{ (12 / columnCount)|sw_sanitize }} zanders-catalog-item{% if hasChildren %} has-subcategories{% endif %}{% else %}zanders-subcat-item{% endif %}{% if loop.index0 % columnCount != 0 %} navigation-flyout-col{% endif %}">
                     {% block layout_navbar_categories_item_link %}
                         {% if category.type == 'folder' %}
-                            <div class="nav-item nav-item-{{ id|raw }} nav-link nav-item-{{ id|raw }}-link navigation-flyout-link is-level-{{ level|raw }}"
+                            <div class="nav-item nav-item-{{ id|sw_sanitize }} nav-link nav-item-{{ id|sw_sanitize }}-link navigation-flyout-link is-level-{{ level|sw_sanitize }}"
                                  title="{{ name }}">
                                 <span class="zanders-nav-item-label">{{ name }}</span>
                                 {% if level == 0 and hasChildren %}
@@ -42,7 +42,7 @@
                                 {% endif %}
                             </div>
                         {% else %}
-                            <a class="nav-item nav-item-{{ id|raw }} nav-link nav-item-{{ id|raw }}-link navigation-flyout-link is-level-{{ level|raw }}"
+                            <a class="nav-item nav-item-{{ id|sw_sanitize }} nav-link nav-item-{{ id|sw_sanitize }}-link navigation-flyout-link is-level-{{ level|sw_sanitize }}"
                                href="{{ link }}"
                                {% if category.shouldOpenInNewTab %}target="_blank"{% if category.linkType == 'external' %} rel="noopener noreferrer"{% endif %}{% endif %}
                                title="{{ name }}">

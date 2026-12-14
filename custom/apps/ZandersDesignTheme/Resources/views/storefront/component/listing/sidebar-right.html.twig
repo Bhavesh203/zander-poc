@@ -25,7 +25,7 @@
             </div>
             <div class="zanders-sidebar-box-body">
                 <form action="{{ path('frontend.account.login') }}" method="post" class="login-form zanders-sidebar-login-form" data-form-handler="true">
-                    {% set currentRoute = app.request.attributes.get('_route')|default('frontend.home.page') %}
+                    {% set currentRoute = activeRoute|default('frontend.home.page') %}
                     {% if currentRoute starts with 'frontend.account.login' or currentRoute starts with 'frontend.account.logout' %}
                         {% set currentRoute = 'frontend.home.page' %}
                         {% set currentRouteParams = {} %}
